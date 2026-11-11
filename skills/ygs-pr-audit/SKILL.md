@@ -1,6 +1,6 @@
 ---
 name: ygs-pr-audit
-argument-hint: "[--n-prs 50] [--focus all|spec|design|skills|practices|learnings] [--state merged|declined|open|all] [--reviewers a,b] [--dry-run] [--no-changelog] [--breaking-diffs 25]"
+argument-hint: "[--n-prs 50] [--focus all|spec|design|skills|practices|learnings] [--state merged|declined|open|all] [--reviewers a,b] [--dry-run] [--no-changelog] [--breaking-diffs 60]"
 description: "Audit PRs for spec gaps, design drift, skills gaps, and industry best practices. Produces gap findings report and skill-improvement recommendations."
 ---
 
@@ -22,7 +22,7 @@ Your job is to surface systemic gaps that no single PR review catches — patter
 | `--tracker github\|jira` | tracker name | config default | Override tracker |
 | `--reviewers a,b` | comma-sep names: GitHub logins, or on Bitbucket a name, first/last name, nickname, initials (`CJ`) or id; the runner resolves them to people. A name nobody matches is reported; if none match, learnings come from all reviewers | — | Scope to PRs these people reviewed and learn what they look for: their comments are given in full and a profile is written for each. `--n-prs` still caps the number of PRs |
 | `--no-changelog` | flag | off | Skip the "Changelog & Blast Radius" section |
-| `--breaking-diffs N` | integer | 25 | How many risky PRs get their diff read for breaking-change signals (the rest use file paths only; 0 = paths only) |
+| `--breaking-diffs N` | integer | 60 | How many risky PRs get their diff read for breaking-change signals (the rest use file paths only; 0 = paths only) |
 | `--dry-run` | flag | off | Pipeline option (handled by the runner, not by you): every report and file is produced, but no PR is created |
 
 ## Scope
@@ -104,8 +104,7 @@ Read each specialist reference file:
 - `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/design-gaps.md`
 - `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/skills-gaps.md`
 - `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/industry-practices.md`
-- `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/review-learnings.md` (run when `--focus` is `all` or `learnings`)
-- `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/changelog-blast-radius.md` (run when the prompt contains a "Changelog & Blast Radius" facts block)
+- `~/.claude/skills/you-got-skills/skills/ygs-pr-audit/specialists/review-learnings.md` and `changelog-blast-radius.md` belong to two **separate runs** the runner starts after this one, each with its own prompt (a digest of every review comment; the facts of every PR). Do not run them here and do not write their files.
 
 ### 1d. Read pre-computed PR data
 
@@ -127,15 +126,15 @@ Pre-computed sections available (use each where relevant):
 
 ## Phase 2: Run all specialist passes
 
-**Run ALL 4 gap dimensions plus review-learnings, even when early findings seem sparse.** Each dimension surfaces gaps the others miss. Do not stop after finding a few results.
+**Run ALL 4 gap dimensions, even when early findings seem sparse.** Each dimension surfaces gaps the others miss. Do not stop after finding a few results.
 
-**CRITICAL: Analyze EVERY PR.** You must examine ALL PRs in the pre-computed data — not just 8-10 interesting ones. A common failure mode is deeply analyzing a handful and skimming the rest. The value of this audit is cross-PR pattern detection, which requires touching every single PR. For each PR, at minimum record:
+**CRITICAL: Analyze EVERY PR.** You must examine ALL PRs in the pre-computed data — not just 8-10 interesting ones. With many PRs the data header says "N in detail, M compact below": the riskiest and most reviewed PRs are in detail, the rest are one-line rows (title, author, size, review decision, blast, comment count). Use the rows for the cross-PR counts and patterns; do not claim detail the row does not hold. A common failure mode is deeply analyzing a handful and skimming the rest. The value of this audit is cross-PR pattern detection, which requires touching every single PR. For each PR, at minimum record:
 - Spec: linked issue present? AC present (check `has_acceptance_criteria` field)?
 - Design: PR size, design doc referenced?
 - Skills: who reviewed, what categories of feedback?
 - Practices: tests included, review quality, PR size bucket?
 
-If the `--focus` flag limits the audit to a single dimension, run only that specialist. Otherwise, run all 4 gap specialists and the review-learnings specialist. The review-learnings pass produces `reports/review_learnings.json` (see 4f), not gap findings.
+If the `--focus` flag limits the audit to a single dimension, run only that specialist. Otherwise, run all 4 gap specialists. Review learnings and the changelog are separate runs (4f, 4g), not part of this one.
 
 ### ⚠️ MANDATORY: PR State Gate — check before writing any finding
 
@@ -525,18 +524,17 @@ Write to `reports/skill_improvements.json`:
 3. For `action=create`: put the complete new file in `full_content`. Set `content_to_add` to null.
 4. Every rule must be actionable by any developer on any future PR — no references to specific PR numbers, author names, or one-time incidents in the content.
 
-### 4f. Write review learnings JSON
+### 4f. Review learnings (a separate run)
 
-Write to `reports/review_learnings.json` (schema in the audit prompt, REQUIRED OUTPUTS item 4). The runner renders
+The runner starts a dedicated run for them, one prompt per block of the most substantive review comments of **all** reviewers (or only the requested ones), and writes `reports/review_learnings.json`. Do not write it in this run. The runner renders
 `review_learnings.{md,html}` from it (always written, with or without `--reviewers`; an empty result says why) and, when not in dry-run mode, turns the entries into the repo's
 `.claude/skills/review-knowledge/` checklists (one file per category) and reviewer profiles. Do NOT write those
 checklist files yourself and do NOT duplicate their content in `skill_improvements.json`; reference the
 `review-knowledge` skill from existing skills with a one-line pointer instead.
 
-### 4g. Changelog & Blast Radius (model part)
+### 4g. Changelog & Blast Radius (a separate run)
 
-When the prompt carries a "Changelog & Blast Radius" block, follow `specialists/changelog-blast-radius.md` and write
-`reports/changelog_model.json` (schema in the audit prompt). The runner merges it with the deterministic facts (CODEOWNERS teams,
+A dedicated run follows `specialists/changelog-blast-radius.md` and writes `reports/changelog_model.json` from the facts of every PR (Jira team, risk, breaking signals, consumers, tests) and an impact card per high/medium-risk PR. The runner merges it with the deterministic facts (CODEOWNERS teams,
 blast radius, breaking-change signals), renders the section "Changelog & Blast Radius" at the end of `pr_audit_report.{md,html}` and writes
 `changelog.{json,md,html}` (themes with one line per PR, breaking-change candidates with a plain-language "what may break") and
 `blast_radius.{md,html}` (per-team impact, suggested tests). Do not write those yourself or recompute the facts.

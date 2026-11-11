@@ -27,6 +27,9 @@ point at them (a changed value for a key such as `timeout`, `limit`, `default`);
   high even when it is small.
 
 ## Tests a team can run
+
+Name the thing: the file, route, config key or symbol that changed, the existing test files that cover it, and the consumer team's own suite. "Run the consumer regression suites" is not a test.
+
 | Signal | Test |
 |--------|------|
 | Proto/OpenAPI/GraphQL contract change | contract diff (`buf breaking`, `oasdiff`, schema compatibility) and consumer-driven contract tests |

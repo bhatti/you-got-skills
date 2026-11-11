@@ -208,7 +208,7 @@ Long-horizon analysis skills that look across many commits to detect patterns th
 
 Via Slack (with Formicary integration): `@bot code-audit` or `@bot codebase-audit [--target <branch>]`
 
-**ygs-pr-audit arguments:** `[--n-prs 50] [--focus all|spec|design|skills|practices|learnings] [--state merged|declined|open|all] [--reviewers a,b] [--dry-run] [--no-changelog] [--breaking-diffs 25]`
+**ygs-pr-audit arguments:** `[--n-prs 50] [--focus all|spec|design|skills|practices|learnings] [--state merged|declined|open|all] [--reviewers a,b] [--dry-run] [--no-changelog] [--breaking-diffs 60]`
 
 **Usage:**
 ```bash
