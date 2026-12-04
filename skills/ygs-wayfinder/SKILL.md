@@ -1,10 +1,6 @@
 ---
 name: ygs-wayfinder
-description: >
-  Use when an effort is too large and fog-bound for a PRD or spike — the destination
-  is known but the path through it isn't. Creates a decision map on the tracker and
-  resolves one decision per session until the path is clear. Not for scoped tasks;
-  use ygs-spike or ygs-refine-prd instead.
+description: "Use when an effort is too large and fog-bound for a PRD or spike: the destination is known but the path isn't. Resolves one decision per session on a tracker map. Not for scoped tasks; use ygs-spike or ygs-refine-prd."
 argument-hint: "[<destination-statement>] [--map-ticket <url>]"
 ---
 
@@ -54,7 +50,7 @@ The map ticket is the single source of truth for this effort. Label it `wayfinde
 [Explicit exclusions — things that would be pulled in by gravity but shouldn't be]
 ```
 
-Using `~/.claude/skills/you-got-skills/skills/shared/tracker.md` to create/fetch the ticket.
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Use it to create/fetch the ticket.
 
 ## Step 3: Populate the fog
 

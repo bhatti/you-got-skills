@@ -40,8 +40,7 @@ Review scope: would this code degrade at scale — millions of requests, large d
 
 | Severity | Example |
 |----------|---------|
-| MUST | DB query or network call inside a loop on unbounded data |
-| MUST | Unbounded memory growth (cache without eviction, queue without backpressure) |
-| SHOULD | O(n²) algorithm on inputs that grow with user data |
-| SHOULD | Repeated computation that could be cached with trivial effort |
-| MAY | Minor allocation that is unlikely to matter at expected scale |
+| P1 | Unbounded memory growth that can take the process down (cache without eviction, queue without backpressure) |
+| P2 | DB query or network call inside a loop on unbounded data |
+| P2 | O(n²) algorithm on inputs that grow with user data; repeated computation that could be cached with trivial effort |
+| P3 | Minor allocation that is unlikely to matter at expected scale |

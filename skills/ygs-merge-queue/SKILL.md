@@ -1,6 +1,6 @@
 ---
 name: ygs-merge-queue
-description: "Read-only merge queue analysis: group open PRs by scope lane, score blast-radius and risk, flag PRs needing human review. Works for a single repo (GitHub or Bitbucket). No PR mutations."
+description: "Use when several open PRs on one GitHub or Bitbucket repo need a read-only view of scope lanes, blast radius, and which need human review. No PR mutations."
 argument-hint: "[--repo <org/repo>] [--target-branch <branch>] [--target <branch>] [--label <filter>]"
 ---
 
@@ -186,6 +186,6 @@ Use `DONE_WITH_CONCERNS` if any PR needs human review or any lane has conflict r
 
 **Shared refs:** `shared/merge-queue-metrics.md` (blast radius, risk tiers), `shared/output-format.md` (Slack format), `shared/tracker.md` (GH vs BB resolution)
 
-**Does NOT read:** `shared/risk-criteria.md` (that's sprint delivery risk — different model)
+**Does NOT use** the sprint delivery risk model (a different model)
 
 **Cross-skill refs:** `ygs-pr-audit` for per-PR deep dive; `ygs-scope-router` for authoritative CODEOWNERS scope; `ygs-risk-scan` for sprint-level delivery risk

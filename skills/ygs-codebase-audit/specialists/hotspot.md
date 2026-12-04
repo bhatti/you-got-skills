@@ -58,7 +58,7 @@ Only report coupling where (1) files are in different top-level directories, (2)
 
 Use the **Bug Hotspots** section from Repository Analysis Data (files in fix/bug commits). Cross-reference with the general hotspot list:
 
-- A file that is BOTH a change-frequency hotspot AND a bug hotspot → escalate severity one level
+- A file that is BOTH a change-frequency hotspot AND a bug hotspot → escalate severity one level (P3 to P2)
 - Run to confirm bug-related churn on top candidates:
 
 ```bash
@@ -74,10 +74,10 @@ git log --oneline --since='1 year ago' -- <file> 2>/dev/null | grep -iE 'revert|
 
 | Condition | Severity | Confidence |
 |-----------|----------|-----------|
-| Changed in >15% of commits AND in temporal coupling with conf>0.6 | CRITICAL | HIGH |
-| Changed in >10% of commits OR temporal coupling conf>0.7 (cross-module) | HIGH | HIGH |
-| Changed in >5% of commits | MEDIUM | HIGH |
-| Temporal coupling conf 0.5–0.7 cross-module | MEDIUM | MEDIUM |
+| Changed in >15% of commits AND in temporal coupling with conf>0.6 | P2 | HIGH |
+| Changed in >10% of commits OR temporal coupling conf>0.7 (cross-module) | P2 | HIGH |
+| Changed in >5% of commits | P3 | HIGH |
+| Temporal coupling conf 0.5–0.7 cross-module | P3 | MEDIUM |
 
 ## Finding format
 

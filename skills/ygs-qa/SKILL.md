@@ -1,13 +1,14 @@
 ---
 name: ygs-qa
-description: Use when a change is ready for quality validation: verify a PR or issue against its acceptance criteria with API and UI checks, compare a candidate build against a baseline for regressions, or QA a local diff.
-argument-hint: "[<pr-url|issue-key>] [--url U] [--image I] [--compose F] [--start-cmd C --build-cmd C] [--baseline-url U | --baseline-image I | --baseline-ref R] [--api-only|--ui-only] [--allow-mutations] [--perf] [--local]"
+description: Use when a change is ready for quality validation: verify a PR or issue against its acceptance criteria with API and UI checks, compare a candidate build against a baseline for regressions, reproduce a reported bug on one baseline, or QA a local diff.
+argument-hint: "[<pr-url|issue-key>] [--url U] [--image I] [--compose F] [--start-cmd C --build-cmd C] [--baseline-url U | --baseline-image I | --baseline-ref R] [--repro] [--instructions F] [--api-only|--ui-only] [--allow-mutations] [--perf] [--local] [--prepare] [--dry-run]"
 ---
 
 # QA Testing
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. QA means proving it works, not checking boxes.
 Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`. Its rules apply to every mode below.
+Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`. Never weaken a test, assertion, expected value or criterion so a run turns green, and do not drop or soften an instruction the user gave: both are findings to report, not shortcuts.
 
 ## Choose the mode
 
@@ -16,10 +17,13 @@ Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`. Its rule
 | No PR/issue argument, or `--local` | **Local**: QA the current diff (Steps L1-L7). Baseline flags are ignored here, and the run says so |
 | PR URL, issue key or issue URL, **no baseline** | **Verify**: derive tests from the acceptance criteria, run them against the candidate (`--url` or a started environment) and judge only that |
 | PR/issue plus a baseline: `--baseline-url`, `--baseline-image` or `--baseline-ref` | **Regression**: verify the candidate as above, and run the same tests on the baseline, then report the delta |
+| `--repro` with an issue and **one** baseline, no candidate | **Repro**: prove a reported bug on the baseline (`references/repro.md`); the verdict is REPRODUCED, NOT REPRODUCED or INCONCLUSIVE |
+
+`--prepare` does step 1 only (context file, nothing started, no tests). `--dry-run` does steps 1-2 and stops at the plan gates: nothing runs, nothing is posted. `--instructions F` names a file of the user's explicit instructions: they are the contract (`references/test-plan.md`, plan gates). In a chat-triggered run the text after ` -- ` is the instructions: write it to a file, one instruction per line, and pass that file.
 
 The baseline is optional and decides the mode; it is never inferred (to compare against the PR's target branch, pass `--baseline-ref <that branch>`).
 
-The tooling is in ai-dev-tools (`scripts/qa`, `scripts/common`, run with `python3 -m`). Without it, do the same steps by hand with `curl`, `jq`, Playwright and `docker run`; the outcome vocabulary and rules do not change. Work in a scratch directory (`qa-out/` holds working files; only `reports/` is the deliverable). The tooling runs the code under test without the platform's tracker, LLM and chat tokens; keep it that way.
+The tooling is in ai-dev-tools (`scripts/qa`, `scripts/common`, run with `python3 -m`). Without it, do the same steps by hand with `curl`, `jq`, Playwright and `docker run`; the outcome vocabulary and rules do not change. Work in a scratch directory (`qa-out/` holds working files; only `reports/` is the deliverable). Take the directory first with `python3 -m scripts.qa.run_common begin --out-dir qa-out`: the previous run moves to `qa-out/previous/` and a second run in the same directory is refused while this one holds the lock. End with `... end` (the report step), or `... fail --reason "<why>"` on any abort: that writes `qa-out/failure.json`. The tooling runs the code under test without the platform's tracker, LLM and chat tokens; keep it that way.
 
 ---
 
@@ -34,7 +38,7 @@ BLOCKED with the exact message if credentials or the PR are unavailable. `diff_t
 
 ### 2. Plan, before touching any environment
 Write `qa-out/plan.json` (and a readable `qa-out/plan.md`): every criterion gets a case, plus error and boundary cases; inferred criteria are labelled. Schema and worked example: `references/test-plan.md`. Then:
-`python3 -m scripts.qa.model qa-out/plan.json --url <target> --pr-context qa-out/pr-context.json --tests qa-out/api-tests.sh qa-out/ui-spec.json` (container and worktree targets do not have a URL yet: pass `--url http://127.0.0.1`; add `--allow-mutations` when you will; run it again once the tests are written). NO-GO (exit 2) means fix the plan, the tests or the target. It refuses a plan that has no UI case for a change to UI code, a case id that appears in no test file or sourced helper (it would never run), and a shell syntax error. Give the plan a `summary` (problem, solution), a `look_for` on every UI case, and `required: true` on every scenario the PR or issue spells out step by step: those are the contract and are never swapped for an easier one. CAUTION lists gaps (for example backend code changed but no API/CLI/UNIT case) to carry into the report.
+`python3 -m scripts.qa.model qa-out/plan.json --url <target> --pr-context qa-out/pr-context.json --tests qa-out/api-tests.sh qa-out/ui-spec.json [--instructions F] [--repro]` (container and worktree targets do not have a URL yet: pass `--url http://127.0.0.1`; add `--allow-mutations` when you will; run it again once the tests are written). NO-GO (exit 2) means fix the plan, the tests or the target. It refuses a plan that has no UI case for a change to UI code, a case id that appears in no test file or sourced helper (it would never run), and a shell syntax error. Gate 1 also refuses a plan whose summary lacks the problem or the solution, an API case without `evidence_apis`, an HTTP status written in `expected` that no test asserts, and instructions no case covers. Give the plan a `summary` (problem, solution), a `look_for` on every UI case, and `required: true` on every scenario the PR or issue spells out step by step: those are the contract and are never swapped for an easier one. CAUTION lists gaps (for example backend code changed but no API/CLI/UNIT case) to carry into the report.
 
 ### 3. Environment
 Pick the simplest tier that works; flags, defaults and trust rules are in `references/environments.md`:
@@ -66,9 +70,9 @@ Do not trust the PR description. Compare the diff to the criteria, quoting each 
 ### 6. Report
 ```bash
 python3 -m scripts.qa.report --plan qa-out/plan.json --candidate qa-out/candidate/results.jsonl --pr qa-out/pr-context.json \
-  --findings qa-out/findings.json --env-failure qa-out/candidate/env-failure.json --target-url <url> --out-dir reports
+  --findings qa-out/findings.json --env-failure qa-out/candidate/env-failure.json --candidate-log qa-out/candidate/logs/env.log --target-url <url> --out-dir reports
 ```
-It writes `reports/report.md`, `report.html`, `result.json` (plus `evidence/`, replaced on every run) and prints the status line. `result.json` is a stable contract (`schemaVersion` 1: `verdict`, `problems[{code,message}]`, `exercised[{id,side,channel,status,proof}]`, `duplicates`, `finishedAt`). The same problem in several cases appears once under "Duplicate findings" with a count; that is display-only and never changes the counts. A failure caused by the environment or a broken harness is tagged so it is not blamed on the change (`references/evidence-and-dedup.md`). `--fail-on blocked|not-ready|concerns` makes the process exit 1 at that readiness (default: always 0); `--embed-evidence` inlines small screenshots so `report.html` can be shared alone. Do not rewrite its verdict by hand. A planned automated case that left no result, was skipped or was inconclusive makes the report Not ready; a `required` case that did not execute, a baseline equal to the candidate, or a UI change with no UI case blocks it: zero executed checks is never clean. Pass `--baseline-url` with `--target-url` so the equality check runs.
+It writes `reports/report.md`, `report.html`, `result.json` (plus `evidence/`, replaced on every run) and prints the status line. `result.json` is a stable contract (`schemaVersion` 1: `verdict`, `problems[{code,message}]`, `exercised[{id,side,channel,status,proof}]`, `duplicates`, `finishedAt`). The same problem in several cases appears once under "Duplicate findings" with a count; that is display-only and never changes the counts. A failure caused by the environment or a broken harness is tagged so it is not blamed on the change (`references/evidence-and-dedup.md`). `--fail-on blocked|not-ready|concerns` makes the process exit 1 at that readiness (default: always 0); `--embed-evidence` inlines small screenshots so `report.html` can be shared alone. Do not rewrite its verdict by hand. Gate 2: a case recorded as PASS without evidence (the expected HTTP codes in its exchange log, a screenshot, its `required_checkpoints`) is rejected as "no evidence captured" and the report is Not ready; a plan's `fixed_patterns` found in the candidate log are a problem. A planned automated case that left no result, was skipped or was inconclusive makes the report Not ready; a `required` case that did not execute, a baseline equal to the candidate, or a UI change with no UI case blocks it: zero executed checks is never clean. Pass `--baseline-url` with `--target-url` so the equality check runs.
 
 ---
 
@@ -76,9 +80,15 @@ It writes `reports/report.md`, `report.html`, `result.json` (plus `evidence/`, r
 
 Same plan and same `run-all.sh`, two environments, **one at a time**. Full flow: `references/regression.md`. You are here only because a baseline was given (`--baseline-url`, `--baseline-image` or `--baseline-ref`); if it cannot be started, BLOCKED, never a silent fall back to verify mode. Run the wrapper with `--side baseline`, then `--side candidate`; then `scripts.qa.delta` and `scripts.qa.report --mode regression --delta ...`.
 
-Before running anything, confirm the baseline is a different build from the candidate (different URL, image or ref). A baseline failure that is a timeout, connection error, 502-504, login 429 or a broken harness is INCONCLUSIVE, not a result: a baseline that cannot be set up never turns a candidate pass into FIXED. For a bug-fix or security repro, mark the case `"repro": true` (or pass `--strict-repro` to `scripts.qa.delta`): it must FAIL on the baseline, otherwise the delta is UNVERIFIED because a pass on a bug that never showed proves nothing.
+Before running anything, confirm the baseline is a different build from the candidate (different URL, image or ref). A baseline failure that is a timeout, connection error, 502-504, login 429 or a broken harness is INCONCLUSIVE, not a result: a baseline that cannot be set up never turns a candidate pass into FIXED. For a bug-fix or security repro, mark the case `"repro_phase": "defect"` (or pass `--strict-repro` to `scripts.qa.delta`): it must FAIL on the baseline, otherwise the delta is UNVERIFIED because a pass on a bug that never showed proves nothing. A defect case that fails on the baseline and passes on the candidate is FIX VERIFIED; one that still fails is FIX NOT VERIFIED; a documented `baseline_expect` waiver turns an unusable baseline into BASELINE GAP, a concern instead of a problem.
 
 REGRESSION means pass on baseline and fail on candidate. A case that could not run is INFRA/INCONCLUSIVE and makes the comparison INCOMPLETE; it is never a regression and never clean. A failure on both sides is PRE_EXISTING: report it, do not blame the PR.
+
+---
+
+## Repro mode (`--repro`)
+
+One baseline, no candidate, no diff. Plan the story (setup, control, upgrade, defect cases; `repro_gating` on a control whose failure would make the defect meaningless), run the wrapper once with `--side baseline`, then `python3 -m scripts.qa.report --mode repro --plan qa-out/plan.json --candidate qa-out/baseline/results.jsonl --out-dir reports` (here `--candidate` is the single run's results). Full flow, fields and verdict rules: `references/repro.md`. **Never post the result to the tracker or the PR**: it stays in `reports/` for the user.
 
 ---
 
@@ -102,4 +112,4 @@ Finish with the final status line, mapped as: Ready is `DONE`; Ready with concer
 
 ## Finish
 
-Verify and regression modes end with the status line printed by `scripts.qa.report` as the last line of output. Local mode prints the same shape by hand: `{"status":"DONE","signal":"DONE_WITH_CONCERNS","readiness":"Not ready","executed":12,"failures":2,"summary":"..."}`. Contract and mapping: "Final status line" in `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`; signal definitions: `~/.claude/skills/you-got-skills/skills/shared/completion-signals.md`. Automation must read `readiness` and `failures`: a failing PR is a successful QA run with `status` DONE.
+Verify and regression modes end with the status line printed by `scripts.qa.report` as the last line of output. Local mode prints the same shape by hand: `{"status":"DONE","signal":"DONE_WITH_CONCERNS","readiness":"Not ready","executed":12,"failures":2,"summary":"..."}`. Contract and mapping: "Final status line" in `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`. Read `~/.claude/skills/you-got-skills/skills/shared/completion-signals.md`. Automation must read `readiness` and `failures`: a failing PR is a successful QA run with `status` DONE.

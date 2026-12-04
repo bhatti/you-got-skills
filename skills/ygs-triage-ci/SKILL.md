@@ -1,6 +1,6 @@
 ---
 name: ygs-triage-ci
-description: CI/pipeline failure investigation — classify failure type, reproduce locally, fix or escalate with a structured brief. Faster than ygs-investigate for CI-specific failures.
+description: "Use when a CI or pipeline run fails and you need to classify, reproduce, and fix or escalate it. Faster than ygs-investigate for CI-specific failures."
 argument-hint: "<build-url-or-run-id> [--branch <branch>]"
 ---
 
@@ -46,7 +46,7 @@ State the type before proceeding — the fix path differs per type.
    ```bash
    git diff HEAD~1 -- <relevant-files>
    ```
-4. Reproduce locally using `shared/test-runner.md` before proposing a fix. A lane that went green by running zero tests (a changed filter, path or glob) is the failure, not a fix; and never "fix" CI by weakening it (`shared/gate-integrity.md`)
+4. Reproduce locally using `shared/test-runner.md` before proposing a fix. A lane that went green by running zero tests (a changed filter, path or glob) is the failure, not a fix; and never "fix" CI by weakening it. Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`.
 
 ### Race or flaky test
 Do not rerun until green. Reproduce under amplification (parallel, constrained CPU, shuffled order), force the suspected interleaving to make the failure deterministic, and write the regression test as N concurrent writers or readers, not a sleep. Details and the evidence a fix needs: `ygs-flaky-test`.

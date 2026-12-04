@@ -1,9 +1,6 @@
 ---
 name: ygs-review-ready
-description: >
-  Use before opening a PR, from a pre-push hook, or in CI to get a single pass/fail
-  readiness signal. Runs hygiene, tests, and a quick review pass in one shot. Lighter
-  than ygs-ship — no version bump, no PR creation.
+description: "Use when about to open a PR, from a pre-push hook, or in CI, to get one pass/fail readiness signal from hygiene, tests, and a quick review. Lighter than ygs-ship: no version bump, no PR creation."
 argument-hint: "[--base <branch>] [--head <ref>] [--skip-ci] [--skip-review] [--format json]"
 ---
 
@@ -11,7 +8,7 @@ argument-hint: "[--base <branch>] [--head <ref>] [--skip-ci] [--skip-review] [--
 
 Read `~/.claude/skills/you-got-skills/skills/shared/verification-gate.md` — a PASS here requires fresh command output, not assertion.
 
-A pre-PR gate run in 3 minutes catches the class of issues that cause review churn: debug artifacts, broken tests, MUST-level code review findings. These have the same fix cost before and after the PR opens, but a much lower interruption cost before.
+A pre-PR gate run in 3 minutes catches the class of issues that cause review churn: debug artifacts, broken tests, P1 code review findings. These have the same fix cost before and after the PR opens, but a much lower interruption cost before.
 
 ## When NOT to use
 
@@ -28,7 +25,7 @@ A pre-PR gate run in 3 minutes catches the class of issues that cause review chu
 
 ## Stage 1: Hygiene
 
-Run checks from `~/.claude/skills/you-got-skills/skills/shared/hygiene-checks.md` on the merge-base diff:
+Read `~/.claude/skills/you-got-skills/skills/shared/hygiene-checks.md`. Run its checks on the merge-base diff:
 
 ```bash
 BASE=$(git remote show origin 2>/dev/null | grep "HEAD branch" | sed 's/.*: //' || echo "main")
@@ -41,20 +38,20 @@ Grade each violation as BLOCKER or WARN per the shared file. Any BLOCKER → Sta
 
 Skip if `--skip-ci`.
 
-Run the test suite using `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`. Show the output.
+Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`. Run the test suite with it. Show the output.
 
 - Any test failure → Stage 2 FAIL
 - A run that executed zero tests (exit 0 with "no tests ran", "No tests found", `[no test files]` or a filter that selected nothing) → Stage 2 FAIL, as in the test runner's zero-run rule
 - No tests detected for changed paths → Stage 2 WARN (not FAIL)
-- Diff weakens its own proof (`shared/gate-integrity.md`: skipped tests, loosened assertions, bypassed checks) → Stage 2 WARN per hit, listed for the author to justify
+- Diff weakens its own proof (skipped tests, loosened assertions, bypassed checks) → Stage 2 WARN per hit, listed for the author to justify. Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`.
 
 ## Stage 3: Quick review
 
 Skip if `--skip-review`.
 
 Invoke `/ygs-code-review` on the diff. Treat its findings as:
-- MUST finding → Stage 3 FAIL
-- SHOULD finding → Stage 3 WARN
+- P1 finding → Stage 3 FAIL
+- P2 finding → Stage 3 WARN
 
 ## Output
 

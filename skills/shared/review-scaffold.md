@@ -1,50 +1,37 @@
 # Review Scaffold
 
-Common protocol for all review skills. Individual skills define WHAT to check — this defines HOW to run a review.
+Common protocol for all review skills. Individual skills define WHAT to check; this defines HOW to run a review.
 
-Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the review quality.
+Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. You own the review quality.
+Read `~/.claude/skills/you-got-skills/skills/shared/review-signal-rules.md`. It decides what may be reported.
+Read `~/.claude/skills/you-got-skills/skills/shared/review-proof.md`. It decides what counts as proven.
 
-## Gather context
+## Reviewer stance
 
-Before reviewing code, understand intent:
+Review as the principal engineer who must approve this change before it ships. Judge whether it:
 
-1. Read commit messages on the branch (`git log --oneline main..HEAD`)
-2. Check for a linked task or PR description — what problem is being solved?
-3. If `tasks/in-progress/*.md` exists, read the active task for acceptance criteria
+- solves the right problem at the root, not a symptom, and was needed at all (a config change or a smaller edit may do)
+- fits the existing architecture, conventions and abstractions, and reuses what exists instead of duplicating it
+- is the simplest correct solution: not over-engineered, not under-specified, no unrelated changes
+- holds up under failure, concurrency and scale, and a new reader can predict it from names and structure
 
-Use this context to distinguish "intentional trade-off" from "mistake" during review. A change that looks wrong in isolation may be correct given the goal.
+If the approach is wrong, that is the first finding; line-level issues do not matter when the direction is bad. Explain every finding so a new hire who does not know the code can follow it.
 
 ## Project review rules
 
-**Module-local discovery (per changed file):** For each changed file, walk up the directory tree toward the repository root. At each ancestor directory, look for agent-oriented documentation — common forms include an `agents/` subtree, `AGENTS.md`, `CLAUDE.md`, or other markdown clearly aimed at reviewers and tooling. If any of these contain code review, PR review, or design consistency guidance scoped to that module, merge those requirements into your review plan and execute them alongside the standard checks.
+**Module-local discovery (per changed file):** walk up from each changed file toward the repository root. At each directory look for agent-oriented documentation (an `agents/` subtree, `AGENTS.md`, `CLAUDE.md`, other markdown aimed at reviewers). Merge any review or design guidance scoped to that module into the plan.
 
-**Closest wins:** Instructions in a directory closer to the changed file override conflicting instructions from directories higher in the tree. Apply root- or repo-wide guidance only where it does not conflict with a module-specific doc for the same scope.
+**Closest wins:** guidance nearer the changed file overrides conflicting guidance higher in the tree.
 
-**Project-level rules:** If the project root has `.ygs/review-rules.md`, apply it as baseline review criteria (e.g., "all API handlers must validate tenant context", "no direct DB calls outside repository layer"). Module-local docs override it per the rule above.
-
-Findings from project rules use the same severity/confidence format as all other findings.
+**Project-level rules:** if the repository root has `.ygs/review-rules.md`, apply it as baseline criteria (for example "all API handlers validate tenant context"). It may also list deployment modes, things not to flag and thresholds. It can tighten or add checks, never suppress a P1.
 
 ## Repo-local skill consolidation
 
-Skills have specialist files (security, architecture, sre, testing, etc.). When loading any specialist, check for a repo-local override first:
+Specialist files exist per dimension (security, architecture, sre, testing, ...). Before loading one, check `.claude/skills/<dimension>.md` in the repository.
 
-```bash
-ls .claude/skills/ 2>/dev/null || echo "no repo-local overrides"
-```
-
-**Consolidation protocol — applies to every skill that loads specialist files:**
-
-1. **Check first:** does `.claude/skills/<dimension>.md` exist? (e.g., `security.md`, `architecture.md`, `sre.md`)
-2. **If repo override exists:**
-   - Load it as the **primary** reference for that dimension
-   - Also load the ygs default for that dimension
-   - **Apply:** repo rules first; ygs rules fill any gap the repo file does not cover
-   - **On conflict:** repo wins — the team knows their codebase constraints
-   - Note the override in the Informational section: `(repo-local override applied for <dimension>)`
-3. **If no repo override:** use the ygs default as-is
-4. **Never silently drop ygs rules** — if the repo override doesn't cover a ygs check, apply the ygs check. Only drop a ygs check if the repo file explicitly says to skip it.
-
-**Rationale:** Repo-local overrides encode project-specific constraints (security policies, tenant isolation rules, API conventions) that ygs cannot know. But ygs provides the universal baseline (cyclic deps, CC thresholds, sloppiness signals) that every project benefits from. Consolidation ensures both are applied.
+1. If it exists, load it as the primary reference and also load the ygs default. Repo rules first; ygs fills gaps; on conflict the repo wins. Note `(repo-local override applied for <dimension>)` in the report.
+2. If not, use the ygs default as is.
+3. Never silently drop a ygs check; only drop one the repo file explicitly skips.
 
 ## Getting the diff
 
@@ -52,105 +39,47 @@ ls .claude/skills/ 2>/dev/null || echo "no repo-local overrides"
 git diff main...HEAD --stat 2>/dev/null || git diff master...HEAD --stat 2>/dev/null
 ```
 
-If a PR number is given and `gh` is available:
+For a PR number with `gh` available: `gh pr diff <number>`. Read the full content of every changed file, not only the hunks. Pin the base and head commits as `review-proof.md` says.
 
-```bash
-gh pr diff <number>
-```
+## Severity
 
-Read full file contents for changed files (not just diff hunks).
+One scale for every review skill. Severity says how bad it is if left alone; confidence says how sure you are. Never invent other levels.
 
-## Severity classification
+| Level | Meaning | Examples | Merge impact |
+|-------|---------|----------|--------------|
+| **P1** | Must fix before merge. Wrong behavior or an unmet acceptance criterion, data loss, security hole, bypassed trust boundary, uncapped spend, outage risk, a test or gate weakened to pass that the author cannot justify | corruption on partial failure, auth check missing | Request changes |
+| **P2** | Real defect or maintenance risk. Fix now or track | missing timeout, race with a narrow window, duplicated abstraction, test that proves nothing | Comment |
+| **P3** | Optional improvement, cheap and clearly better | naming, small simplification | Comment |
+| **Question** | A claim you could not prove. Not a severity: it asks the author | "does X also run in mode Y?" | Comment |
 
-Use RFC 2119 keywords consistently across all reviews:
+Escalate to P1 regardless of other judgment: data loss, a bypassed trust boundary, uncapped spend.
 
-| Severity | Meaning | Merge impact |
-|----------|---------|-------------|
-| **MUST** | Violating this blocks approval | Request changes |
-| **SHOULD** | Strong recommendation with clear rationale | Comment |
-| **MAY** | Suggestion, take or leave | Comment |
-
-## Confidence levels
-
-| Level | Meaning |
-|-------|---------|
-| **HIGH** | Certain — mechanical check, provable |
-| **MEDIUM** | Likely — judgment call with evidence |
-| **LOW** | Preference — reasonable people may disagree |
+**Confidence:** HIGH (proven by a reproduction or a quoted line), MEDIUM (judgment with evidence), LOW (preference). A finding you cannot prove is a Question, not a P1 or P2.
 
 ## Finding format
 
-For each finding:
-- **Severity:** MUST | SHOULD | MAY
-- **Confidence:** HIGH | MEDIUM | LOW
-- **File:line** reference
-- **Issue** — what's wrong
-- **Fix** — suggested resolution
+Report by file and line, most severe first. Each finding:
 
-## Principal quality bar
+```
+### P1 | P2 | P3 | Question — <short title>
+`path/to/file.ext:LINE` at head <sha7>   (or: `not in this PR` — say which PR line to anchor the comment to)
+What is wrong: <one or two plain sentences>
+Why it matters: <the failure a user or operator sees>
+Evidence: <command and output, or the quoted lines with file:line>
+Fix: <the change, and why it fixes the cause>
+Comment to author: <1-3 plain sentences ready to post; no tables, no `|` or `>` characters>
+Confidence: HIGH | MEDIUM | LOW
+```
 
-Apply these checks on every review before reporting findings. They are non-negotiable regardless of PR size:
-
-**Performance at scale** — Would this code behave correctly at millions of requests/sec or millions of records?
-- N+1 queries: fetching in a loop what could be a single batched call
-- Serial awaits in loops that could be parallelized
-- Hot-path allocations: object creation per request that should be pooled or cached
-- Unbounded cardinality: map/set keys that grow with unique users or events
-
-**Concurrency & failure** — What fails non-deterministically?
-- Race conditions: check-then-act, find-or-create without locks, TOCTOU
-- Partial failure: if step 2 of 3 fails, what state is the system in?
-- Blast radius: if this component fails, what else goes down?
-
-**Architecture cohesion** — Does this fit the existing design?
-- Does the new code feel native, or does it introduce a disconnected abstraction?
-- Is there an existing abstraction that already does this? (Check before creating new)
-- No circular dependencies; cyclic module refs resolved with proper design, not trait hacks
-- No shallow pass-through layers — deep modules hide complexity behind small interfaces
-
-**Data contract** — Is the data model defined correctly?
-- New data structures defined at the appropriate layer (e.g., in `.proto` for cross-boundary types)
-- No stringly-typed APIs where enums/newtypes exist
-
-## Approach-level review
-
-Before reporting individual findings, assess whether the overall approach is sound:
-- Is this the right solution to the problem, or a well-executed wrong approach?
-- Does the change address the root cause, or paper over a symptom?
-- Would a simpler design achieve the same goal?
-
-If the approach is fundamentally wrong, say so as the first finding — individual code issues are irrelevant if the direction is bad.
-
-## Verification of findings
-
-Before reporting any finding, verify it against the actual code:
-- Confirm the code actually does what you think it does (read surrounding context)
-- Test your mental model against edge cases — would the code really fail this way?
-- If uncertain, mark confidence as LOW and explain what you couldn't verify
-
-Never report a finding you haven't verified against the actual source.
-
-**Quote the evidence.** Every finding carries the exact line(s) that motivate it, copied from the code, not paraphrased. If you cannot quote them, cap the confidence at LOW and move the item to a "Could not verify" appendix instead of the findings list. For a defect in framework-generated or declarative behavior (ORM metaclasses, migrations, decorators, config-driven routing), read the definition, not only a grep of the usage. When a finding is about one call site, grep its siblings and rate severity on the worst one.
-
-## False-positive suppressions
-
-Do not report these; they produce systematic noise:
-- "Add error handling" where the caller or framework already owns the error path
-- "Function too long" on an exhaustive switch, a config or route table, or a table-driven test
-- A null dereference already narrowed by a type guard or an earlier check in the same function
-- N+1 queries over a small, fixed-size loop
-- Hardcoded values in fixtures and test data; `random` used only for jitter or backoff
-- Anything the same diff already addresses elsewhere
-- Style preferences the repo's formatter or linter does not enforce ("I'd do it differently" is not a finding; name the call site or input that reaches the defect)
-
-**Zero findings is a valid result.** Say "no findings" with what was checked; do not pad. Escalate to CRITICAL regardless of other judgement: data loss, a bypassed trust boundary, uncapped spend.
+A problem in a file outside the PR cannot get an inline comment. Mark it `not in this PR` and put it in the Adjacent issues section (`review-synthesis.md`), never among the PR's findings.
 
 ## Verdict
 
-One of:
-- **Approve** — Ship it (no MUST-level findings)
-- **Request changes** — Fix MUST items before merge
-- **Comment** — Suggestions only, no blockers
+- **Approve**: no P1
+- **Request changes**: at least one P1
+- **Comment**: suggestions and questions only
+
+A review with zero findings is valid: say what you checked.
 
 ## Completion
 

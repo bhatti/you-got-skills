@@ -1,7 +1,7 @@
 ---
 name: ygs-ask
 argument-hint: "<your question or request>"
-description: "General-purpose assistant. Answer questions, fetch live data from Jira/GitHub, or explain anything. Slack-friendly output."
+description: "Use when the user asks a general question, wants live data from Jira or GitHub, or needs something explained, with Slack-friendly output."
 ---
 
 # ygs-ask — General-purpose assistant

@@ -1,6 +1,6 @@
 # Gate Integrity
 
-Shared by: `ygs-code-review`, `ygs-review-pr`, `ygs-review-deep`, `ygs-review-ready`, `ygs-ship`
+Shared by: `ygs-code-review`, `ygs-review-pr`, `ygs-review-deep`, `ygs-review-ready`, `ygs-ship`, `ygs-qa`
 
 A change that makes its own proof weaker is the most expensive kind of green: CI passes because the check was loosened, not because the code works. For every hunk in the diff ask one question: **does this make a failure stop being reported?** If yes, it is a finding.
 

@@ -1,6 +1,6 @@
 ---
 name: ygs-observe
-description: Production instrumentation design — structured logging, RED metrics, OpenTelemetry tracing, symptom-based alerting. Use when adding a new feature, service, or critical path that needs to be diagnosable in production.
+description: "Use when adding a feature, service, or critical path that must be diagnosable in production: logging, RED metrics, tracing, and alerting."
 argument-hint: "[feature or service to instrument]"
 ---
 

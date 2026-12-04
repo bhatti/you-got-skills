@@ -14,7 +14,7 @@ For canonical testing rules, read `~/.claude/skills/you-got-skills/skills/shared
 
 - Tests verify behavior (what the code does externally), not implementation (how it does it internally)
 - **Prefer actual method calls:** tests should call the same methods production calls and assert on observable side effects — mock counts for internally-owned code prove nothing; mocks belong only at system boundaries (external HTTP, DB, filesystem, clock, OS)
-- Tests coupled to private methods or internal state break on safe refactors — flag as SHOULD
+- Tests coupled to private methods or internal state break on safe refactors — P2
 - **No test-only production params:** production code must not carry flags, parameters, or injection points added solely for test convenience — if something is hard to test, that is a design signal, not a reason to widen the production interface
 
 ## Test validity
@@ -24,7 +24,7 @@ For canonical testing rules, read `~/.claude/skills/you-got-skills/skills/shared
 
 ## Flaky pattern prevention
 
-- **`time.sleep()` / `Thread.sleep()` in tests is a MUST-level finding** — use condition variables, channels, event-based synchronization, or deterministic sequencing instead; timing-based tests are unreliable under load and in CI
+- **`time.sleep()` / `Thread.sleep()` in tests is a P2 finding** — use condition variables, channels, event-based synchronization, or deterministic sequencing instead; timing-based tests are unreliable under load and in CI
 - Shared mutable state between tests that can bleed across test runs — use fresh instances per test
 - Fixed ports, file paths, or process IDs that conflict in parallel runs — use ephemeral/random values
 - Non-deterministic ordering of results without explicit sorting or set comparison
@@ -45,7 +45,7 @@ For canonical testing rules, read `~/.claude/skills/you-got-skills/skills/shared
 
 ## Don't touch unrelated code
 
-- A diff that modifies comments, formatting, logic, or test cases outside the stated change is scope creep — flag as SHOULD with a question asking if the change is intentional
+- A diff that modifies comments, formatting, logic, or test cases outside the stated change is scope creep — P2 with a question asking if the change is intentional
 - Don't change log messages, error messages, or existing comments needlessly — downstream systems may have regex keyed on them, and unnecessary churn obscures the real change
 
 ## Dead test code
@@ -58,12 +58,7 @@ For canonical testing rules, read `~/.claude/skills/you-got-skills/skills/shared
 
 | Severity | Example |
 |----------|---------|
-| MUST | New security or data-integrity code with no test |
-| MUST | Test that always passes regardless of implementation (no assertions) |
-| MUST | `sleep`-based synchronization introduced in a test |
-| SHOULD | Entire new feature path with no integration test |
-| SHOULD | Mock of internally-owned code replacing an actual method call |
-| SHOULD | Production method modified to accept test-only flag/param |
-| SHOULD | Flaky pattern introduced (shared state, fixed ports, non-deterministic ordering) |
-| MAY | Missing edge case on a low-risk path |
-| MAY | Test comment that restates what the code does rather than why |
+| P1 | New security or data-integrity code with no test; test that always passes regardless of implementation (no assertions); a test or gate weakened to pass |
+| P2 | `sleep`-based synchronization or another flaky pattern introduced (shared state, fixed ports, non-deterministic ordering) |
+| P2 | Entire new feature path with no integration test; mock of internally-owned code replacing an actual method call; production method modified to accept test-only flag/param |
+| P3 | Missing edge case on a low-risk path; test comment that restates what the code does rather than why |

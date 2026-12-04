@@ -1,6 +1,6 @@
 ---
 name: ygs-estimate
-description: Complexity-based estimation — t-shirt sizing at feature level, story points at task level, capacity planning with KTLO/oncall/vacation buffers. Use before WBS or when management needs timelines.
+description: "Use when management needs timelines or before a WBS: t-shirt size a feature, point a task, or plan capacity with KTLO, oncall, and vacation buffers."
 ---
 
 # Estimate
@@ -17,7 +17,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` —
 
 Read the PRD and TRD (if available):
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md` to locate the PRD and TRD.
+Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Use it to locate the PRD and TRD.
 
 If no docs exist, work from whatever the user provides.
 

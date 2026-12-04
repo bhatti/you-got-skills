@@ -50,7 +50,7 @@ Do not: [explicit exclusions]
 
 **Sequential pipeline:** Output of Agent A becomes input to Agent B. Pass only the output, not the full Agent A transcript.
 
-**Fail fast:** If any agent returns a CRITICAL finding, stop dispatching remaining agents and surface immediately. Critical findings invalidate the completion gate.
+**Fail fast:** If any agent returns a P1 finding, stop dispatching remaining agents and surface immediately. P1 findings invalidate the completion gate.
 
 ## When NOT to Parallelize
 

@@ -1,6 +1,6 @@
 ---
 name: ygs-handoff
-description: Compress the current session into a structured handoff doc for the next session — open tasks, key decisions, context gaps, and suggested next actions.
+description: "Use when ending a session that the next session must continue, to capture open tasks, key decisions, context gaps, and suggested next actions."
 argument-hint: "[--output <path>]"
 ---
 
@@ -12,7 +12,7 @@ Produce a durable handoff document that lets the next session (or a fresh agent)
 
 ## Step 1: Capture current task state
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/tracker.md` to read task state:
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Use it to read task state:
 
 ```bash
 ls tasks/in-progress/*.md 2>/dev/null

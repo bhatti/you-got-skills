@@ -1,6 +1,6 @@
 ---
 name: ygs-perf-optimize
-description: Structured performance optimization — baseline, optimize one change at a time, prove improvement with statistical significance (Welch t-test), regression guard. Evidence required before and after.
+description: "Use when something is slow and an optimization must be proven with before-and-after measurements and statistical significance."
 argument-hint: "<what is slow> [--runs N] [--budget N]"
 ---
 

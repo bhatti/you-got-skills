@@ -85,11 +85,11 @@ grep -rn "^class.*Error\|^class.*Exception\|^type.*Error " \
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Same function name exported from 4+ different modules | CRITICAL | HIGH |
-| 3+ same-named utility files with overlapping symbols | HIGH | HIGH |
-| Same function name in 2–3 different modules | HIGH | HIGH |
-| Parallel HTTP/config/error implementation in 2 modules | MEDIUM | MEDIUM |
-| Same-named file in 2 modules with non-overlapping symbols | LOW | HIGH |
+| Same function name exported from 4+ different modules | P2 | HIGH |
+| 3+ same-named utility files with overlapping symbols | P2 | HIGH |
+| Same function name in 2–3 different modules | P2 | HIGH |
+| Parallel HTTP/config/error implementation in 2 modules | P3 | MEDIUM |
+| Same-named file in 2 modules with non-overlapping symbols | P3 | HIGH |
 
 ## Finding format
 

@@ -1,6 +1,6 @@
 ---
 name: ygs-review-prd
-description: Review and critique a PRD for completeness, clarity, and feasibility. Use after creating or receiving a PRD.
+description: "Use when a PRD has just been created or received, to critique it for completeness, clarity, and feasibility."
 ---
 
 # Review PRD
@@ -11,7 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` —
 
 If the user specified a file, read it. Otherwise:
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md` to locate the PRD.
+Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Use it to locate the PRD.
 
 Ask the user which PRD to review if multiple exist.
 
@@ -23,7 +23,7 @@ Evaluate the PRD on:
 2. **User definition** — Is the target user well-defined (not "everyone")?
 3. **Success criteria** — Are they measurable and time-bound?
 4. **Requirements** — Are P0/P1/P2 clearly prioritized? Any P0 that should be P1?
-5. **EARS compliance** — Do behavioral requirements use a named EARS pattern? (see `shared/ears-patterns.md`)
+5. **EARS compliance** — Do behavioral requirements use a named EARS pattern? Read `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`.
    - Are `WHEN` (event-driven) and `WHILE` (state-driven) requirements present where expected?
    - Are `IF/THEN` (unwanted behaviour) requirements present for every MUST? Missing failure modes = incomplete.
    - Are optional features marked `WHERE`, not buried as inline conditionals?
@@ -32,7 +32,7 @@ Evaluate the PRD on:
 7. **Feasibility** — Are there technical or resource blockers?
 8. **Dependencies** — Are external dependencies identified?
 9. **Gaps** — Missing user stories? Unasked questions?
-10. **Non-functional requirements** — Load `~/.claude/skills/you-got-skills/skills/shared/nfr-checklist.md`. A PRD is incomplete if any of the following is absent AND not explicitly scoped out with justification:
+10. **Non-functional requirements** — Read `~/.claude/skills/you-got-skills/skills/shared/nfr-checklist.md`. A PRD is incomplete if any of the following is absent AND not explicitly scoped out with justification:
     - Performance target (response time or throughput with a concrete number)
     - Reliability/SLO (availability percentage or error budget)
     - Security model (who can call this, what data is sensitive)
@@ -44,12 +44,12 @@ Evaluate the PRD on:
 
 Produce a structured review with:
 - **Strengths** — What's well done
-- **Issues** — Problems to fix (severity: blocker/major/minor)
+- **Issues** — Problems to fix, each rated P1 (blocks approval), P2 or P3. Read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`. It defines the scale.
 - **Questions** — Things that need answers before proceeding
 - **Recommendation** — Approve / Revise / Rethink
 
 Report **DONE** or **DONE_WITH_CONCERNS** based on findings.
 
 **Suggest next steps:**
-- If MUST items found → suggest `/ygs-refine-prd` to resolve them before approval
+- If P1 issues found → suggest `/ygs-refine-prd` to resolve them before approval
 - If approved → suggest `/ygs-wbs` to decompose into tasks, or `/ygs-estimate` for timeline

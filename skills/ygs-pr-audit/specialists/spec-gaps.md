@@ -135,11 +135,11 @@ For each PR, look for evidence that spec gaps caused rework:
 
 | Condition | Severity |
 |-----------|----------|
-| Spec gap led to revert or follow-up PR fixing the same feature | CRITICAL |
-| Human reviewer explicitly flagged spec issue (confusion keyword match) | HIGH |
-| No acceptance criteria on PR with >200 lines changed | MEDIUM |
-| Implicit assumption only (author comment, no reviewer flag) | MEDIUM |
-| No linked issue but PR is small (<50 lines) and straightforward | LOW |
+| Spec gap led to revert or follow-up PR fixing the same feature | P1 |
+| Human reviewer explicitly flagged spec issue (confusion keyword match) | P2 |
+| No acceptance criteria on PR with >200 lines changed | P2 |
+| Implicit assumption only (author comment, no reviewer flag) | P3 |
+| No linked issue but PR is small (<50 lines) and straightforward | P3 |
 
 ## Finding format
 

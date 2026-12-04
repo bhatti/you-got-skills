@@ -1,10 +1,6 @@
 ---
 name: ygs-prototype
-description: >
-  Use when the right design can't be settled in the abstract — build something
-  concrete to react to. Two modes: logic/state model (interactive HTML state machine)
-  or UI look (multiple visually distinct variants). Not for proving technical
-  feasibility — use ygs-spike for that.
+description: "Use when the right design can't be settled in the abstract and a concrete thing is needed to react to: a logic/state model (interactive HTML) or UI variants. Not for technical feasibility; use ygs-spike."
 argument-hint: "[<design-question>] [--mode logic|ui]"
 ---
 

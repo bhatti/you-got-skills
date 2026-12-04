@@ -1,6 +1,6 @@
 ---
 name: ygs-ui-review
-description: Review UI/UX changes for accessibility, consistency, and responsiveness. Use for frontend changes.
+description: "Use when a frontend change needs review for accessibility, consistency, and responsiveness."
 ---
 
 # UI Review

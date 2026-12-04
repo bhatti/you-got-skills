@@ -1,6 +1,6 @@
 ---
 name: ygs-interview
-description: One-question-at-a-time intent extraction for underspecified asks. Closes the want-vs-stated-want gap before any plan, spec, or code is written. Use when an ask is vague, missing success criteria, or conventional rather than specific.
+description: "Use when an ask is vague, missing success criteria, or conventional rather than specific, before any plan, spec, or code is written."
 argument-hint: "[topic or paste the ask]"
 ---
 

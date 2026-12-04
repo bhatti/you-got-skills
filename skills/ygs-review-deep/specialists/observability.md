@@ -49,8 +49,7 @@ For the full instrumentation design guide, read `~/.claude/skills/you-got-skills
 
 | Severity | Example |
 |----------|---------|
-| MUST | Ungated debug logs or PII in log output |
-| MUST | Critical failure path with no log and no metric |
-| SHOULD | New latency-sensitive path with no duration metric |
-| SHOULD | High-cardinality metric label added |
-| MAY | Missing DEBUG log that would aid future diagnosis |
+| P1 | PII in log output |
+| P2 | Ungated debug logs; critical failure path with no log and no metric |
+| P2 | New latency-sensitive path with no duration metric; high-cardinality metric label added |
+| P3 | Missing DEBUG log that would aid future diagnosis |

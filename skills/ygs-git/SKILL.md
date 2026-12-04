@@ -1,6 +1,6 @@
 ---
 name: ygs-git
-description: Git commit discipline and release versioning — atomic commits, save-point pattern, semantic versioning, changelog hygiene. Use during development to maintain a clean, recoverable history.
+description: "Use when working in a repo and history must stay clean and recoverable: atomic commits, save points, semantic versioning, and changelog hygiene."
 argument-hint: "[optional: review current branch / release <version>]"
 ---
 

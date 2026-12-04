@@ -43,7 +43,6 @@ Reference `~/.claude/skills/you-got-skills/skills/shared/dep-audit.md` for depen
 
 | Severity | Example |
 |----------|---------|
-| MUST | Injection vector, missing auth check, hardcoded secret |
-| MUST | Weak crypto on sensitive data, timing attack on token comparison |
-| SHOULD | Unpinned dependency, missing input sanitization on low-risk input |
-| MAY | Logging verbosity that could leak non-sensitive internal state |
+| P1 | Injection vector, missing auth check, hardcoded secret, weak crypto on sensitive data, timing attack on token comparison |
+| P2 | Unpinned dependency, missing input sanitization on low-risk input |
+| P3 | Logging verbosity that could leak non-sensitive internal state |

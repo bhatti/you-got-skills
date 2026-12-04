@@ -49,14 +49,14 @@ Only flag rubber-stamp when ALL three conditions hold:
 2. PR was approved and merged
 3. Change has HIGH or MEDIUM blast-radius:
 
-   **HIGH blast-radius → flag as HIGH finding:**
+   **HIGH blast-radius → flag as a P2 finding:**
    - Security/auth/ACL — even a 2-line change to access-control or permission checks
    - Feature flags (`flags.yml`, `FeatureFlags.*`) — directly affects live production behavior
    - Billing, payments, or financial data pipelines
    - Query execution engines (ClickHouse, SQL query builders)
    - Data migrations or schema changes
 
-   **MEDIUM blast-radius → flag as MEDIUM finding:**
+   **MEDIUM blast-radius → flag as a P3 finding:**
    - Production configuration (`config/prod.*`, `.env.production`)
    - Infrastructure-as-code (`terraform/`, `k8s/`, `deploy/`, pipeline files)
    - API surface changes (routes, request/response schemas, public interface contracts)
@@ -86,8 +86,8 @@ Bot-authored PRs (any PR whose author's username ends with `bot`, or known AI co
 **Minimum acceptable review for bot-authored PRs**:
 - ≥1 substantive human comment from a reviewer who can verify correctness — not just LGTM or approval
 - The reviewer should state **what they validated** (e.g., "Verified the forecast threshold change: when no prediction data, the No forecast preview message is now shown correctly")
-- Silent approval or rubber-stamp phrases on a bot-authored PR = MEDIUM finding
-- Silent approval on a bot-authored PR touching HIGH blast-radius files = HIGH finding
+- Silent approval or rubber-stamp phrases on a bot-authored PR = P3 finding
+- Silent approval on a bot-authored PR touching HIGH blast-radius files = P2 finding
 
 **Positive pattern**: Bot PRs that received thorough review (≥3 substantive comments, AC-aligned) are worth calling out as examples of correct bot-human collaboration.
 
@@ -136,7 +136,7 @@ rollback_keywords: "rollback", "revert", "feature flag", "gradual rollout", "can
 1. Did the author create a follow-up Jira/GitHub issue to track the limitation?
 2. Is the limitation documented in AUTHZ.md, ARCHITECTURE.md, or a relevant `docs/` file?
 
-If neither, report as `[PRACTICE]` MEDIUM — undocumented known limitations become invisible technical debt.
+If neither, report as `[PRACTICE]` P3 — undocumented known limitations become invisible technical debt.
 
 **SRE readiness signals** (check for absence):
 - Observability: new code paths with no logging, metrics, or tracing
@@ -230,20 +230,20 @@ For aggregate audit, track rates and trends — not per-function detail. Flag on
 
 | Anti-pattern | Detection | Severity |
 |--------------|-----------|----------|
-| Oversized PRs (>800 LOC) that had post-merge fixes | Size + follow-up PR correlation | HIGH |
-| Rubber-stamp reviews on high-risk changes (blast-radius areas: auth/flags/config/infra regardless of LOC) | Approved with zero substantive comments on high blast-radius PR | HIGH |
-| No tests with production changes (3+ consecutive PRs) | Test file absence pattern | MEDIUM |
-| Missing changelogs for user-facing changes | No CHANGELOG/docs update on feature PRs | MEDIUM |
-| No rollback plan for infrastructure changes | Missing revert instructions on infra PRs | MEDIUM |
+| Oversized PRs (>800 LOC) that had post-merge fixes | Size + follow-up PR correlation | P2 |
+| Rubber-stamp reviews on high-risk changes (blast-radius areas: auth/flags/config/infra regardless of LOC) | Approved with zero substantive comments on high blast-radius PR | P2 |
+| No tests with production changes (3+ consecutive PRs) | Test file absence pattern | P2 |
+| Missing changelogs for user-facing changes | No CHANGELOG/docs update on feature PRs | P3 |
+| No rollback plan for infrastructure changes | Missing revert instructions on infra PRs | P2 |
 | CI bypass patterns | Admin merge with failing checks | HIGH |
-| Tech-debt accumulation (>20% PRs add TODO/FIXME) | Debt marker count in diffs | MEDIUM |
-| Pattern divergence (3+ PRs with inconsistent approaches) | Reviewer "use existing X" comments | MEDIUM |
-| Low cleanup ratio (<5% refactor/cleanup PRs) | PR title/label classification | LOW |
-| Brittle tests (timing, excessive mocking, env-dependent) | Test file analysis + reviewer comments | MEDIUM |
-| High-risk change with no substantive review | Blast radius vs review depth mismatch | HIGH |
-| Conflicting changes across PRs | Same files modified with divergent intent | MEDIUM |
-| Verbosity accumulation (3+ PRs with reviewer "simplify/trivial/redundant" comments) | Comment keyword scan | MEDIUM |
-| Complexity creep (3+ PRs introducing large functions without decomposition) | Large function block count in diffs | MEDIUM |
+| Tech-debt accumulation (>20% PRs add TODO/FIXME) | Debt marker count in diffs | P3 |
+| Pattern divergence (3+ PRs with inconsistent approaches) | Reviewer "use existing X" comments | P3 |
+| Low cleanup ratio (<5% refactor/cleanup PRs) | PR title/label classification | P3 |
+| Brittle tests (timing, excessive mocking, env-dependent) | Test file analysis + reviewer comments | P2 |
+| High-risk change with no substantive review | Blast radius vs review depth mismatch | P2 |
+| Conflicting changes across PRs | Same files modified with divergent intent | P2 |
+| Verbosity accumulation (3+ PRs with reviewer "simplify/trivial/redundant" comments) | Comment keyword scan | P3 |
+| Complexity creep (3+ PRs introducing large functions without decomposition) | Large function block count in diffs | P2 |
 
 ## Finding format
 

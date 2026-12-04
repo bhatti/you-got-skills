@@ -1,6 +1,6 @@
 ---
 name: ygs-refine-architecture
-description: Refine system architecture through structured questioning — challenges module depth, identifies shallow modules, tests seam boundaries. For larger changes spanning multiple components. Best with reasoning model (Opus-class).
+description: "Use when a larger change spans multiple components and its architecture needs challenging for module depth and seam boundaries. Best with reasoning model (Opus-class)."
 ---
 
 # Refine Architecture

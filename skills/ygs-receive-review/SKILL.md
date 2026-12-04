@@ -1,6 +1,6 @@
 ---
 name: ygs-receive-review
-description: Receive and evaluate code review feedback — before implementing suggestions, especially when feedback seems unclear, technically questionable, or conflicts with the design. Use after getting review comments from ygs-review-pr, ygs-code-review, or a human reviewer.
+description: "Use when review comments have arrived from ygs-review-pr, ygs-code-review, or a human, before implementing them, especially when feedback is unclear, questionable, or conflicts with the design."
 argument-hint: "[paste review findings or PR URL]"
 ---
 
@@ -49,9 +49,11 @@ Work through all feedback before acting on any of it.
 
 **External / unfamiliar reviewer:** Skeptical but thorough. Check every factual claim. Reasonable to push back with evidence. Quality varies widely.
 
+**Bot or third-party review findings:** Never apply blindly. Verify each against the code, then apply the same signal rules a reviewer must meet. Read `~/.claude/skills/you-got-skills/skills/shared/review-signal-rules.md`. A finding that fails them (unproven, style-only, already handled elsewhere) is dismissed with a one-line reason, not implemented.
+
 ## Forbidden Responses
 
-Do not write these — they are social padding that demonstrate no understanding:
+No performative agreement: verify before agreeing, and when the code disagrees with the reviewer, push back with the technical reason. Do not write these — they are social padding that demonstrate no understanding:
 
 - "You're absolutely right!"
 - "Great point!"
@@ -78,7 +80,7 @@ Push back requires evidence and an alternative. "I don't think so" is not a push
 
 ## Implementation Priority Order
 
-1. **Correctness / data loss / security** — fix immediately, these block everything
+1. **P1: correctness / data loss / security** — fix immediately, these block everything
 2. **API contracts and public interfaces** — affects other code, fix before moving on
 3. **Test coverage gaps** — add missing tests
 4. **Design and structural cleanups** — improve once correctness is established

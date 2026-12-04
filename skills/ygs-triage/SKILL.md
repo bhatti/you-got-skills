@@ -1,6 +1,6 @@
 ---
 name: ygs-triage
-description: Triage issues through a state machine — classify, reproduce, write agent briefs, track out-of-scope rejections. Use when creating issues, triaging bugs/features, or preparing work for agents.
+description: "Use when creating issues, triaging bugs or features, or preparing work for agents, with classification, reproduction, agent briefs, and out-of-scope tracking."
 argument-hint: "[#issue] [--query <text>]"
 ---
 

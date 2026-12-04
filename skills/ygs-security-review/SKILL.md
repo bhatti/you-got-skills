@@ -1,6 +1,6 @@
 ---
 name: ygs-security-review
-description: Security audit and red-team review. Checks OWASP top 10, auth, secrets, injection, supply chain, and adversarial attack paths. Best with reasoning model (Opus-class).
+description: "Use when a change or system needs a security audit or red-team review of OWASP top 10, auth, secrets, injection, supply chain, and attack paths. Best with reasoning model (Opus-class)."
 ---
 
 # Security Review
@@ -46,7 +46,7 @@ Follow the diff protocol from `shared/review-scaffold.md`. Read full file conten
 - Missing encryption for sensitive data at rest/transit
 
 ### Supply chain
-- Follow `~/.claude/skills/you-got-skills/skills/shared/dep-audit.md` for polyglot dependency vulnerability scanning.
+- Read `~/.claude/skills/you-got-skills/skills/shared/dep-audit.md`. Use it for polyglot dependency vulnerability scanning.
 - Unpinned dependencies that could be hijacked
 - Deserialization of untrusted data (pickle, YAML.load, eval)
 
@@ -74,7 +74,7 @@ For each exposed endpoint or user-facing flow, think like an attacker:
 ## Step 4: Report
 
 For each finding:
-- **Severity:** Critical | High | Medium | Low
+- **Severity:** P1 (exploitable now or data exposure) | P2 (needs a precondition or limited impact) | P3 (hardening)
 - **Location:** file:line
 - **Attack scenario:** How an attacker exploits this
 - **Recommended fix**

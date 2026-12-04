@@ -1,6 +1,6 @@
 ---
 name: ygs-review-trd
-description: Review a TRD for architectural soundness, testability, operational readiness, and risk. Use after creating a TRD.
+description: "Use when a TRD has just been created, to review it for architectural soundness, testability, operational readiness, and risk."
 ---
 
 # Review TRD
@@ -11,7 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` —
 
 If the user specified a file, read it. Otherwise:
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md` to locate the TRD and linked PRD.
+Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Use it to locate the TRD and linked PRD.
 
 Read `~/.claude/skills/you-got-skills/templates/trd.md` and `~/.claude/skills/you-got-skills/templates/design-doc.md` as structural references for completeness checking.
 
@@ -29,10 +29,7 @@ Read `~/.claude/skills/you-got-skills/templates/trd.md` and `~/.claude/skills/yo
 - Is abstraction warranted or premature? (Multiple consumers, or just one?)
 
 ### Design principles
-For each architectural choice, classify as:
-- **MUST** — Violating this blocks approval (security, data integrity, backwards compat)
-- **SHOULD** — Strong recommendation with clear rationale
-- **MAY** — Suggestion, take or leave
+Read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`. Rate each architectural finding P1, P2 or P3 on that scale; P1 covers security, data integrity and backwards-compat violations.
 
 ### Testability
 - Can components be tested with real implementations (not mocks of internal code)?
@@ -48,7 +45,7 @@ For each architectural choice, classify as:
 
 ### NFR traceability
 
-Load `~/.claude/skills/you-got-skills/skills/shared/nfr-checklist.md`. For each NFR category in the linked PRD:
+Read `~/.claude/skills/you-got-skills/skills/shared/nfr-checklist.md`. For each NFR category in the linked PRD:
 
 - Is there a named component, module, or design decision in the TRD that satisfies it?
 - If the PRD NFR was vague ("must be fast"), does the TRD make it concrete and measurable?
@@ -72,14 +69,14 @@ The TRD should close the loop opened by the PRD's EARS requirements. For each P0
 
 Missing traceability means the TRD may be architecturally complete but functionally incomplete — it doesn't prove the system will satisfy the requirements it was written to implement.
 
-Reference: `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`
+Read `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`.
 
 ## Step 6: Report
 
 - **Strengths** — Solid design choices
-- **MUST fix** — Blockers (severity: blocks approval)
-- **SHOULD fix** — Strong recommendations
-- **MAY improve** — Suggestions
+- **P1** — Blockers (blocks approval)
+- **P2** — Strong recommendations
+- **P3** — Suggestions
 - **Questions** — Ambiguities needing resolution
 - **Recommendation** — Approve / Revise / Rethink
 

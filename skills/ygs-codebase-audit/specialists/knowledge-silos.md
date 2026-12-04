@@ -78,14 +78,14 @@ done | head -5
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Top-5 hotspot where single author wrote >80% AND last commit >90 days ago | CRITICAL | HIGH |
-| Top-5 hotspot where single author wrote >80% (still active) | HIGH | HIGH |
-| Fix: commit ratio > 40% | HIGH | HIGH |
-| Top-10 hotspot where single author wrote >75% | HIGH | HIGH |
-| Large commits (>15 files) > 10% of all commits | MEDIUM | HIGH |
-| Fix: ratio 25–40% | MEDIUM | HIGH |
-| Vague commits > 15% of all commits | MEDIUM | HIGH |
-| AI-coauthored > 60% of commits | LOW | HIGH (informational) |
+| Top-5 hotspot where single author wrote >80% AND last commit >90 days ago | P2 | HIGH |
+| Top-5 hotspot where single author wrote >80% (still active) | P2 | HIGH |
+| Fix: commit ratio > 40% | P2 | HIGH |
+| Top-10 hotspot where single author wrote >75% | P2 | HIGH |
+| Large commits (>15 files) > 10% of all commits | P3 | HIGH |
+| Fix: ratio 25–40% | P3 | HIGH |
+| Vague commits > 15% of all commits | P3 | HIGH |
+| AI-coauthored > 60% of commits | P3 | HIGH |
 
 ## Finding format
 

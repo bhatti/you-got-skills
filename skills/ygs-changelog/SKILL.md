@@ -1,6 +1,6 @@
 ---
 name: ygs-changelog
-description: Generate a structured changelog from git history and completed task files. Use for release notes, sprint summaries, or CHANGELOG.md updates.
+description: "Use when preparing release notes, a sprint summary, or a CHANGELOG.md update from git history and completed task files."
 argument-hint: "[--since <tag-or-date>] [--format release|sprint|markdown]"
 ---
 

@@ -1,11 +1,7 @@
 ---
 name: ygs-codebase-audit
 argument-hint: "[<repo-url>] [--commits 1000] [--focus all|architecture|security|tests|duplicates|health|sloppiness] [--target <branch>]"
-description: "Post-merge codebase archaeology — 8-dimension specialist audit across hotspots,
-  architecture drift, security, duplicate abstractions, test health, SRE/operational reliability,
-  knowledge silos, and sloppiness (verbosity/erosion/churn×complexity). Produces ranked findings
-  with file:line evidence and a benchmark-calibrated metrics dashboard.
-  Run after teams have shipped at scale, especially with AI-generated code."
+description: "Use when a team has shipped at scale, especially with AI-generated code, and you need a ranked, evidence-backed audit of hotspots, architecture drift, security, duplication, test health, reliability, knowledge silos, and sloppiness."
 ---
 
 # ygs-codebase-audit — Post-Merge Codebase Archaeology
@@ -36,7 +32,7 @@ Run commands. Read output. Report only what you can prove.
 3. If the output confirms the issue → report it with the evidence snippet.
 4. If the output is empty or ambiguous → **omit the finding entirely**.
 
-A missing finding is better than a wrong one. Unverified observations go in the **Informational** section only, clearly labeled `(unverified)`.
+A missing finding is better than a wrong one. An unproven observation is a Question, not a finding: list it under **Questions**, labeled `(unverified)`.
 
 **Evidence required for every finding:**
 ```
@@ -64,7 +60,7 @@ ls .claude/skills/ 2>/dev/null \
 For each dimension where a repo-local file exists:
 - Read the repo-local file **first** as primary (project-specific rules — priority on conflicts)
 - **Also** read the ygs specialist below (the ygs paths below always point to the ygs baseline regardless of any override)
-- Consolidate: repo wins on conflicts; ygs fills any gap not covered; note override in Informational
+- Consolidate: repo wins on conflicts; ygs fills any gap not covered; note the override under Questions
 
 Never drop ygs checks silently — either apply them or note "repo overrides this check."
 
@@ -81,10 +77,10 @@ Read each specialist reference file:
 - `~/.claude/skills/you-got-skills/skills/ygs-codebase-audit/specialists/sloppiness.md`
 
 Also read the shared sloppiness reference (loaded by the sloppiness specialist — no need to re-read):
-- `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`
+- Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`.
 
 Also read for design-level analysis:
-- `~/.claude/skills/you-got-skills/skills/shared/design-principles.md` — SOLID checklist, package cohesion rules, stability metric formulas (I, A, D), hotspot coupling analysis. The architecture specialist uses this.
+- Read `~/.claude/skills/you-got-skills/skills/shared/design-principles.md`. SOLID checklist, package cohesion rules, stability metric formulas (I, A, D), hotspot coupling analysis. The architecture specialist uses this.
 
 ### 1d. Read pre-computed git statistics
 The runner has already computed git statistics and placed them in the **Repository Analysis Data** block in the prompt. Use that data as your primary quantitative source. For any statistic not in the pre-computed data, run git commands directly.
@@ -111,7 +107,7 @@ Work through each specialist file in order. For each dimension:
 2. Collect findings tagged with their dimension: `[HOTSPOT]`, `[ARCH]`, `[SECURITY]`, `[DUP]`, `[TEST]`, `[SRE]`, `[SILO]`, `[COMMIT]`, `[SLOP]`.
 3. For every finding, record: severity, confidence, file:line, evidence command, actual output.
 
-**Verification gate (from review-scaffold.md):** Before adding any finding to your list, ask: "Did I run a command and see this in the output?" If yes → keep it. If no → discard it or downgrade to Informational.
+**Verification gate (from review-scaffold.md):** Before adding any finding to your list, ask: "Did I run a command and see this in the output?" If yes → keep it. If no → discard it or move it to Questions.
 
 ---
 
@@ -120,8 +116,8 @@ Work through each specialist file in order. For each dimension:
 ### 3a. Deduplicate and rank
 
 - If two dimensions flag the same file for the same issue, keep the higher-severity finding and note the secondary dimension.
-- Rank: CRITICAL → HIGH → MEDIUM → LOW, then by dimension within each tier.
-- For CRITICAL findings, verify once more before including.
+- Rank: P1 → P2 → P3, then by dimension within each tier.
+- For P1 findings, verify once more before including.
 
 ### 3b. Compute the Metrics Dashboard
 
@@ -153,17 +149,17 @@ Write **two** output files:
 
 **1. `reports/slack_summary.md`** — Slack-optimized digest.
 This is what appears in Slack by default (users pass `--full` to get the complete report).
-Include ALL critical and high findings; keep each bullet to one line.
+Include ALL P1 and P2 findings; keep each bullet to one line.
 
 ```markdown
 ### Executive Summary
-[2–3 sentences: overall code health verdict, most critical risk, fix:revert ratio signal]
+[2–3 sentences: overall code health verdict, top risk, fix:revert ratio signal]
 
-### Critical & High Findings
-• [DIM] **Title** — `file:line` | CRITICAL
-• [DIM] **Title** — `file:line` | HIGH
-• [DIM] **Title** — `file:line` | HIGH
-[list every critical and high finding, one line each; omit medium/low]
+### P1 & P2 Findings
+• [DIM] **Title** — `file:line` | P1
+• [DIM] **Title** — `file:line` | P2
+• [DIM] **Title** — `file:line` | P2
+[list every P1 and P2 finding, one line each; omit P3]
 
 ### Metrics Dashboard
 *Fix ratio:* X% · *Avg files/commit:* X.X · *Single-author hotspots:* N
@@ -181,7 +177,7 @@ One line per finding — no Evidence/Impact sub-bullets. The full report has the
 
 ```markdown
 ## Codebase Audit — [org/repo] @ [branch] — [YYYY-MM-DD]
-**[N] commits analyzed · [N] critical · [N] high · [N] medium · [N] low**
+**[N] commits analyzed · [N] P1 · [N] P2 · [N] P3**
 
 ### Executive Summary
 [2-3 sentences: most important risk, fix: ratio signal, top hotspot file with churn count.
@@ -189,7 +185,7 @@ Mention if any dimension came back clean.]
 
 ---
 
-### Critical Findings
+### P1 Findings
 
 #### [DIM] <Title> — `<file>:<line>` | Confidence: HIGH
 **Evidence:** `<command run>` → `<actual output, first 3-5 lines>`
@@ -198,28 +194,25 @@ Mention if any dimension came back clean.]
 
 ---
 
-### High Findings
+### P2 Findings
 
 #### [DIM] <Title> — `<file>` | Confidence: HIGH
 **Evidence:** `<command>` → `<output>`
 **Impact:** [...]
 **Recommendation:** [...]
 
-[repeat for each high finding]
+[repeat for each P2 finding]
 
 ---
 
-### Medium Findings
-
-#### [DIM] <Title> — `<file>` | Confidence: HIGH/MEDIUM
-**Evidence:** [...]
-
----
-
-### Low / Informational
+### P3 Findings
 
 | Dimension | Observation | File |
 |-----------|-------------|------|
+
+### Questions
+
+[unproven observations, labeled `(unverified)`]
 
 ---
 
@@ -238,7 +231,7 @@ Mention if any dimension came back clean.]
 | High-mass functions (CC>10) | N | 0 ideal | 🟢/🟡/🔴 | Functions where cyclomatic complexity exceeds 10. Each branch needs a test; CC>15 is virtually untestable. |
 | Churn × CC hotspots | N | 0 ideal (high churn + CC>10) | 🟢/🟡/🔴 | Files in the "risky quadrant": both frequently changed AND containing high-CC functions. Highest defect probability in the codebase. |
 | Avg instability score (I) | 0.x | < 0.5 healthy · 0.5–0.7 warning · > 0.7 concern | 🟢/🟡/🔴 | Mean instability I = Ce/(Ca+Ce) across non-leaf, non-test modules. I > 0.7 for core/shared modules means high outbound coupling — changes propagate widely. See `shared/design-principles.md` Section 3 for detection commands. |
-| ADP cycle count | N | 0 | 🟢/🔴 | Number of confirmed circular dependency groups. Any cycle is a MUST-fix: they prevent independent module testing, create compilation order issues, and block incremental deployment. |
+| ADP cycle count | N | 0 | 🟢/🔴 | Number of confirmed circular dependency groups. Any cycle is a P2 (P1 when it fails at runtime): they prevent independent module testing, create compilation order issues, and block incremental deployment. |
 | SRP violations (confirmed) | N | 0 ideal | 🟢/🟡/🔴 | Modules/classes with confirmed SRP violations: god objects, classes with unrelated public concerns, "and/manager/handler" names covering multiple domains. See `shared/design-principles.md` Section 1. |
 | Commits analyzed | N | — | — | Sample size for all metrics above. |
 
@@ -263,11 +256,11 @@ Write to `reports/audit_findings.json`:
   "branch": "<branch>",
   "commits_analyzed": N,
   "focus": "<focus>",
-  "critical_count": N,
-  "high_count": N,
+  "p1_count": N,
+  "p2_count": N,
   "findings": [
     {
-      "severity": "CRITICAL|HIGH|MEDIUM|LOW",
+      "severity": "P1|P2|P3",
       "dimension": "hotspot|architecture|security|tests|sre|duplicate|knowledge-silo|commit-quality|sloppiness",
       "location": "path/to/file:line",
       "evidence": "one-line evidence summary",
@@ -304,7 +297,7 @@ blocks for context markers.
 After writing both report files, output ONLY this JSON on the last line (no text after it):
 
 ```
-{"status":"DONE","critical_count":<N>,"high_count":<N>,"summary":"<one sentence: top finding and fix ratio>"}
+{"status":"DONE","p1_count":<N>,"p2_count":<N>,"summary":"<one sentence: top finding and fix ratio>"}
 ```
 
 On failure:

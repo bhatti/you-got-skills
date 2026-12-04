@@ -1,7 +1,7 @@
 ---
 name: ygs-analyze
 argument-hint: "<what to analyze> [--runs N] [--paths path1,path2]"
-description: "Deep analysis: issue/bug archaeology (root cause, PR blame, spec/review/test gaps, systemic patterns) AND code analysis (flaky tests, perf, static analysis, coverage). Detects mode from input."
+description: "Use when you need the root cause or evidence behind a bug, flaky test, slow path or coverage gap, or a history of spec/review/test gaps. Detects issue-archaeology vs code-analysis mode from the input."
 ---
 
 # ygs-analyze — Deep analysis
@@ -301,7 +301,7 @@ Write `reports/analysis.md` — full findings with evidence (file:line, test out
 Format each finding:
 ```
 ## Finding: <name>
-Severity: CRITICAL | HIGH | MEDIUM | LOW | INFO
+Severity: P1 | P2 | P3
 Evidence: <exact output or file:line>
 Recommendation: <specific, actionable fix>
 ```

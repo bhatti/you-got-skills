@@ -3,6 +3,9 @@
 How the report keeps evidence readable and tells a product defect from trouble with the setup. Implemented in
 `scripts/qa/dedup.py`, `verdict.py`, `evidence.py`.
 
+## Gate 2: a PASS needs evidence
+`evidence.unproven` rejects an automated case recorded as PASS when its records do not back it: an API case needs the expected HTTP statuses in its exchange log (count per status from `expected_http_codes`, else once each; an API case with no status written needs any exchange), a UI case a screenshot, a CLI or UNIT case a command or output, and every `required_checkpoints` key must appear as a whole token in a record's `message`, `observed` or `command`. A rejected case becomes inconclusive with "no evidence captured: <why>" and the report is Not ready. A repro verdict applies the same rule to its gating cases.
+
 ## Duplicate findings (display-only)
 - Cases that fail the same way (message equal after ids, timestamps, ports and durations are ignored; HTTP status codes
   stay distinct) form one group: count, affected cases, one sample. Failed and blocked cases with the same text are separate groups.

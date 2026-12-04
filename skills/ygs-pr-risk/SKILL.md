@@ -44,7 +44,7 @@ Perform all five analysis dimensions (2a-2e). Every claim must cite specific fil
 
 Apply `shared/quality-checklist.md` at **deep** depth:
 - **Correctness**: logic errors, off-by-one, null handling, wrong operator precedence
-- **Complexity**: functions with CC > 10 — split them; CC > 15 — MUST flag
+- **Complexity**: functions with CC > 10 are P2: split them
 - **Duplication**: does this duplicate existing code? Reference the existing implementation
 - **Naming**: intention-revealing? Consistent with surrounding codebase?
 - **Error handling**: errors propagated with context? No silent swallowing
@@ -134,46 +134,16 @@ Emit the canonical 8-row table here. Fill in values from Step 2d analysis.
 APPROVE | REQUEST_CHANGES | COMMENT — <1 sentence rationale>
 ```
 
-**Then write `findings.json`**:
+**Then write `findings.json`**. Read `~/.claude/skills/you-got-skills/skills/shared/findings-schema.md`. It defines the shape, severities and verdict rule. Add one pr-risk field at the top level:
 
 ```json
-{
-  "pr_url": "<pr_url_or_number>",
-  "verdict": "APPROVE | REQUEST_CHANGES | COMMENT",
-  "design_metrics": {
-    "srp_violations": 0,
-    "dip_violations": 0,
-    "adp_cycles": 0,
-    "layer_violations": 0,
-    "avg_instability": 0.0,
-    "hotspot_coupling": false,
-    "readability_score": 0,
-    "isp_violations": 0
-  },
-  "sloppiness": {
-    "verbosity_pct": null,
-    "high_cc_functions": null
-  },
-  "findings": [
-    {
-      "severity": "CRITICAL | HIGH | MEDIUM | LOW",
-      "confidence": "HIGH | MEDIUM | LOW",
-      "title": "<short one-line title>",
-      "file": "<path/to/file or empty>",
-      "line": null,
-      "domain": "correctness | security | api | sre | quality",
-      "description": "<what is wrong and why it matters>",
-      "fix": "<concrete suggested fix>"
-    }
-  ],
-  "summary": "<one sentence overall assessment>"
+"design_metrics": {
+  "srp_violations": 0, "dip_violations": 0, "adp_cycles": 0, "layer_violations": 0,
+  "avg_instability": 0.0, "hotspot_coupling": false, "readability_score": 0, "isp_violations": 0
 }
 ```
 
-- `sloppiness` is measured on the lines this PR adds, per `shared/sloppiness-metrics.md`: `verbosity_pct` = % of added lines that are trivial delegators, wrapper-of-wrappers, duplicated guards, redundant casts or dead code (the catalogue there); `high_cc_functions` = added or changed functions with cyclomatic complexity above 10. Write `null` for a value you could not measure with the diff and tools at hand, never an estimate and never `0` for "unknown": the report shows `—` / "not assessed". The same applies to a `design_metrics` value you did not assess.
-- Use `REQUEST_CHANGES` when any CRITICAL or HIGH finding exists.
-- Use `COMMENT` for MEDIUM findings only (no blockers).
-- Use `APPROVE` only when no findings above LOW severity.
+- `sloppiness`: Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. `verbosity_pct` = % of added lines that are trivial delegators, wrapper-of-wrappers, duplicated guards, redundant casts or dead code (the catalogue there); `high_cc_functions` = added or changed functions with cyclomatic complexity above 10. Write `null` for a value you could not measure with the diff and tools at hand, never an estimate and never `0` for "unknown": the report shows `—` / "not assessed". The same applies to a `design_metrics` value you did not assess.
 - An empty `findings` array with verdict `APPROVE` means you checked all dimensions and found nothing — write a non-trivial `summary` explaining what you verified.
 
 **Output ONLY this JSON on the last line** (required by the runner):

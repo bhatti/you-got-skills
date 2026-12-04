@@ -25,8 +25,8 @@ CC = number of linearly independent paths through a function. Count: `if / else 
 |----------|------|--------|
 | 1–5 | Low — simple, easy to test | No action |
 | 6–10 | Medium — each branch needs a test | Monitor |
-| > 10 | High — hard to test, high defect probability | Flag **SHOULD** split |
-| > 15 | Very high — virtually untestable | Flag **MUST** split |
+| > 10 | High — hard to test, high defect probability | P2: split |
+| > 15 | Very high — virtually untestable | P2: split |
 
 ---
 

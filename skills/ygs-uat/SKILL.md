@@ -1,6 +1,6 @@
 ---
 name: ygs-uat
-description: User Acceptance Testing — validates user stories against PRD acceptance criteria, exercises end-to-end flows, and produces a pass/fail report with a clear failure path.
+description: "Use when user stories need acceptance testing against PRD criteria, exercising end-to-end flows, with a pass/fail report and a clear failure path."
 argument-hint: "[--prd <path>] [--story <id>]"
 ---
 
@@ -12,11 +12,11 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` —
 
 ## Step 1: Locate PRD and extract acceptance criteria
 
-Follow `shared/docs-discovery.md` to find the PRD.
+Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Use it to find the PRD.
 
 For each user story in the PRD, extract the Given/When/Then scenarios (EARS patterns). If the PRD uses informal language, convert to Given/When/Then before proceeding.
 
-Reference: `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`
+Read `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`.
 
 If no PRD exists: ask the user to describe the user stories explicitly. Do not invent acceptance criteria.
 
@@ -24,7 +24,7 @@ If no PRD exists: ask the user to describe the user stories explicitly. Do not i
 
 Run the test suite to confirm baseline health:
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 
 If tests are failing before UAT begins, report **BLOCKED** — UAT on a broken build produces meaningless results.
 

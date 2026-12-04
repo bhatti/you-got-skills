@@ -15,10 +15,10 @@ Apply per class/module touched in the diff. Each violation is a candidate findin
 | Principle | What to check in the diff | Violation signals | Severity |
 |-----------|--------------------------|-------------------|----------|
 | **SRP** Single Responsibility | Does this class/module now have more than one distinct reason to change? | "and" in class name; unrelated public methods; constructor takes 5+ unrelated deps; test setup requires unrelated fixtures | SHOULD (2 concerns), MUST (3+) |
-| **OCP** Open/Closed | Does new behaviour require modifying existing classes rather than extending? | `if type == X / elif type == Y` chains that will grow; switch on type enum in core logic | SHOULD |
-| **LSP** Liskov Substitution | Does a subclass weaken a precondition or strengthen a postcondition of the parent? | Overridden method throws `NotImplementedError`; subclass silently ignores a parameter the parent requires; narrower return type rejected by parent callers | MUST |
-| **DIP** Dependency Inversion | Does a high-level module import a concrete low-level type directly? | Domain/service layer imports `from infra.db import …` or `from storage import …`; constructor accepts a concrete class where an interface/protocol exists | MUST |
-| **ISP** Interface Segregation | Does an interface force implementors to stub unrelated methods? | Interface with 8+ methods where callers use 2–3; implementors that raise `NotImplementedError` on half the interface | SHOULD |
+| **OCP** Open/Closed | Does new behaviour require modifying existing classes rather than extending? | `if type == X / elif type == Y` chains that will grow; switch on type enum in core logic | P2 |
+| **LSP** Liskov Substitution | Does a subclass weaken a precondition or strengthen a postcondition of the parent? | Overridden method throws `NotImplementedError`; subclass silently ignores a parameter the parent requires; narrower return type rejected by parent callers | P2 (P1 if callers hit it at runtime) |
+| **DIP** Dependency Inversion | Does a high-level module import a concrete low-level type directly? | Domain/service layer imports `from infra.db import …` or `from storage import …`; constructor accepts a concrete class where an interface/protocol exists | P2 |
+| **ISP** Interface Segregation | Does an interface force implementors to stub unrelated methods? | Interface with 8+ methods where callers use 2–3; implementors that raise `NotImplementedError` on half the interface | P2 |
 
 **LSP, OCP detection note**: these require reading the type hierarchy or surrounding callers — confirm
 by checking 2–3 call sites before flagging. Do not flag from the diff alone without evidence.
@@ -42,7 +42,7 @@ git log --oneline -50 --name-only -- <path/to/changed_file> \
 # Files appearing 5+ times alongside your file are temporally coupled
 ```
 
-Flag: if two files co-change in >30% of commits but live in different modules → CCP violation (SHOULD).
+Flag: if two files co-change in >30% of commits but live in different modules → CCP violation (P2).
 
 ### CRP — Common Reuse Principle
 Classes not reused together should not be grouped. A violation = utility module that mixes unrelated concerns.
@@ -78,7 +78,7 @@ per-PR reviews; apply to **all modules** in codebase audits.
 | I (shared/core modules) | < 0.4 | 0.4–0.6 | > 0.6 | Reduce outbound deps or add abstraction layer |
 | I (leaf/adapter modules) | 0.7–1.0 expected | — | < 0.3 (over-stabilised leaf) | Correct — no action |
 | D (distance) | < 0.3 | 0.3–0.5 | > 0.5 | Zone of pain (stable+concrete) or uselessness (unstable+abstract) |
-| ADP cycles | 0 | — | Any cycle | MUST: resolve with DIP or extract shared abstraction |
+| ADP cycles | 0 | — | Any cycle | P2: resolve with DIP or extract shared abstraction |
 
 ### Detection heuristics (no tooling required)
 
@@ -167,7 +167,7 @@ distinct from naming correctness (covered in `maintainability.md`) and cognitive
 | **Predictability** | Side effects visible at call site (naming, type signature, or doc); no hidden mutations | Side effects documented but not visible from caller | Innocent-looking call has surprising mutations or I/O side effects |
 
 **Readability score** = Σ(sub-dimension scores) / 10 → range [0.0, 1.0]; multiply by 10 for display (0–10).
-Benchmark: > 7 healthy; 5–7 warning; < 5 flag SHOULD.
+Benchmark: > 7 healthy; 5–7 warning; < 5 flag P2.
 
 ### Per-PR readability assessment
 Score only the **changed functions** (not unchanged context). Average the scores.
@@ -180,12 +180,12 @@ If any changed function scores ≤ 4: report a readability finding with the spec
 
 | Anti-pattern | Principle violated | Severity |
 |---|---|---|
-| God class / God module | SRP | MUST (CC > 15 or > 5 unrelated concerns) |
-| Concrete dependency in domain layer | DIP | MUST |
-| Fat interface (8+ methods, callers use 2) | ISP | SHOULD |
-| `if type == X` dispatch chain | OCP | SHOULD |
-| Subclass raises NotImplementedError | LSP | MUST |
-| Highly stable+fully concrete module | SAP | SHOULD |
-| High-churn + high-instability file | Hotspot coupling | SHOULD |
-| Temporal coupling across modules | CCP | SHOULD |
-| Low I stable module depending on high I unstable module | SDP | SHOULD |
+| God class / God module | SRP | P2 |
+| Concrete dependency in domain layer | DIP | P2 |
+| Fat interface (8+ methods, callers use 2) | ISP | P2 |
+| `if type == X` dispatch chain | OCP | P2 |
+| Subclass raises NotImplementedError | LSP | P2 (P1 if callers hit it at runtime) |
+| Highly stable+fully concrete module | SAP | P2 |
+| High-churn + high-instability file | Hotspot coupling | P2 |
+| Temporal coupling across modules | CCP | P2 |
+| Low I stable module depending on high I unstable module | SDP | P2 |

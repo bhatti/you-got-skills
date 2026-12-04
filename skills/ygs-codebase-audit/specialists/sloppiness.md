@@ -180,15 +180,15 @@ echo "${RISKY:-none}"
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Erosion > 0.55 (tool-computed) | HIGH | HIGH |
-| Erosion 0.40–0.55 (tool-computed) | MEDIUM | HIGH |
-| Verbosity > 0.30 (tool-computed) | HIGH | HIGH |
-| Verbosity 0.20–0.30 (tool-computed) | MEDIUM | HIGH |
-| 3+ risky-quadrant files (high churn + CC > 10) | HIGH | HIGH |
-| CC > 15 functions exist (tool-computed) | HIGH | HIGH |
-| CC 10–15 functions exist, count > 3 | MEDIUM | HIGH |
-| Repeated guard patterns (3+ sites, grep-confirmed) | LOW | MEDIUM |
-| High @property / getter-setter count (grep-confirmed) | LOW | MEDIUM |
+| Erosion > 0.55 (tool-computed) | P2 | HIGH |
+| Erosion 0.40–0.55 (tool-computed) | P3 | HIGH |
+| Verbosity > 0.30 (tool-computed) | P2 | HIGH |
+| Verbosity 0.20–0.30 (tool-computed) | P3 | HIGH |
+| 3+ risky-quadrant files (high churn + CC > 10) | P2 | HIGH |
+| CC > 15 functions exist (tool-computed) | P2 | HIGH |
+| CC 10–15 functions exist, count > 3 | P3 | HIGH |
+| Repeated guard patterns (3+ sites, grep-confirmed) | P3 | MEDIUM |
+| High @property / getter-setter count (grep-confirmed) | P3 | MEDIUM |
 
 ---
 

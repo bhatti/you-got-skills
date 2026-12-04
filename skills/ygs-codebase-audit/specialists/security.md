@@ -100,11 +100,11 @@ done
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Credential pattern found in git history (confirmed output) | CRITICAL | HIGH |
-| Auth file in top-5 hotspot with no test co-changes | HIGH | HIGH |
-| SQL/command injection vector confirmed by reading call site | CRITICAL | HIGH |
-| New endpoint file with zero auth references | HIGH | MEDIUM |
-| Injection pattern found but unclear if input reaches it | MEDIUM | MEDIUM |
+| Credential pattern found in git history (confirmed output) | P1 | HIGH |
+| Auth file in top-5 hotspot with no test co-changes | P2 | HIGH |
+| SQL/command injection vector confirmed by reading call site | P1 | HIGH |
+| New endpoint file with zero auth references | P1 | MEDIUM |
+| Injection pattern found but unclear if input reaches it | Question | MEDIUM |
 
 ## Finding format
 

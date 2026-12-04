@@ -13,7 +13,7 @@ Write the plan before starting any environment. It is the contract the report is
   "cases": [
     {"id": "C1", "ac": ["AC1"], "type": "API", "title": "11th item is rejected",
      "steps": "POST /cart/items x11 as the same user", "expected": "11th response is 409 with code CART_LIMIT",
-     "mutating": true, "required": true},
+     "evidence_apis": ["POST /cart/items"], "mutating": true, "required": true},
     {"id": "C2", "ac": ["AC1"], "type": "UI", "title": "limit banner",
      "steps": "add 11 items in the cart page", "expected": "a banner explains the limit",
      "look_for": "red banner under the item list reading 'limit reached'"}
@@ -25,7 +25,9 @@ Write the plan before starting any environment. It is the contract the report is
 - `mutating: true` for anything that creates, changes or deletes data. These are blocked unless `--allow-mutations`. Mark UI cases the same way in `ui-spec.json`.
 - `summary` (optional but wanted): one line each for the problem and the solution; the report opens with them so a reviewer knows what is being judged.
 - `look_for` (UI cases): what a human should see in the case's screenshot. The report shows it beside the screenshot as the caption; a UI case without it is a gap in the plan check.
-- `repro: true` marks a case that reproduces a bug (a security or bug-fix repro). In regression mode it must FAIL on the baseline; a pass on both sides is UNVERIFIED, because the candidate's pass proves nothing about a bug that never showed.
+- `repro_phase: "defect"` marks a case that reproduces a bug (a security or bug-fix repro; other phases and `repro_gating` are in `repro.md`). In regression mode it must FAIL on the baseline; a pass on both sides is UNVERIFIED, because the candidate's pass proves nothing about a bug that never showed. `baseline_expect` documents an accepted baseline gap (BASELINE GAP, a concern); `branch_expected` is what the candidate should do when that differs from `expected`.
+- `evidence_apis` (required on API cases): the endpoints or commands whose output proves the case, e.g. `["GET /cart"]`. `expected_http_codes` (`{"401": 2}`) sets the minimum number of exchanges per status; by default every status written in `expected` must appear once. `required_checkpoints` lists keys that must appear in the case's recorded evidence (for example `qa_pass "item_count=2"`).
+- `fixed_patterns` (plan level): regexes for the bug's signature; one found in the candidate log (`report --candidate-log`) is a problem.
 - `required: true` marks a scenario the PR or issue describes step by step. It is the contract: if it cannot run (pass or fail) the report is **Blocked**. Never replace it with a similar scenario, topology or dataset that is easier to provision; report what is missing instead.
 - `expected` must be observable and falsifiable ("returns 409", not "works correctly").
 - Case ids use letters, digits, `_`, `.`, `-` (they become file names). `SMOKE*` is reserved for generated smoke checks, which are reported separately and never count as verification.
@@ -55,6 +57,10 @@ Use the PR author's own "how to test" steps (`pr_test_hints`) as seed cases, but
 - **Changed UI code needs an automated UI case.** UI code is `.tsx/.jsx/.vue/.svelte/.html/.css/.scss/.less`, or source files under `ui/`, `frontend/`, `web/`, `client/`, `components/`, `pages/`, `views/`. Test, fixture, docs and config files do not count. A plan without one is NO-GO: a UI-only PR must never be "verified" by API calls or by a smoke page load.
 - **Changed backend code needs an API, CLI or UNIT case** (a gap rather than NO-GO: the path heuristic is weaker there).
 - **Every automated case id must appear in a test file** (`qa_case C1` in `api-tests.sh`, `"id": "C1"` in `ui-spec.json`), or in a helper script that file `source`s (`source ./lib.sh` or `. ./lib.sh`, resolved inside the directory of the file you passed to `--tests`). Whole tokens only: `C1` is not found in `C10`. A case that is only in the plan would never run and would look like a quiet pass.
+- **Every HTTP status written in an API case's `expected` must be asserted** in a test file that names the case (`check_http 409`): a case that never checks the status it promises is NO-GO. Whole tokens only (`4090` is not 409).
+- **The plan summary carries the problem and the solution**, and every API case lists `evidence_apis`.
+- **Explicit user instructions are the contract** (`--instructions F`, one instruction per non-empty line). Each line number must be listed in the `covers` of some case with `from_instructions: true`; such a case must be `required: true` and automated, so an instruction is never dropped, left manual or softened. Never edit an assertion, an expected value or a criterion to make a run pass: that is a gate-integrity finding (`shared/gate-integrity.md`).
+- **Gate 2, after the run:** an automated case recorded as PASS needs evidence of its kind (API: the expected statuses in the exchange log; UI: a screenshot; CLI/UNIT: the command or output; plus every `required_checkpoints` key). Without it the case is inconclusive ("no evidence captured") and the report is Not ready.
 - `MANUAL` cases satisfy none of the above and never count as verified.
 - The report repeats the check, and also reports Not ready when an automated case has no recorded result or was skipped / inconclusive.
 - **The baseline must differ from the candidate.** The same URL (or the same image) on both sides is Blocked: a build compared with itself proves nothing.

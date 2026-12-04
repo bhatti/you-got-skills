@@ -56,8 +56,8 @@
 |----|------|-----------------|
 | 1–5 | Low | No action |
 | 6–10 | Medium | Each branch needs a test |
-| > 10 | High | Flag **SHOULD** split |
-| > 15 | Very high | Flag **MUST** split |
+| > 10 | High | P2: split |
+| > 15 | Very high | P2: split |
 
 **Verbosity anti-patterns to flag in diff** (see `shared/sloppiness-metrics.md` for full catalogue):
 - **Trivial delegators** — method body = single forwarding call, no logic added
@@ -65,7 +65,7 @@
 - **Duplicated guards** — same `if nil/None/not authorized` repeated at 3+ call sites
 - **Shallow pass-throughs** — function that only renames args to call one other function
 
-Flag as SHOULD when 2+ of these patterns appear together in a diff.
+Flag as P2 when 2+ of these patterns appear together in a diff.
 
 **Benchmark context:** AI-generated code is ~2× more verbose (verbosity ratio 0.33) and ~2× higher erosion (0.68) vs. established repos (0.15 / 0.31). These patterns are the most common contributors.
 

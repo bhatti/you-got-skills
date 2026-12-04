@@ -1,6 +1,6 @@
 ---
 name: ygs-worktree
-description: Git worktree management — isolate feature work in a linked worktree before implementing. Use when starting work that should not affect the main workspace, or before executing multi-step implementation plans.
+description: "Use when starting work that should not affect the main workspace, or before executing multi-step implementation plans, to isolate it in a linked git worktree."
 argument-hint: "[branch-name or feature-name]"
 ---
 
@@ -65,7 +65,7 @@ Skip setup if the project shares a build cache (e.g. Cargo with shared `target-d
 
 Before making any changes, verify the test suite passes in this worktree.
 
-Use `~/.claude/skills/you-got-skills/skills/shared/test-runner.md` to run the suite.
+Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`. Use it to run the suite.
 
 **If tests fail before any changes: STOP.** Surface the failures to the user. Do not implement on a broken baseline — you won't be able to tell what you broke.
 

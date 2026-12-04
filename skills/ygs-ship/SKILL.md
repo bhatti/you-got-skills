@@ -1,6 +1,6 @@
 ---
 name: ygs-ship
-description: Ship workflow — run tests, exercise the feature, review diff, bump version, update changelog, create PR. Proves it works before shipping.
+description: "Use when a change is done and needs to be shipped as a PR with tests run, the feature exercised, the diff reviewed, version bumped, and changelog updated."
 ---
 
 # Ship
@@ -49,11 +49,11 @@ git remote show origin | grep "HEAD branch" | sed 's/.*: //'
 Invoke `/ygs-review-ready --base <base>` (detected in Step 3).
 
 - **FAIL** → report **BLOCKED**. Fix before proceeding.
-- **WARN** → continue. Add WARN items to the PR description under "Known minor issues." Gate-integrity hits (`shared/gate-integrity.md`: skipped tests, loosened assertions, bypassed checks) are listed there with the reason for each, or the change is fixed.
-- A test run that executed zero tests is FAIL (`shared/test-runner.md`), whatever its exit code.
+- **WARN** → continue. Add WARN items to the PR description under "Known minor issues." Gate-integrity hits (skipped tests, loosened assertions, bypassed checks) are listed there with the reason for each, or the change is fixed. Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`.
+- A test run that executed zero tests is FAIL, whatever its exit code. Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 - **PASS** → proceed.
 
-After passing, verify against `~/.claude/skills/you-got-skills/skills/shared/definition-of-done.md`: security implications reviewed, observability in place for new critical paths, rollback path exists.
+After passing, read `~/.claude/skills/you-got-skills/skills/shared/definition-of-done.md`. Verify against it: security implications reviewed, observability in place for new critical paths, rollback path exists.
 
 ## Step 5: Exercise the feature
 

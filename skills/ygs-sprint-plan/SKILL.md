@@ -1,8 +1,6 @@
 ---
 name: ygs-sprint-plan
-description: AI-assisted sprint planning — given backlog + team capacity, propose what
-  to pull in, flag dependencies and blockers before they enter the sprint, surface
-  items that need design decisions before implementation can start.
+description: "Use when planning a sprint from a backlog and team capacity, to propose what to pull in and flag dependencies, blockers, and items needing design decisions first."
 ---
 
 # Sprint Plan
@@ -13,7 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
 
 ## Step 1: Init
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/init.md` (config load + credential verify).
+Read `~/.claude/skills/you-got-skills/skills/shared/init.md`. It covers config load + credential verify.
 
 Ask user if not in config:
 - Any team members unavailable (PTO, part-time)?
@@ -21,7 +19,7 @@ Ask user if not in config:
 
 ## Step 2: Pull current state
 
-Using queries from `shared/tracker.md`:
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Use its queries:
 - Backlog candidates (open issues not in any sprint)
 - Carry-over: open issues from last sprint/milestone
 - Last 2 sprint velocity (issues/points completed)
@@ -53,7 +51,7 @@ Step 4 checks AC presence and open dependencies. This step adds two dimensions S
 - Story points set? (required for capacity math)
 - ACs testable? (Given/When/Then or a specific observable outcome — not "it works")
 
-Surface all three dimensions (AC presence from Step 4, plus story points and testability) in the scope table as ✅/❌ columns. If more than 2 candidates have gaps, suggest running `/ygs-sprint-ready` (statuses and rules: `~/.claude/skills/you-got-skills/skills/shared/ticket-readiness.md`) to grade and enrich before finalising. Tickets it reports as `NEEDS_STORY_POINTS`, `BLOCKED`, `UNREADABLE` or `HAS_VARIANT_HOLES` are not pulled in until a person resolves them. Do not silently pull in tickets with missing ACs — the gap must be visible in the scope proposal.
+Surface all three dimensions (AC presence from Step 4, plus story points and testability) in the scope table as ✅/❌ columns. If more than 2 candidates have gaps, suggest running `/ygs-sprint-ready` to grade and enrich before finalising. Read `~/.claude/skills/you-got-skills/skills/shared/ticket-readiness.md`. Tickets it reports as `NEEDS_STORY_POINTS`, `BLOCKED`, `UNREADABLE` or `HAS_VARIANT_HOLES` are not pulled in until a person resolves them. Do not silently pull in tickets with missing ACs — the gap must be visible in the scope proposal.
 
 ## Step 5: Propose sprint scope
 

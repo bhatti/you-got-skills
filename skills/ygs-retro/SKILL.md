@@ -1,6 +1,6 @@
 ---
 name: ygs-retro
-description: Retrospective on recent work — what went well, what didn't, what to change. Use after completing a feature or sprint.
+description: "Use when a feature or sprint is complete, to review what went well, what did not, and what to change."
 ---
 
 # Retrospective
@@ -82,7 +82,7 @@ Assess across these dimensions, informed by both artifacts and human answers:
 
 To calibrate estimation accuracy with data, pull velocity from tracker:
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/tracker.md` — query "Recent velocity" to get story points completed in the last 1-2 sprints. Compare against estimates made at sprint start.
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Query "Recent velocity" to get story points completed in the last 1-2 sprints. Compare against estimates made at sprint start.
 
 ### Design quality
 - Which decisions held up? Which required deviations? What does the deviation pattern suggest?
@@ -114,7 +114,7 @@ If any incidents occurred during the period, use `references/postmortem-template
 
 ## Step 6: Extract learnings from code reviews
 
-For baseline test health, follow `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
+For baseline test health, read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 
 If PR reviews or code review feedback exists for the period:
 

@@ -130,9 +130,9 @@ done | sort -rn | head -15
 ```
 
 Flag:
-- I > 0.7 for a shared/core module → SHOULD (high outbound coupling, fragile)
-- I < 0.3 + no abstract interfaces found → SHOULD (SAP violation: stable but concrete — zone of pain)
-- Any module where SDP is violated (depends on a module with higher I than itself) → flag informational
+- I > 0.7 for a shared/core module → P2 (high outbound coupling, fragile)
+- I < 0.3 + no abstract interfaces found → P2 (SAP violation: stable but concrete — zone of pain)
+- Any module where SDP is violated (depends on a module with higher I than itself) → P3
 
 Report mean I across non-leaf modules for the `avg_instability_score` dashboard row.
 
@@ -161,19 +161,19 @@ Use counts from this specialist pass; write `N/A` for readability (scored in mai
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Import crossing architectural layer boundary (confirmed by reading file) | CRITICAL | HIGH |
-| ADP cycle (circular dependency between modules) | CRITICAL | HIGH |
-| DIP violation: domain/service layer imports concrete infra type | MUST | HIGH |
-| 3+ files with same basename in different modules | HIGH | HIGH |
-| File >2000 lines (confirmed by wc -l) | HIGH | HIGH |
-| Single function touched by 4+ authors in hotspot file | HIGH | MEDIUM |
-| SRP violation: confirmed god class with 3+ unrelated concerns | HIGH | MEDIUM |
-| File 1000–2000 lines | MEDIUM | HIGH |
-| Duplicate function names in 2 different modules | MEDIUM | HIGH |
-| I > 0.7 for a core/shared module | MEDIUM | MEDIUM |
-| SAP violation: I < 0.3 + fully concrete (no interfaces) | MEDIUM | MEDIUM |
-| ISP violation: interface >8 methods, callers use <3 | MEDIUM | MEDIUM |
-| Shallow pass-through (wrapper delegates 1:1) | MEDIUM | MEDIUM |
+| Import crossing architectural layer boundary (confirmed by reading file) | P2 | HIGH |
+| ADP cycle (circular dependency between modules) | P2 | HIGH |
+| DIP violation: domain/service layer imports concrete infra type | P2 | HIGH |
+| 3+ files with same basename in different modules | P2 | HIGH |
+| File >2000 lines (confirmed by wc -l) | P2 | HIGH |
+| Single function touched by 4+ authors in hotspot file | P2 | MEDIUM |
+| SRP violation: confirmed god class with 3+ unrelated concerns | P2 | MEDIUM |
+| File 1000–2000 lines | P3 | HIGH |
+| Duplicate function names in 2 different modules | P3 | HIGH |
+| I > 0.7 for a core/shared module | P3 | MEDIUM |
+| SAP violation: I < 0.3 + fully concrete (no interfaces) | P3 | MEDIUM |
+| ISP violation: interface >8 methods, callers use <3 | P3 | MEDIUM |
+| Shallow pass-through (wrapper delegates 1:1) | P3 | MEDIUM |
 
 ## Finding format
 

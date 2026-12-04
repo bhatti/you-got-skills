@@ -114,14 +114,14 @@ Across the full PR set, look for:
 
 | Condition | Severity |
 |-----------|----------|
-| Design gap led to 3+ review rounds AND post-merge refactor | CRITICAL |
-| Reviewer comments show explicit architecture debate (design_keywords match) | HIGH |
-| Design doc existed but did not cover the implementation choice made | HIGH |
-| Large feature (>500 LOC, 3+ dirs) without design doc AND reviewer raised concerns | MEDIUM |
-| Conflicting changes between PRs modifying same module | MEDIUM |
-| Architecture disagreement in comments but resolved in 1 round | MEDIUM |
-| No design doc for complex feature but no reviewer concerns | LOW |
-| No design doc for moderate feature, no reviewer concerns | LOW |
+| Design gap led to 3+ review rounds AND post-merge refactor | P1 |
+| Reviewer comments show explicit architecture debate (design_keywords match) | P2 |
+| Design doc existed but did not cover the implementation choice made | P2 |
+| Large feature (>500 LOC, 3+ dirs) without design doc AND reviewer raised concerns | P2 |
+| Conflicting changes between PRs modifying same module | P2 |
+| Architecture disagreement in comments but resolved in 1 round | P3 |
+| No design doc for complex feature but no reviewer concerns | P3 |
+| No design doc for moderate feature, no reviewer concerns | P3 |
 
 ## Finding format
 
@@ -158,10 +158,10 @@ For each PR, compute blast radius and scope from the pre-computed file list:
    | Sensitive path coverage | sensitive-path PRs with security review / total sensitive PRs | 100% target |
 
 4. **Flag these as findings:**
-   - HIGH-blast-radius PR merged with rubber-stamp (all approvers left 0 substantive comments) → **CRITICAL**
-   - >30% of merged PRs are high blast radius → **HIGH** (systemic: PRs are too large or cross too many boundaries)
-   - >40% cross-scope rate → **MEDIUM** (suggests poor module boundaries or monolith coupling)
-   - Sensitive paths changed without security skill invocation → **HIGH** per PR
+   - HIGH-blast-radius PR merged with rubber-stamp (all approvers left 0 substantive comments) → **P1**
+   - >30% of merged PRs are high blast radius → **P2** (systemic: PRs are too large or cross too many boundaries)
+   - >40% cross-scope rate → **P3** (suggests poor module boundaries or monolith coupling)
+   - Sensitive paths changed without security skill invocation → **P2** per PR
 
 ## Aggregation
 

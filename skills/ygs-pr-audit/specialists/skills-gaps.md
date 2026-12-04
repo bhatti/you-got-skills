@@ -107,11 +107,11 @@ Compute: `bot_finding_follow_through_rate = (resolved + dismissed) / total_revie
 
 When a bot flags a **real defect** (correctness, security, performance) and it ships unaddressed (`ignored`), report as:
 ```
-[PRACTICE] HIGH — Bot-flagged defect shipped without resolution
+[PRACTICE] P2 — Bot-flagged defect shipped without resolution
 Evidence: Bot "X" flagged "[issue]" in PR #N. No author reply. Code unchanged. Defect confirmed by [evidence].
 ```
 
-This is a **process gap**, not a skill gap: the review process has no enforcement gate for bot-found critical issues.
+This is a **process gap**, not a skill gap: the review process has no enforcement gate for bot-found P1 issues.
 
 ## Step 4: Compute set difference (the gap)
 
@@ -161,11 +161,11 @@ For every `human-only` cell in the gap matrix that appears in 2+ PRs:
 
 | Condition | Severity |
 |-----------|----------|
-| Same gap category across 3+ PRs (systemic blind spot) | CRITICAL |
-| Security or correctness gap missed by all bots | HIGH |
-| Architecture or performance gap missed by all bots | MEDIUM |
-| Testing gap (human noted missing tests, bot did not) | MEDIUM |
-| Style or documentation gap only | LOW |
+| Same gap category across 3+ PRs (systemic blind spot) | P1 |
+| Security or correctness gap missed by all bots | P2 |
+| Architecture or performance gap missed by all bots | P2 |
+| Testing gap (human noted missing tests, bot did not) | P2 |
+| Style or documentation gap only | P3 |
 
 ## Finding format
 

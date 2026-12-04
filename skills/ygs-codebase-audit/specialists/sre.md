@@ -147,18 +147,18 @@ A single-deploy migration that renames/removes a column breaks active instances 
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Bare except/empty catch in hotspot file (confirmed empty body) | HIGH | HIGH |
-| HTTP/gRPC call without any timeout in top-10 hotspot | HIGH | HIGH |
-| Hotspot file (>100 lines) with zero logging AND high fan-in (>10) | HIGH | MEDIUM |
-| Hardcoded production URL/endpoint in source | HIGH | HIGH |
-| Error silently discarded (`_ = err`) in critical path | HIGH | HIGH |
-| DB call without timeout context | MEDIUM | HIGH |
-| Missing retry on external call | MEDIUM | MEDIUM |
-| Hardcoded port or magic number in business logic | MEDIUM | HIGH |
-| Circuit breaker present but no explicit thresholds configured | MEDIUM | HIGH |
-| Service idle timeout not confirmed > LB idle timeout | MEDIUM | MEDIUM |
-| Schema migration drops/renames column without two-phase release | HIGH | HIGH |
-| Aggregate throttle limit ≤ sum of per-API limits | HIGH | MEDIUM |
+| Bare except/empty catch in hotspot file (confirmed empty body) | P2 | HIGH |
+| HTTP/gRPC call without any timeout in top-10 hotspot | P2 | HIGH |
+| Hotspot file (>100 lines) with zero logging AND high fan-in (>10) | P2 | MEDIUM |
+| Hardcoded production URL/endpoint in source | P2 | HIGH |
+| Error silently discarded (`_ = err`) in critical path | P2 | HIGH |
+| DB call without timeout context | P2 | HIGH |
+| Missing retry on external call | P2 | MEDIUM |
+| Hardcoded port or magic number in business logic | P3 | HIGH |
+| Circuit breaker present but no explicit thresholds configured | P3 | HIGH |
+| Service idle timeout not confirmed > LB idle timeout | P2 | MEDIUM |
+| Schema migration drops/renames column without two-phase release | P1 | HIGH |
+| Aggregate throttle limit ≤ sum of per-API limits | P2 | MEDIUM |
 
 ## Finding format
 

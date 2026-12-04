@@ -1,6 +1,6 @@
 ---
 name: ygs-implement
-description: Implement a task from the backlog with execution discipline — scope guardrails, checkpoints, deviation logging. Challenges premises, verifies against code reality, proves correctness by running it.
+description: "Use when a backlog task is ready to build and needs scope guardrails, checkpoints, deviation logging, and proof it works by running it."
 ---
 
 # Implement
@@ -27,7 +27,7 @@ Pick the highest-priority task with lowest ID (respecting dependency order) unle
 
 ## Step 1.5: System invariants pre-flight
 
-Read `CLAUDE.md` (project root) and any architecture docs found via `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Extract invariants that apply to this task:
+Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Use it to find architecture docs, then read them and `CLAUDE.md` (project root). Extract invariants that apply to this task:
 
 - Backwards-compatibility rules (no breaking changes to public APIs, config schema, wire format)
 - Shared-nothing constraints (workers must not share state across requests)
@@ -81,7 +81,7 @@ Then explore the codebase in parallel:
   grep -rl "<task-related keyword>" docs/learnings/ 2>/dev/null | head -5
   ```
   Review matches — they document past surprises, edge cases, and gotchas. Incorporate into your approach. Capture new surprises with `/ygs-learn`.
-- **Check repo-local implementation rules:** Per `shared/review-scaffold.md#repo-local-skill-consolidation`:
+- **Check repo-local implementation rules:** Read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`. Apply its repo-local skill consolidation protocol:
   ```bash
   ls .claude/skills/ 2>/dev/null \
     | grep -E "coding|implementation|architecture|security|sre" \
@@ -101,26 +101,11 @@ If the premise is wrong, say so with evidence before implementing. A well-execut
 
 ## Step 5: Plan (Standard+ scope)
 
-For Standard or Heavy tasks, use plan mode to build a concrete implementation plan before writing code:
+For Standard or Heavy tasks, Read `~/.claude/skills/you-got-skills/skills/shared/task-plan.md`. Build the plan in that format (steps with their test and verification command, and an Out of scope list) and get user approval before writing code. Light tasks skip this step.
 
-1. **Enter plan mode** — Break the task into ordered sub-steps (aim for 3-7 steps, each independently verifiable)
-2. **Each step should be small:** one concern, one file change or small group of related changes
-3. **Include verification for each step:** what command or test proves this step works?
-4. **Identify decision points:** where might the approach need to change based on what you find?
-5. **Get user approval** before proceeding to implementation
+## Step 6: Implement test-first, with discipline
 
-Plan structure:
-```
-Step 1: [what] — verify with [how]
-Step 2: [what] — verify with [how]
-...
-```
-
-Keep individual steps small enough that if something goes wrong, you only redo one step — not the whole task. The plan IS the todo list.
-
-**Light tasks skip this step** — go straight to implementation.
-
-## Step 6: Implement with discipline
+Read `~/.claude/skills/you-got-skills/skills/shared/tdd-loop.md`. Every behavior goes through RED, GREEN, REFACTOR in order; code written before its test is deleted and redone. The same loop covers the test hygiene that used to be a separate step: tests that would have caught the problem, boundary and error paths, real code paths, no sleeps, deterministic time, no hollow assertions.
 
 Follow these rules:
 
@@ -138,7 +123,7 @@ When you hit an implementation ambiguity that would block progress (a design det
    [RULING] <decision> — <rationale>
    ```
 3. Continue implementing
-4. Surface all rulings in Step 12 completion summary
+4. Surface all rulings in the Step 11 completion summary
 
 **Only stop and ask** when the ambiguity is about requirements (what the feature should do), not implementation (how to build it). Requirement ambiguity produces wrong code. Implementation ambiguity produces different-but-correct code.
 
@@ -196,25 +181,13 @@ Deviations are the highest-value artifact — they feed `/ygs-sync` reconciliati
 - Functional core, imperative shell — pure logic separated from I/O
 
 ### Checkpoints (Standard+ scope)
-Every 5 files changed, verify build/tests still pass using `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
+Every 5 files changed, verify build/tests still pass. Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 
-## Step 7: Write tests
-
-- Write tests that would have caught the problem this task solves
-- Test boundary conditions and error paths, not just happy path
-- Co-locate tests with implementation when possible
-- Prefer real implementations over mocks for owned code — call actual methods and assert behavior
-- Tests must not be flaky: no timing-sensitive sleeps, no shared mutable state, no concurrency races
-- Use deterministic time controls (fake clocks) instead of real timers where timing matters
-- Keep tests simple and direct; avoid over-engineering test infrastructure
-- Check for: unused variables, empty test bodies, dead code — none should ship
-- **AI self-audit:** before finishing tests, check your own work against `~/.claude/skills/you-got-skills/skills/shared/ai-failure-modes.md` — verify each assertion would actually fail if the behavior it covers broke; hollow tests that always pass are worse than no tests (they give false confidence)
-
-## Step 8: Simplify (after tests pass)
+## Step 7: Simplify (after tests pass)
 
 Once the initial implementation is verified, run `/simplify` to catch reuse opportunities, dead code, and complexity before moving on. Only apply when the change is non-trivial (>10 lines or control-flow changes). Re-run tests after each simplification pass to confirm no regressions. Max 2 passes.
 
-## Step 9: Final verification — prove it works
+## Step 8: Final verification — prove it works
 
 Run the full test suite using `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 
@@ -230,9 +203,9 @@ Then verify acceptance criteria systematically:
 
 If gaps found: write the missing test, re-run. **Max 3 QA rounds** — after 3, report status and let user decide.
 
-## Step 10: Self-review (before requesting external review)
+## Step 9: Self-review (before requesting external review)
 
-Apply the quality checklist at **deep** depth: `~/.claude/skills/you-got-skills/skills/shared/quality-checklist.md`.
+Apply the quality checklist at **deep** depth. Read `~/.claude/skills/you-got-skills/skills/shared/quality-checklist.md`.
 
 Before moving to done, self-check your own work:
 - Re-read the acceptance criteria — does the implementation satisfy each one?
@@ -242,26 +215,26 @@ Before moving to done, self-check your own work:
 - Check: unused variables, empty tests, dead code, ungated debug logs
 
 **Quality checklist (deep — apply to every new function):**
-- **Cyclomatic complexity:** count `if/else if/for/while/case/catch/&&/||` branches. CC > 10 = SHOULD split; CC > 15 = MUST split (see `shared/sloppiness-metrics.md`)
+- **Cyclomatic complexity:** count `if/else if/for/while/case/catch/&&/||` branches. CC > 10 or > 15: split it (P2) (see `shared/sloppiness-metrics.md`)
 - **Cyclic dependencies:** verify no new circular imports (Go: `go build ./... 2>&1 | grep "import cycle"`; Python: trace import chain; JS/TS: `npx madge --circular`)
 - **Modular boundaries:** dependencies flow inward only (domain ← service ← infra). No business logic in handlers/adapters. No layer-skipping imports.
-- **Sloppiness:** no trivial delegators, wrapper-of-wrappers, or duplicated guard blocks introduced (see `shared/sloppiness-metrics.md` anti-patterns)
+- **Sloppiness:** Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. No trivial delegators, wrapper-of-wrappers, or duplicated guard blocks introduced
 - **Observability:** every new failure path has a structured log at the correct level; no ungated debug logs; no PII in logs
 - **SRE basics:** every external call has an explicit timeout; retry logic uses exponential backoff
 - **Security basics:** no hardcoded secrets; input validated at boundaries; auth checks present on new endpoints
-- **AI failure modes:** review your own diff against `~/.claude/skills/you-got-skills/skills/shared/ai-failure-modes.md` — sequential async, swallowed errors, type escape hatches, incomplete variant coverage, hollow tests
+- **AI failure modes:** Read `~/.claude/skills/you-got-skills/skills/shared/ai-failure-modes.md`. Review your own diff against it: sequential async, swallowed errors, type escape hatches, incomplete variant coverage, hollow tests (verify each assertion would fail if the behavior broke)
 
 - Confirm changes follow existing architecture — proportional to the problem, not over/under-engineered
 - Check all ways this code can fail: partial failure, concurrent access, large inputs, high throughput
 - If issues found: fix and re-run verification (max 2 self-review cycles, then flag concerns)
 
-## Step 10.5: Verification gate
+## Step 9.5: Verification gate
 
 Before moving to done: read `~/.claude/skills/you-got-skills/skills/shared/verification-gate.md`.
 
 Run the test suite and show the output. Run the feature end-to-end and show the result. **Do not report DONE until you have fresh command output in this response confirming tests pass and behavior is correct.** "Tests should pass" is not evidence. The output is.
 
-## Step 11: Move to done
+## Step 10: Move to done
 
 Only after verification passes:
 
@@ -269,9 +242,9 @@ Only after verification passes:
 mv tasks/in-progress/task-NNN.md tasks/done/
 ```
 
-## Step 12: Completion
+## Step 11: Completion
 
-Before reporting DONE, check every line in `~/.claude/skills/you-got-skills/skills/shared/definition-of-done.md`. At minimum, the Correctness and Quality sections must be fully satisfied. If any item is unmet and can't be deferred, report DONE_WITH_CONCERNS (document the gap) rather than DONE.
+Before reporting DONE, read `~/.claude/skills/you-got-skills/skills/shared/definition-of-done.md`. Check every line. At minimum, the Correctness and Quality sections must be fully satisfied. If any item is unmet and can't be deferred, report DONE_WITH_CONCERNS (document the gap) rather than DONE.
 
 Report **DONE** with a summary table:
 

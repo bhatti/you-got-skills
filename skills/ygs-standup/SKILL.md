@@ -1,8 +1,6 @@
 ---
 name: ygs-standup
-description: Daily standup brief — gather signals from tracker (GitHub/JIRA) and Slack,
-  synthesize per-person status, flag silence and dependency risks, surface discussion
-  questions. Replaces person-by-person status recitation with evidence-backed narrative.
+description: "Use when preparing a daily standup and you want an evidence-backed per-person status from the tracker and Slack, with silence, dependency risks, and discussion questions flagged."
 argument-hint: "[@person] [--date <YYYY-MM-DD>]"
 ---
 
@@ -15,11 +13,11 @@ Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
 
 ## Step 1: Init
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/init.md` (config load + credential verify + Slack check).
+Read `~/.claude/skills/you-got-skills/skills/shared/init.md`. It covers config load + credential verify + Slack check.
 
 ## Step 2: Gather signals (run in parallel — failures degrade gracefully)
 
-Using queries from `shared/tracker.md`:
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Use its queries:
 - Issues updated last 24h **per team member in `team:` list from `.ygs/tracker.yml`**
 - Issues with no activity > 2 days (silence signal)
 - Open PRs: age, review status, no reviewer activity > 1 day
@@ -28,7 +26,7 @@ Using queries from `shared/tracker.md`:
 - ONLY include issues/PRs assigned to team members in `team:` list AND in the configured sprint (board_id)
 - NEVER show issues from other teams, boards, or unrelated assignees
 
-Using queries from `shared/slack.md` (only if `slack_messages` in signals.json is non-empty):
+If `slack_messages` in signals.json is non-empty, read `~/.claude/skills/you-got-skills/skills/shared/slack.md`. Use its queries:
 - Blocker/help/stuck keywords in standup channel, last 24h
 - Team members with no standup channel message in 2+ days
 - **If `slack_messages` is empty or absent: skip all Slack analysis entirely — do NOT mention Slack, lack of Slack activity, or ask people to post to the channel.**
@@ -73,7 +71,7 @@ Points: pending 3 · in progress 5 · review 0 · done 2.
 
 ## Step 5: Identify risks
 
-Apply `~/.claude/skills/you-got-skills/skills/shared/risk-criteria.md`. Produce ranked list.
+Read `~/.claude/skills/you-got-skills/skills/shared/risk-criteria.md`. Apply it. Produce ranked list.
 Use `<url|PROJ-NNN>` link format for ALL Jira and PR references (see `shared/output-format.md`):
 
 ```

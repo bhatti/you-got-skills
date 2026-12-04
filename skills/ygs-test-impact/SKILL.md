@@ -1,6 +1,6 @@
 ---
 name: ygs-test-impact
-description: Test impact analysis — map changed files to affected tests, partition into balanced shards, run only what matters. Reduces CI time by 60-90% on typical PRs.
+description: "Use when a PR or branch should run only the tests its changed files affect, partitioned into balanced shards, to cut CI time."
 argument-hint: "<pr-number-or-branch> [--base <branch>] [--shards N] [--strategy naming|imports|both]"
 ---
 

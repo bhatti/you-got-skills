@@ -61,20 +61,19 @@ These patterns appear at 2× the rate in AI-generated code vs. established repos
 |----|------|----------|
 | 1–5 | Low, easy to test | No action |
 | 6–10 | Medium, each branch needs a test | Monitor |
-| > 10 | High, hard to test | **SHOULD** split |
-| > 15 | Very high, virtually untestable | **MUST** split |
+| > 10 | High, hard to test | P2: split |
+| > 15 | Very high, virtually untestable | P2: split |
 
-**Function mass heuristic (CC × √lines):** A 100-line function with CC=15 has mass 150 — both split separately (long AND complex) and flag as MUST.
+**Function mass heuristic (CC × √lines):** A 100-line function with CC=15 has mass 150 — split both separately (long AND complex) and report one P2.
 
 ## Severity guidance
 
 | Severity | Example |
 |----------|---------|
-| MUST | Function with CC > 15 (virtually untestable) |
-| SHOULD | Function >100 lines with multiple distinct concerns |
-| SHOULD | Function with CC > 10 introduced in this diff |
-| SHOULD | Name that obscures intent, requires reading the body to understand |
-| SHOULD | 2+ verbosity anti-patterns from the same diff (see Sloppiness section) |
-| SHOULD | Non-obvious invariant with no explaining comment |
-| MAY | Minor naming preference, style suggestion |
-| MAY | Missing comment on a moderately complex but not critical path |
+| P2 | Function with CC > 10 introduced in this diff, or CC > 15 (virtually untestable) |
+| P2 | Function >100 lines with multiple distinct concerns |
+| P2 | Name that obscures intent, requires reading the body to understand |
+| P2 | 2+ verbosity anti-patterns from the same diff (see Sloppiness section) |
+| P2 | Non-obvious invariant with no explaining comment |
+| P3 | Minor naming preference, style suggestion |
+| P3 | Missing comment on a moderately complex but not critical path |

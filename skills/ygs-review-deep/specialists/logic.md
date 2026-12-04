@@ -35,7 +35,6 @@ Review scope: does the code do what it claims? Are there failure paths the autho
 
 | Severity | Example |
 |----------|---------|
-| MUST | Logic error that produces wrong results or data corruption |
-| MUST | Swallowed error on a critical path |
-| SHOULD | Missing edge case test for a boundary condition |
-| MAY | Stylistic improvement to error message content |
+| P1 | Logic error that produces wrong results or data corruption; swallowed error on a critical path |
+| P2 | Missing edge case test for a boundary condition |
+| P3 | Stylistic improvement to error message content |

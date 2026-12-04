@@ -35,9 +35,12 @@ Keep the same ports, data and credentials on both sides. The report is BLOCKED i
 | blocked/infra on either side | | INFRA | not comparable; never a regression |
 | not-run/inconclusive | | INCONCLUSIVE | not comparable |
 | fail (timeout, connection error, 502-504, broken harness in the message) | pass | INCONCLUSIVE | a baseline that could not be reached says nothing about the product; never FIXED |
-| pass | pass, case has `repro: true` | UNVERIFIED | the bug never reproduced on the baseline, so the candidate's pass proves nothing |
+| fail | pass, case has `repro_phase: defect` | FIX_VERIFIED | the bug reproduced on the baseline and the candidate fixes it (instead of FIXED) |
+| fail | fail, defect case | FIX_NOT_VERIFIED | still broken on the candidate (instead of PRE_EXISTING) |
+| pass | pass, defect case | UNVERIFIED | the bug never reproduced on the baseline, so the candidate's pass proves nothing |
+| unusable baseline, defect case with `baseline_expect` | pass | BASELINE_GAP | the accepted gap is reported as a concern instead of UNVERIFIED / INCONCLUSIVE |
 
-Run status, in precedence: **BLOCKED** (a side executed no planned case) > **REGRESSION** > **NEW_FAILURES** (a candidate-only case fails) > **UNVERIFIED** (a repro case passes on the baseline) > **INCOMPLETE** (any INFRA, INCONCLUSIVE or REMOVED case) > **PRE_EXISTING** (failures on both sides) > **FIXED** > **CLEAN**. CLEAN means every case passes on both sides.
+Run status, in precedence: **BLOCKED** (a side executed no planned case) > **REGRESSION** > **NEW_FAILURES** (a candidate-only case fails) > **FIX_NOT_VERIFIED** > **UNVERIFIED** (a repro case passes on the baseline) > **INCOMPLETE** (any INFRA, INCONCLUSIVE or REMOVED case) > **BASELINE_GAP** > **PRE_EXISTING** (failures on both sides) > **FIX_VERIFIED** > **FIXED** > **CLEAN**. CLEAN means every case passes on both sides.
 
 ## Reading the result
 

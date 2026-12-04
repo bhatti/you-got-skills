@@ -11,7 +11,7 @@ Canonical quality rules applied across **implement → review → audit → lear
 
 | Skill | Depth | How to apply |
 |-------|-------|-------------|
-| `ygs-implement` self-review | **Deep** | Check each item per function/module changed; block completion on MUST violations |
+| `ygs-implement` self-review | **Deep** | Check each item per function/module changed; block completion on P1 violations |
 | `ygs-code-review` / `ygs-review-deep` | **Deep** | Every item verified against actual code with evidence; report findings by severity |
 | `ygs-review-pr` | **Medium** | Focus on changed code only; flag clear violations; skip items with no diff evidence |
 | `ygs-learn` Phase 0 | **Light** | Grep-visible signals only; flag patterns obvious without tool invocation |
@@ -43,9 +43,9 @@ Count: `if / else if / for / while / case / catch / && / ||` — each adds 1, st
 
 | CC | Severity (deep/medium) | Audit signal |
 |----|----------------------|--------------|
-| > 15 | **MUST** split | Flag any CC > 15 function |
-| > 10 | **SHOULD** split | Count functions with CC > 10 |
-| 6–10 | Monitor — each branch needs a test | Informational |
+| > 15 | P2: split | Flag any CC > 15 function |
+| > 10 | P2: split | Count functions with CC > 10 |
+| 6–10 | Monitor — each branch needs a test | No finding |
 
 At **deep** depth: count branches manually for any function > 30 lines in the diff.  
 At **aggregate** depth: run `lizard . --csv` and compute erosion score.
@@ -85,9 +85,9 @@ grep -rn "^import\|^from\|^require" --include="*.py" --include="*.ts" --include=
 ```
 
 Severity:
-- Circular dependency confirmed → **CRITICAL** (never merge; resolve with abstraction layer)
-- Dependency flowing wrong direction (domain → infra) → **MUST**
-- Near-cycle (A→B→C→A through 3+ hops) → **HIGH**
+- Circular dependency confirmed → P2 (P1 if it fails at runtime); resolve with an abstraction layer
+- Dependency flowing wrong direction (domain → infra) → P2
+- Near-cycle (A→B→C→A through 3+ hops) → P3
 
 ---
 
@@ -112,10 +112,10 @@ grep -rn "if.*balance\|if.*permission\|if.*subscription\|calculate\|compute" \
 ```
 
 Severity:
-- Business logic in handler/infra layer → **MUST**
-- Domain importing from infra → **MUST**
-- Service layer importing from HTTP/API layer → **HIGH**
-- Shared utility with no clear layer ownership → **MEDIUM**
+- Business logic in handler/infra layer → P2
+- Domain importing from infra → P2
+- Service layer importing from HTTP/API layer → P2
+- Shared utility with no clear layer ownership → P3
 
 ---
 

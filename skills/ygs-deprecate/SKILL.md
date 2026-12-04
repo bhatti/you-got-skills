@@ -1,6 +1,6 @@
 ---
 name: ygs-deprecate
-description: Deprecation and migration — decide when to remove code, run safe migrations (Expand/Contract), remove zombie code. Use when retiring a feature, API, or data schema.
+description: "Use when retiring a feature, API, data schema, or dependency, or removing zombie code, and the removal needs a safe migration path."
 argument-hint: "[what to deprecate: feature / API endpoint / table / dependency]"
 ---
 

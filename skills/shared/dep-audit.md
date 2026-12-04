@@ -42,9 +42,9 @@ dotnet list package --vulnerable
 
 ## Interpretation
 
-- **Critical / High** — treat as MUST FIX; block ship
-- **Medium** — SHOULD FIX; include in next release
-- **Low** — MAY fix; track as tech debt
+- Critical or high advisory in a reachable dependency — P1; block ship
+- Medium advisory — P2; fix in the next release
+- Low advisory — P3; track as tech debt
 
 ## Tool availability check
 

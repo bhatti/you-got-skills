@@ -1,10 +1,6 @@
 ---
 name: ygs-wizard
-description: >
-  Use when a procedure requires steps only a human can take: credential provisioning,
-  CI secret setup, OAuth flows, third-party dashboard config, one-off migrations.
-  Generates a guided interactive bash script the human runs — the agent authors it,
-  the human executes it.
+description: "Use when a procedure requires steps only a human can take: credential provisioning, CI secret setup, OAuth flows, third-party dashboard config, one-off migrations. The agent authors a guided bash script; the human runs it."
 argument-hint: "[<procedure-description>]"
 ---
 

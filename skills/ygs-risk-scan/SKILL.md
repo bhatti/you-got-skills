@@ -1,8 +1,6 @@
 ---
 name: ygs-risk-scan
-description: Ranked risk report for the current sprint — stale work, dependency chains,
-  review bottlenecks, capacity gaps. Callable standalone or invoked by ygs-standup.
-  Answers "what is about to go wrong?" not "what happened yesterday?"
+description: "Use when you need to know what is about to go wrong in the current sprint: stale work, dependency chains, review bottlenecks, capacity gaps. Callable standalone or from ygs-standup."
 ---
 
 # Risk Scan
@@ -13,11 +11,11 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
 
 ## Step 1: Init
 
-Follow `~/.claude/skills/you-got-skills/skills/shared/init.md` (config load + credential verify).
+Read `~/.claude/skills/you-got-skills/skills/shared/init.md`. It covers config load + credential verify.
 
 ## Step 2: Gather sprint state
 
-Using queries from `shared/tracker.md`:
+Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`. Use its queries:
 - All open issues in current sprint: status, assignee, last-updated
 - **Filter to team members listed in `team:` in `.ygs/tracker.yml` and the configured sprint board (board_id)**
 - **NEVER include issues or PRs from people not in the `team:` list**
@@ -49,7 +47,7 @@ If sprint end date unavailable: note the gap and skip this step.
 
 ## Step 5: Rank and report
 
-Apply `~/.claude/skills/you-got-skills/skills/shared/risk-criteria.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/risk-criteria.md`. Apply it.
 Read `~/.claude/skills/you-got-skills/skills/shared/output-format.md` for row templates and link enforcement.
 
 Use `<url|PROJ-NNN>` Slack hyperlink format for ALL Jira issue references.

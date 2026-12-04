@@ -1,11 +1,12 @@
 ---
 name: ygs-sre-review
-description: SRE/operational review — failure modes, observability, stateful components, rollback safety, on-call impact. Use for production-bound changes.
+description: "Use when a production-bound change needs review of failure modes, observability, stateful components, rollback safety, and on-call impact."
 ---
 
 # SRE Review
 
-For shared review protocol (diff, severity, output format), read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`. It sets the stance, the P1/P2/P3 scale, the finding format and the verdict.
+Read `~/.claude/skills/you-got-skills/skills/shared/review-env-matrix.md`. Check each change against the deployment modes and failure cases it reaches.
 
 For detailed checklists, read:
 - `references/production-readiness.md` — Deployment, resilience, observability, DR
@@ -13,7 +14,7 @@ For detailed checklists, read:
 
 ## Step 1: Get scope
 
-Follow the diff protocol from `shared/review-scaffold.md`. Identify changes to: infrastructure, configuration, stateful services, deployment configs, database schemas, background jobs, queues, caches.
+Follow the diff protocol in the scaffold and pin the base and head commits. Read the ticket for the intended behavior and rollout plan. Identify changes to: infrastructure, configuration, stateful services, deployment configs, database schemas, background jobs, queues, caches.
 
 ## Step 2: Failure mode analysis
 
@@ -33,7 +34,7 @@ For each changed component:
 4. **Tracing** — Can a request be traced end-to-end through this change?
 5. **Health checks** — Updated to reflect new dependencies?
 
-If instrumentation is absent or thin on a new critical path, flag it as a **MUST** finding and recommend `/ygs-observe` for the feature author to add structured logging, RED metrics, and tracing before deploy. Use `~/.claude/skills/you-got-skills/skills/ygs-observe/references/observability-checklist.md` as the acceptance gate.
+If a new critical path cannot be seen failing (no log, metric or alert), that is a P1; if instrumentation is thin, a P2. Recommend `/ygs-observe` for the feature author to add structured logging, RED metrics, and tracing before deploy. Use `~/.claude/skills/you-got-skills/skills/ygs-observe/references/observability-checklist.md` as the acceptance gate.
 
 ## Step 4: Operational risk
 
@@ -41,7 +42,8 @@ If instrumentation is absent or thin on a new critical path, flag it as a **MUST
 2. **Resource consumption** — Memory growth? Connection pool exhaustion? Disk usage?
 3. **Concurrency** — Race conditions under load? Thundering herd? Hot keys?
 4. **Dependencies** — New external dependencies? Timeout/retry/circuit-breaker configured?
-5. **Capacity** — Can this handle 10x current load? Where does it break first?
+5. **Capacity** — Can this handle 10x current load, and millions of requests or records? Where does it break first? A capacity, latency or memory claim needs a measurement against the base (at least three runs on realistic data size), not an estimate.
+6. **Failure cases** — Dependency slow, down or returning partial results; retries and retry storms; restart in the middle of an operation.
 
 ## Step 5: Deployment safety
 
@@ -60,11 +62,7 @@ If instrumentation is absent or thin on a new critical path, flag it as a **MUST
 
 ## Step 7: Report
 
-For each finding:
-- **Severity:** Critical (blocks deploy) | High | Medium | Low
-- **Category:** Failure mode | Observability | Capacity | Deployment
-- **Location** and description
-- **Recommended mitigation**
+Apply the proof standard from the scaffold to each finding (quote it, steelman the author, unproven claims become Questions). Use the scaffold finding format and add a Category: Failure mode, Observability, Capacity or Deployment. P1 blocks deploy. Write `reports/sre-review.md`.
 
 Report **DONE** or **DONE_WITH_CONCERNS**.
 
@@ -85,8 +83,8 @@ Report **DONE** or **DONE_WITH_CONCERNS**.
 When invoked with `--gate`, act as a deploy safety gate:
 
 ### Pre-deploy checklist
-1. All tests pass (use `shared/test-runner.md`)
-2. No MUST-level findings from Steps 2-6 above
+1. All tests pass. Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
+2. No P1 findings from Steps 2-6 above
 3. Rollback path verified (Step 5.1)
 4. Monitoring/alerting covers new code paths (Step 3)
 

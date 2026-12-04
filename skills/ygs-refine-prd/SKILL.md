@@ -1,6 +1,6 @@
 ---
 name: ygs-refine-prd
-description: Refine a Product Requirements Document through structured questioning — challenges assumptions, sharpens language, resolves ambiguity until shared understanding. Best with reasoning model (Opus-class).
+description: "Use when a PRD has unchallenged assumptions or ambiguous language and needs sharpening until understanding is shared. Best with reasoning model (Opus-class)."
 ---
 
 # Refine PRD
@@ -60,7 +60,7 @@ Walk through each dimension, challenging vagueness and resolving ambiguity:
 - For each requirement, define at least one Given/When/Then scenario
 - Push for edge case scenarios: what happens with empty input? At scale? On failure?
 - Use RFC 2119 keywords for requirement strength: MUST (P0), SHOULD (P1), MAY (P2)
-- For behavioral requirements, use EARS notation (see `shared/ears-patterns.md`):
+- For behavioral requirements, use EARS notation. Read `~/.claude/skills/you-got-skills/skills/shared/ears-patterns.md`. Patterns:
   - `THE SYSTEM SHALL [behavior]`                                    (ubiquitous — always active)
   - `WHEN [trigger], THE SYSTEM SHALL [response]`                    (event-driven)
   - `WHILE [state], THE SYSTEM SHALL [behavior]`                     (state-driven)

@@ -98,12 +98,12 @@ For each module changed in the diff, estimate:
 3. **I** = Ce / (Ca + Ce)
 
 Flag:
-- I > 0.7 for a shared/core module → SHOULD (too many outbound deps, too fragile)
-- A stable module (I < 0.3) that is fully concrete (no interfaces) → SHOULD (SAP violation — zone of pain)
-- Any confirmed ADP cycle → MUST
+- I > 0.7 for a shared/core module → P2 (too many outbound deps, too fragile)
+- A stable module (I < 0.3) that is fully concrete (no interfaces) → P2 (SAP violation — zone of pain)
+- Any confirmed ADP cycle → P2 (P1 if it fails at runtime)
 
 For **hotspot coupling**: cross-reference with churn data per `shared/design-principles.md` Section 4.
-If a changed file is both a top-churn file AND has I > 0.5, flag `[ARCH] Hotspot coupling` as SHOULD.
+If a changed file is both a top-churn file AND has I > 0.5, flag `[ARCH] Hotspot coupling` as P2.
 
 ```bash
 # Quick Ce estimate for a changed Python module
@@ -130,15 +130,8 @@ avg instability (I), hotspot coupling, readability score (if scored in maintaina
 
 | Severity | Example |
 |----------|---------|
-| MUST | New circular dependency (ADP violation), dependency direction inversion |
-| MUST | Business logic in SDK/wrapper layer instead of framework |
-| MUST | DIP violation: domain layer importing concrete infrastructure type |
-| MUST | LSP violation: subclass raises NotImplementedError on inherited method |
-| SHOULD | SRP violation: class/module has 2+ distinct change reasons |
-| SHOULD | Abstraction with a single consumer, shallow pass-through module |
-| SHOULD | New pattern introduced without precedent or explanation |
-| SHOULD | I > 0.7 for a core/shared module (too many outbound deps) |
-| SHOULD | SAP violation: I < 0.3 (stable) + A ≈ 0 (fully concrete) — zone of pain |
-| SHOULD | ISP violation: fat interface forcing stubbed unrelated methods |
-| SHOULD | Hotspot coupling: high-churn file with I > 0.5 |
-| MAY | Minor naming inconsistency with surrounding code |
+| P1 | LSP violation that fails at runtime: subclass raises NotImplementedError on an inherited method callers use; a dependency cycle or inversion that breaks startup or the build |
+| P2 | New circular dependency (ADP violation), dependency direction inversion, DIP violation (domain importing a concrete infrastructure type), business logic in the SDK/wrapper layer instead of the framework |
+| P2 | SRP violation (2+ change reasons), single-consumer abstraction or pass-through module, new pattern without precedent |
+| P2 | I > 0.7 for a core module, SAP zone of pain (I < 0.3, A ≈ 0), ISP fat interface, hotspot coupling (high-churn file with I > 0.5) |
+| P3 | Minor naming inconsistency with surrounding code |

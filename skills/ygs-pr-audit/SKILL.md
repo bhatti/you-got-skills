@@ -1,7 +1,7 @@
 ---
 name: ygs-pr-audit
 argument-hint: "[--n-prs 50] [--focus all|spec|design|skills|practices|learnings] [--state merged|declined|open|all] [--reviewers a,b] [--dry-run] [--no-changelog] [--breaking-diffs 60]"
-description: "Audit PRs for spec gaps, design drift, skills gaps, and industry best practices. Produces gap findings report and skill-improvement recommendations."
+description: "Use when a batch of recent PRs should be audited for spec gaps, design drift, skills gaps, and best-practice misses, with skill-improvement recommendations."
 ---
 
 # ygs-pr-audit — PR Gap Analysis
@@ -29,7 +29,7 @@ Your job is to surface systemic gaps that no single PR review catches — patter
 
 The PR data block in the prompt includes a `state` field for each PR: `open`, `merged`, or `closed`.
 
-- When a PR's `state` is `open`: it is currently IN PROGRESS — the author may still be implementing. Prefix findings with `[OPEN PR]`, use conditional language, cap severity at HIGH for single-PR findings. **See Phase 2 state gate for the full rules.**
+- When a PR's `state` is `open`: it is currently IN PROGRESS — the author may still be implementing. Prefix findings with `[OPEN PR]`, use conditional language, cap severity at P2 for single-PR findings. **See Phase 2 state gate for the full rules.**
 - When a PR's `state` is `merged`: use "was merged" in findings — the risk has materialized.
 - When a PR's `state` is `declined`: the PR was REJECTED — do NOT generate "merged without review" findings. See the Phase 2 state gate for full rules.
 - When a PR's `state` is `closed`: treat as declined (closed without merging). Note positively if there was review engagement; otherwise note as a process observation only.
@@ -56,7 +56,7 @@ Read the pre-computed PR data. Cross-reference evidence. Report only what the da
 3. If the data confirms the gap -> report it with the evidence.
 4. If the data is ambiguous or missing -> **omit the finding entirely**.
 
-A missing finding is better than a wrong one. Unverified observations go in the **Low / Informational** section only, clearly labeled `(unverified)`.
+A missing finding is better than a wrong one. An unproven observation is a Question, not a finding: list it under **Questions**, labeled `(unverified)`.
 
 **Evidence required for every finding:**
 ```
@@ -77,7 +77,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/review-knowledge-format.md` 
 
 Read `~/.claude/skills/you-got-skills/skills/shared/breaking-change-signals.md` — what breaks consumers, blast radius and the tests that fit; used by the changelog specialist.
 
-Read `~/.claude/skills/you-got-skills/skills/shared/merge-queue-metrics.md` — blast radius, scope classification, risk dimension definitions. Use for the design-gaps Step 8 blast radius assessment and Metrics Dashboard blast radius rows.
+Read `~/.claude/skills/you-got-skills/skills/shared/merge-queue-metrics.md` — blast radius, scope classification, risk dimension definitions. Use for the design-gaps Step 8 blast radius assessment and Metrics Dashboard blast radius rows. Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. CC thresholds for the complexity-creep row. Read `~/.claude/skills/you-got-skills/skills/shared/design-principles.md`. Section 4 for the hotspot coupling row.
 
 ### 1b. Check for repo-specific skill overrides
 
@@ -93,7 +93,7 @@ ls .claude/skills/ 2>/dev/null \
 For each dimension where a repo-local file exists:
 - Read the repo-local file **first** as primary (project-specific rules — priority on conflicts)
 - **Also** read the ygs specialist below (the ygs paths below always point to the ygs baseline regardless of any override)
-- Consolidate: repo wins on conflicts; ygs fills any gap not covered; note override in Informational
+- Consolidate: repo wins on conflicts; ygs fills any gap not covered; note the override under Questions
 
 Never drop ygs checks silently — either apply them or note "repo overrides this check."
 
@@ -149,11 +149,11 @@ Before recording any finding, inspect the PR's `state` field:
 **Open PR rules (apply to every finding from an open PR):**
 1. **Prefix the finding title with `[OPEN PR]`** so readers immediately see it hasn't landed.
 2. **Use conditional language:** "if merged as-is", "author should address before merge", "review should verify X before approving". Never use past-tense or language implying the risk has shipped.
-3. **Cap severity at HIGH** for a single open PR — no matter how serious the issue. Severity CRITICAL requires the same gap in 3+ PRs OR the gap is already present in a previously merged PR (i.e., the open PR extends a shipped risk). A lone open PR with a security finding is a review concern, not a CRITICAL systemic finding.
+3. **Cap severity at P2** for a single open PR — no matter how serious the issue. P1 requires the same gap in 3+ PRs OR the gap is already present in a previously merged PR (i.e., the open PR extends a shipped risk). A lone open PR with a security finding is a review concern, not a P1 systemic finding.
 4. **Do NOT write "must resolve before merging"** or other blocking language — that is the reviewer's call, not the auditor's.
 5. In the **executive summary**, separate: "Shipped gaps (merged PRs)" from "In-flight concerns (open PRs)".
 
-**Do NOT generate a CRITICAL or HIGH finding about a declined PR** unless it had zero human engagement of any kind (no comments, no approvals, no requests-for-changes) before being declined. A bot-authored PR that was closed without merging is not a sign of process failure — it is the process working.
+**Do NOT generate a P1 or P2 finding about a declined PR** unless it had zero human engagement of any kind (no comments, no approvals, no requests-for-changes) before being declined. A bot-authored PR that was closed without merging is not a sign of process failure — it is the process working.
 
 Work through each specialist file in order. For each dimension:
 1. Follow the step-by-step analysis in the specialist file.
@@ -162,7 +162,7 @@ Work through each specialist file in order. For each dimension:
 4. For every finding, record: severity, confidence, PR references, evidence from actual PR data, **and `pr_state`** (merged/open/declined).
 5. For every finding that references a PR, use state-accurate language: "is open" for open PRs, "was merged" for merged PRs.
 
-**Verification gate:** Before adding any finding to your list, ask: "Did I find this evidence in the actual PR data provided?" If yes -> keep it. If no -> discard it or downgrade to Low / Informational.
+**Verification gate:** Before adding any finding to your list, ask: "Did I find this evidence in the actual PR data provided?" If yes -> keep it. If no -> discard it or move it to Questions.
 
 ---
 
@@ -203,8 +203,8 @@ For each finding in your list:
 1. **Re-read the cited evidence.** Go back to the specific PR data (comment text, issue body, review metadata) referenced in the finding. Does the data actually say what the finding claims?
 2. **Confirm the conclusion follows.** A reviewer saying "unclear" in one PR is anecdotal. The same reviewer saying "unclear" in 3 PRs about the same area is a pattern. Make sure the finding distinguishes between the two.
 3. **Check for conflation.** Are you combining two different issues into one finding? A spec gap and a design gap in the same PR are two findings, not one.
-4. **Verify severity.** A CRITICAL finding requires either a revert/follow-up PR as evidence, or the same gap in 3+ PRs. If the evidence doesn't meet the severity threshold, downgrade.
-5. **Prune weak findings.** If you can't point to a specific quote, PR number, or data point — remove the finding entirely. Move truly ambiguous observations to Low / Informational with `(unverified)` tag.
+4. **Verify severity.** A P1 finding requires either a revert/follow-up PR as evidence, or the same gap in 3+ PRs. If the evidence doesn't meet the severity threshold, downgrade.
+5. **Prune weak findings.** If you can't point to a specific quote, PR number, or data point — remove the finding entirely. Move truly ambiguous observations to Questions with an `(unverified)` tag.
 
 **After verification, your finding list should be shorter than before Phase 3.** If nothing was removed, you were not critical enough — re-examine.
 
@@ -215,9 +215,9 @@ For each finding in your list:
 ### 4a. Deduplicate and rank
 
 - If two dimensions flag the same PR for the same underlying issue, keep the higher-severity finding and note the secondary dimension.
-- Rank: CRITICAL -> HIGH -> MEDIUM -> LOW, then by dimension within each tier.
-- **Frequency escalation:** If the same gap pattern appears in 3+ PRs, escalate severity one level (MEDIUM -> HIGH, HIGH -> CRITICAL).
-- For CRITICAL findings, verify once more before including.
+- Rank: P1 -> P2 -> P3, then by dimension within each tier.
+- **Frequency escalation:** If the same gap pattern appears in 3+ PRs, escalate severity one level (P3 -> P2, P2 -> P1).
+- For P1 findings, verify once more before including.
 
 ### 4b. Compute the Metrics Dashboard
 
@@ -240,13 +240,13 @@ Before writing the report, compute these metrics from the PR data.
 - **PR State Breakdown** — merged=N  open=N  declined=N  total=N. Use the pre-computed `pr_state_summary` from the prompt header. Declined PRs excluded from all gap-rate denominators.
 - **PR Size Distribution** — count PRs in each bucket using the `size_bucket` field (xs/s/m/l/xl). Add a median_loc value. Formula: use `additions + deletions` per PR.
 - **Average Changed Files/PR** — avg `files_changed` across merged PRs.
-- **Large PR (xl) Review Coverage** — % of xl-bucket PRs (≥1000 LOC) that had ≥1 substantive human review comment. Benchmark: 100%. Below 80% = HIGH gap.
+- **Large PR (xl) Review Coverage** — % of xl-bucket PRs (≥1000 LOC) that had ≥1 substantive human review comment. Benchmark: 100%. Below 80% = P2 gap.
 - **Large PR Human Comments Avg** — average human comment count on PRs >400 LOC vs PRs ≤400 LOC. A lower ratio for large PRs signals review burden scaling problem.
 - **Review Depth vs Size Correlation** — does review quality (human comments, approvers) increase with PR size? State "Yes — larger PRs get more review" or "No — review depth is flat regardless of size (risk)".
 - Average PR size (lines changed)
 - Large PR review depth: average human review comments on PRs >400 LOC
 - Security review invocation rate: % of security-sensitive PRs (touching auth/IAM/credentials) that had a security skill invoked (check `.claude/skills/` for any security-review skill in the repo)
-- Rubber-stamp rate: use `Rubber-stamp approvers` field — (high-blast-radius PRs where ALL approvers are rubber-stamp) / (all high-blast-radius PRs). Severity by blast-radius: auth/billing/query-engine = HIGH; config/API surface = MEDIUM; other = LOW.
+- Rubber-stamp rate: use `Rubber-stamp approvers` field — (high-blast-radius PRs where ALL approvers are rubber-stamp) / (all high-blast-radius PRs). Severity by blast-radius: auth/billing/query-engine = P2; config/API surface and other = P3.
   **NEVER conflate with "no review"**: rubber-stamp = approved but shallow; no review = not approved at all.
   Rubber-stamp phrases: LGTM, +1, looks good, ship it, emoji-only, silent approval (no comment), "approved", "no issues".
 - Bot-authored PR review depth: (bot-authored PRs with ≥1 substantive human comment) / (all bot-authored PRs). Benchmark: 100% — every bot-authored PR should have at least one reviewer who documented what they validated.
@@ -262,21 +262,21 @@ Write **two** output files:
 
 **1. `reports/slack_summary.md`** — Slack-optimized digest.
 This is what appears in Slack by default (users pass `--full` to get the complete report).
-Include ALL critical and high findings; keep each bullet to one line (title + PRs + severity).
+Include ALL P1 and P2 findings; keep each bullet to one line (title + PRs + severity).
 
 ```markdown
 ### Executive Summary
-[2–3 sentences: overall verdict, most critical systemic gap, whether skill automation can reduce review burden.
+[2–3 sentences: overall verdict, top systemic gap, whether skill automation can reduce review burden.
 If any findings are from open PRs, note: "N finding(s) are from open PRs still in review — not yet shipped."]
 
 ### Shipped Gaps (merged PRs)
-• [DIM] **Title** — PRs #N, #M | CRITICAL
-• [DIM] **Title** — PR #N | HIGH
-[list only findings from merged PRs; omit medium/low unless no critical/high exist]
+• [DIM] **Title** — PRs #N, #M | P1
+• [DIM] **Title** — PR #N | P2
+[list only findings from merged PRs; omit P3 unless no P1/P2 exist]
 
 ### In-flight Concerns (open PRs)
-• [OPEN PR][DIM] **Title** — PR #N | HIGH  ← if merged as-is, author should address X
-• [OPEN PR][DIM] **Title** — PR #N | MEDIUM
+• [OPEN PR][DIM] **Title** — PR #N | P2  ← if merged as-is, author should address X
+• [OPEN PR][DIM] **Title** — PR #N | P3
 [list findings from open PRs with conditional language; omit if no open PRs in dataset]
 
 ### Skills Assessment
@@ -304,7 +304,7 @@ and whether skill automation can reduce human review burden.]
 
 ---
 
-### Critical Findings
+### P1 Findings
 
 #### [DIM] <Title> — PR #N, #M | Confidence: HIGH
 **Evidence:** <actual quote or data from the PR context>
@@ -313,28 +313,27 @@ and whether skill automation can reduce human review burden.]
 
 ---
 
-### High Findings
+### P2 Findings
 
 #### [DIM] <Title> — PR #N | Confidence: HIGH
 **Evidence:** <...>
 **Impact:** [...]
 **Recommendation:** [...]
 
-[repeat for each high finding]
+[repeat for each P2 finding]
 
 ---
 
-### Medium Findings
-
-#### [DIM] <Title> — PR #N | Confidence: HIGH/MEDIUM
-**Evidence:** [...]
-
----
-
-### Low / Informational
+### P3 Findings
 
 | Dimension | Observation | PRs |
 |-----------|-------------|-----|
+
+---
+
+### Questions
+
+[unproven observations, labeled `(unverified)`]
 
 ---
 
@@ -413,8 +412,8 @@ Identify and report these cross-cutting patterns:
 | Revert/follow-up rate | X% | <5% healthy / 5-15% warning / >15% unstable | | % of PRs that reference a previous PR as a fix or follow-up. High = shipping incomplete/broken work and patching in follow-on commits. |
 | Blast radius distribution | low=N med=N high=N | >50% low healthy / >30% high = risk | | Count of merged PRs per blast-radius level (low: ≤50 LOC+1 dir; medium: 51-300 LOC or 2 dirs; high: >300 LOC or 3+ dirs or sensitive paths). See `shared/merge-queue-metrics.md`. |
 | Cross-scope PR rate | X% | <20% healthy / 20-40% warning / >40% coupling risk | | % of merged PRs touching 2+ CODEOWNERS entries or unrelated top-level directories. High = poor module boundaries or monolith coupling. |
-| High-blast rubber-stamp rate | X% | 0% target / >0% = CRITICAL finding | | High-blast-radius PRs where ALL approvers left 0 substantive comments / total high-blast PRs. Distinct from overall rubber-stamp rate — scoped to highest-risk changes. |
-| Sensitive path review coverage | X% | 100% target / <80% = HIGH gap | | % of PRs touching auth/security/billing/infra paths that had a dedicated security review (skill invocation or security-tagged reviewer). |
+| High-blast rubber-stamp rate | X% | 0% target / >0% = P1 finding | | High-blast-radius PRs where ALL approvers left 0 substantive comments / total high-blast PRs. Distinct from overall rubber-stamp rate — scoped to highest-risk changes. |
+| Sensitive path review coverage | X% | 100% target / <80% = P2 gap | | % of PRs touching auth/security/billing/infra paths that had a dedicated security review (skill invocation or security-tagged reviewer). |
 | Verbosity accumulation rate | X% | <10% healthy / 10-25% warning / >25% problem | | % of PRs where reviewers flagged verbosity signals (search comments for: "trivial", "delegates to", "wrapper", "redundant", "simplify") OR LOC delta >300 with no new tests. High = codebase is accumulating structural bloat across the sprint. |
 | Complexity creep (large-fn PRs) | N | 0 ideal | | Count of PRs that introduced functions visibly >50 lines (proxy for CC>10) with no decomposition comment or follow-up ticket. Cross-reference with `shared/sloppiness-metrics.md` CC thresholds. |
 | SOLID violation rate | X/PR | < 0.5/PR healthy · 0.5–1.5 warning · > 1.5 gap | 🟢/🟡/🔴 | Average SOLID violations (SRP/DIP/ISP) per merged PR. Counts confirmed violations from `[DESIGN]` findings. Zero violations per PR is ideal — rising rate signals architectural drift. |
@@ -449,7 +448,7 @@ Write to `reports/pr_audit_findings.json`:
   "practice_gap_count": N,
   "findings": [
     {
-      "severity": "CRITICAL|HIGH|MEDIUM|LOW",
+      "severity": "P1|P2|P3",
       "dimension": "spec|design|skill-gap|practice",
       "prs": ["#N", "#M"],
       "evidence": "one-line evidence summary",

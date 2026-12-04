@@ -1,6 +1,6 @@
 ---
 name: ygs-sync
-description: Bidirectional sync between design docs and code — keeps TRD/architecture docs accurate as implementation evolves. Use after refactoring, code review changes, or discovering better patterns during implementation.
+description: "Use when code has changed through refactoring, review, or better patterns found during implementation and TRD or architecture docs and code have drifted apart."
 ---
 
 # Design-Code Sync
@@ -14,7 +14,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` —
 Two input sources (use both when available):
 
 **From git:**
-Follow the diff protocol from `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md` to gather the changeset.
+Read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`. Follow its diff protocol to gather the changeset.
 
 **From execution logs (if tasks exist):**
 ```bash

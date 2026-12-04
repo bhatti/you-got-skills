@@ -1,6 +1,6 @@
 ---
 name: ygs-api-review
-description: Review API changes for conventions, backwards compatibility, breaking changes, and documentation. Use for backend API changes.
+description: "Use when a backend change adds or modifies an API and you need to check conventions, backwards compatibility, breaking changes, and documentation."
 ---
 
 # API Review
@@ -58,6 +58,6 @@ If breaking changes found: Is there a version bump? Deprecation period? Migratio
 
 ## Step 5: Report
 
-Use the finding format from `shared/review-scaffold.md`. For API reviews, "MUST" maps to breaking changes that block deploy.
+Use the finding format from `shared/review-scaffold.md`. For API reviews, a breaking change that blocks deploy is P1.
 
 Report **DONE** or **DONE_WITH_CONCERNS**.

@@ -1,6 +1,6 @@
 ---
 name: ygs-brainstorm
-description: Design gate before writing code — classify the work (spike/bounded/architectural), explore the approach, and get approval before any implementation. Use when you know what to build but not how. Triggers before new features, new components, non-trivial modifications to existing behavior.
+description: "Use when about to write code for a new feature, component, or non-trivial behavior change when you know what to build but not how. Gates implementation on an approved approach."
 argument-hint: "[topic or paste the requirement]"
 ---
 
@@ -79,5 +79,5 @@ If you are tempted to skip this and "just start coding" — that temptation is t
 
 References:
 - `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`
-- `~/.claude/skills/you-got-skills/skills/shared/functional-design.md`
+- Read `~/.claude/skills/you-got-skills/skills/shared/functional-design.md`.
 - `~/.claude/skills/you-got-skills/templates/design-doc.md`

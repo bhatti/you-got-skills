@@ -100,6 +100,6 @@ When A, B, and C have no dependency, they should be dispatched concurrently.
 Read through your own diff and check against each of the 8 patterns. AI agents are most susceptible to patterns 2 (hollow tests), 3 (sequential async), and 4 (swallowed errors).
 
 **During review:**
-Flag each confirmed match as a finding. Patterns 1, 4, and 6 are typically MUST-level. Patterns 2, 3, 7, 8 are typically SHOULD-level. Pattern 5 is typically SHOULD.
+Flag each confirmed match as a finding. Patterns 1, 4 and 6 are typically P1 when they change behavior or hide a failure. Patterns 2, 3, 5, 7 and 8 are typically P2.
 
 All patterns: verify against the actual diff before reporting — no hallucinations.

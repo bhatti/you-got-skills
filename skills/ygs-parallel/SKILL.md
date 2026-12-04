@@ -1,6 +1,6 @@
 ---
 name: ygs-parallel
-description: Dispatch independent parallel subagents for 2+ tasks that have no shared state or sequential dependencies. Use when facing multiple independent investigations, reviews, or implementations that can be worked on concurrently.
+description: "Use when facing 2+ independent investigations, reviews, or implementations with no shared state or sequential dependencies that can run concurrently."
 argument-hint: "[describe the independent tasks]"
 ---
 
@@ -50,8 +50,19 @@ Send all agent dispatches in one message as parallel tool calls. Do not dispatch
 
 Once all agents report back:
 - **Findings from multiple review agents:** sort by severity, deduplicate findings at the same location (keep highest severity), reconcile any contradictions by checking the code directly
-- **CRITICAL findings:** surface immediately and halt further work until addressed
+- **P1 findings:** surface immediately and halt further work until addressed
 - **Conflicting conclusions:** investigate directly rather than arbitrating by majority
+
+## Subagent-driven mode (executing a plan)
+
+Use when a plan from `/ygs-plan` has several tasks and you want each built and independently checked. For each task, in order (tasks that touch disjoint files may run concurrently):
+
+1. **Implementer:** a fresh-context subagent gets one task from the plan, its test-first instructions (`shared/tdd-loop.md`) and the Out of scope list. It returns the diff and the command output.
+2. **Spec reviewer:** a second fresh subagent, given only the task and the diff, checks that it does exactly what the task says: nothing missing, nothing extra. It tries to prove the implementer wrong.
+3. **Quality reviewer:** a third fresh subagent applies `ygs-code-review` to the diff.
+4. Fix what the reviewers prove, and repeat 2-3 up to three rounds; then stop and report the disagreement.
+
+Trust the repository diff, not the agent's report (`shared/verification-gate.md`). Re-run the task's verification command yourself before accepting it.
 
 ## When NOT to Parallelize
 
@@ -76,5 +87,7 @@ Once all agents report back:
 ---
 
 References:
-- `~/.claude/skills/you-got-skills/skills/shared/subagent-dispatch.md`
+- Read `~/.claude/skills/you-got-skills/skills/shared/subagent-dispatch.md`.
+- Read `~/.claude/skills/you-got-skills/skills/shared/tdd-loop.md`. Implementers work test-first.
+- Read `~/.claude/skills/you-got-skills/skills/shared/verification-gate.md`. Trust the diff, not the report.
 - `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`

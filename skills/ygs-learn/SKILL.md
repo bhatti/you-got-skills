@@ -1,6 +1,6 @@
 ---
 name: ygs-learn
-description: Capture and surface operational learnings across sessions — failures, surprises, patterns that should inform future work. Use after incidents, surprising bugs, or when a pattern keeps recurring.
+description: "Use when an incident or surprising bug has just happened, or a pattern keeps recurring, to capture or look up operational learnings across sessions."
 ---
 
 # Learn
@@ -30,7 +30,7 @@ For each dimension, write 1–3 bullet points under `## PR Health Analysis`:
 - If present: was security reviewed? (check human comments for security keywords)
 - Was a rollback plan or feature flag mentioned? Were metrics/logging/alerting added for new code paths?
 
-**Review Quality** — only flag HIGH blast-radius issues (same taxonomy as `ygs-pr-audit`)
+**Review Quality** — only flag high blast-radius issues (same taxonomy as `ygs-pr-audit`)
 - Check `rubber_stamp_approvers`. If non-empty AND files touch auth/billing/infra → flag.
 - Check `substantive_human_comment_count`. If 0 on a bot-authored PR → flag.
 - Low-risk silent approval is acceptable — do not flag.
@@ -43,7 +43,11 @@ For each dimension, write 1–3 bullet points under `## PR Health Analysis`:
 - Flag if the diff introduces functions visibly longer than ~50 lines with no decomposition (proxy for CC > 10)
 - Flag if 2+ trivial delegator or wrapper-of-wrapper patterns are introduced in the same PR
 - Flag if the same guard block (`if x is None`, `if not authorized`, etc.) is copy-pasted to 3+ new sites
-- See `shared/sloppiness-metrics.md` for the full verbosity anti-pattern catalogue and CC thresholds
+- Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. It has the full verbosity anti-pattern catalogue and CC thresholds
+
+## Learning from review feedback
+
+When the input is human review decisions (comments accepted, dismissed, or raised by a human that the review missed), do not write a one-off note. Read `~/.claude/skills/you-got-skills/skills/shared/review-feedback-loop.md`. Record each decision as that file says (all three signals, reasons in the human's words), and propose a rule only for a pattern seen 3 or more times.
 
 ## Step 1: Capture the learning
 

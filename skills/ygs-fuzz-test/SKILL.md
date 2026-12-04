@@ -1,6 +1,6 @@
 ---
 name: ygs-fuzz-test
-description: API fuzz testing — apply 7 field-level and 4 sequence-level mutation strategies against API endpoints, shrink failures with delta debugging, export JUnit results.
+description: "Use when an API endpoint needs robustness testing with mutated inputs and request sequences, shrunk failures, and JUnit results."
 argument-hint: "<service-url-or-contract> [--iterations N] [--strategies all|field|sequence] [--timeout Ns]"
 ---
 
@@ -172,7 +172,7 @@ Write to `./fuzz_results.xml` for CI systems to pick up.
 
 Report **DONE** if no critical or high findings.
 Report **DONE_WITH_CONCERNS** if:
-- Critical findings (500s, crashes) — list each with minimal reproduction
+- P1 findings (500s, crashes) — list each with minimal reproduction
 - Security findings (injection payloads accepted) — flag for immediate review
 - Coverage gaps (endpoints not fuzzed due to missing seeds)
 

@@ -11,7 +11,7 @@ AI agents accelerate coding but also accelerate entropy. Without discipline, you
 1. **Misalignment** — Refine skills question relentlessly until shared understanding. No building until both sides agree.
 2. **Shallow design** — Architecture skills use deep-module principles (small interface, rich implementation) to prevent pass-through layers.
 3. **Scope creep** — Implementation skill has guardrails: pause at 3+ unplanned files, checkpoints every 5 files.
-4. **Missed bugs** — Reviews are multi-dimensional (code + security + SRE + API + UI) with MUST/SHOULD/MAY severity.
+4. **Missed bugs** — Reviews are multi-dimensional (code + security + SRE + API + UI) with proven P1/P2/P3 findings (reproduced or quoted, steelmanned, claim ledger).
 5. **No root cause** — Investigation skill enforces feedback loops and ranked hypotheses before any fix.
 
 ## Install
@@ -61,14 +61,14 @@ too foggy for a PRD?  →  /ygs-wayfinder
                                ↓
                        /ygs-sprint-plan
                                ↓
-    /ygs-worktree  →  /ygs-implement  →  /ygs-qa
+    /ygs-worktree  →  /ygs-plan  →  /ygs-implement (/ygs-tdd)  →  /ygs-qa
                                ↓
    /ygs-code-review / /ygs-review-pr / /ygs-receive-review
                                ↓
                     /ygs-review-ready  →  /ygs-ship
 ```
 
-Cross-cutting (use any time): `/ygs-investigate`, `/ygs-triage`, `/ygs-observe`, `/ygs-parallel`
+Cross-cutting (use any time): `/ygs-investigate`, `/ygs-triage`, `/ygs-observe`, `/ygs-parallel`, `/ygs-guard`
 Ops procedures: `/ygs-wizard` (human-in-loop setup scripts)
 CI/CD (use with merge queue): `/ygs-test-impact`, `/ygs-build-optimize`, `/ygs-contract-test`, `/ygs-fuzz-test`
 
@@ -132,7 +132,10 @@ export SLACK_BOT_TOKEN=xoxb-...           # optional, see skills/shared/slack.md
 | `/ygs-estimate` | Complexity-based estimation: t-shirt sizing, story points, capacity planning with KTLO buffers |
 | `/ygs-wbs` | Work Breakdown Structure: vertical-slice tasks with HITL/AFK classification and dependency waves |
 | `/ygs-spike` | Time-boxed spike to validate a hypothesis — feasibility, performance, or integration proof |
+| `/ygs-plan` | Turn a decided task into an ordered, verifiable plan with scope lockdown, then execute it step by step |
+| `/ygs-tdd` | Test-first loop: one failing test, minimal code, refactor on green |
 | `/ygs-implement` | Implement a task with scope guardrails, checkpoints, and deviation tracking |
+| `/ygs-guard` | Guard rail for autonomous or risky work: a PreToolUse hook that blocks destructive commands, secret and `.git` writes, and edits outside frozen or allowed paths; policy in a human-only `.ygs/guard.json` |
 | `/ygs-git` | Atomic commits, save-point pattern, semantic versioning, changelog hygiene |
 | `/ygs-worktree` | Git worktree management — isolate feature work in a linked worktree before implementing |
 | `/ygs-sync` | Bidirectional sync: keep design docs accurate as implementation evolves |
@@ -143,7 +146,7 @@ export SLACK_BOT_TOKEN=xoxb-...           # optional, see skills/shared/slack.md
 | Skill | Purpose |
 |-------|---------|
 | `/ygs-review-pr` | Full PR review: fetch diff, four-domain analysis (correctness/security/API/SRE), ranked findings by severity, verdict (APPROVE/REQUEST_CHANGES/COMMENT) |
-| `/ygs-review-deep` | Deep PR review: seven-domain analysis (adds performance, testing quality, architecture to the standard four), verdict + severity ranking. Maintainability dimension includes CC thresholds (SHOULD >10, MUST >15) and verbosity anti-patterns from `shared/sloppiness-metrics.md`. |
+| `/ygs-review-deep` | Deep PR review: thirteen specialist dimensions (logic, security, red team, architecture, simplification, performance, testing, observability, maintainability, conventions, API contract, state machines, data migration), discard log, verdict and P1-P3 ranking. |
 | `/ygs-code-review` | Two-pass code review (critical/informational) with testing discipline |
 | `/ygs-security-review` | Security audit + red-team adversarial analysis |
 | `/ygs-sre-review` | Operational review: failure modes, observability, capacity, rollback, deploy gate |
@@ -155,13 +158,15 @@ export SLACK_BOT_TOKEN=xoxb-...           # optional, see skills/shared/slack.md
 
 | Skill | Purpose |
 |-------|---------|
-| `/ygs-qa` | QA testing with health scoring. Local diff by default; given a PR/issue it derives test cases from the acceptance criteria, runs API (curl) and UI (Playwright) checks against a URL, container or built ref, and, when a baseline is supplied (`--baseline-url`, `--baseline-image` or `--baseline-ref`), compares baseline vs candidate; without one it only verifies |
+| `/ygs-qa` | QA testing with health scoring. Local diff by default; given a PR/issue it derives test cases from the acceptance criteria, runs API (curl) and UI (Playwright) checks against a URL, container or built ref, and, when a baseline is supplied (`--baseline-url`, `--baseline-image` or `--baseline-ref`), compares baseline vs candidate; without one it only verifies; `--repro` proves a reported bug on one baseline (REPRODUCED / NOT REPRODUCED / INCONCLUSIVE) and never posts to the tracker |
 | `/ygs-flaky-test` | Flaky-test detect + prove + diagnose: smart reruns with Wilson-interval verdicts, order-pollution bisection, runtime/static cause signatures. Works for GitHub and Bitbucket/Jira tickets; never changes code |
+| `/ygs-analyze` | Deep analysis: issue/bug archaeology (root cause, PR blame, gaps) or code analysis (flaky tests, perf, static analysis, coverage); detects mode from input |
 | `/ygs-uat` | User acceptance testing from customer perspective |
 | `/ygs-test-impact` | Test impact analysis: map changed files to affected tests via naming conventions and import graphs, partition into balanced shards, report coverage gaps |
 | `/ygs-build-optimize` | CI pipeline optimization: detect platform, profile step timings, suggest concrete config changes for parallelization, caching, sharding, sparse checkout |
 | `/ygs-contract-test` | API contract testing: record interactions via api-mock-service, validate producer/consumer contracts, run 11-strategy mutation testing, export JUnit results |
 | `/ygs-fuzz-test` | API fuzz testing: 7 field-level + 4 sequence-level mutation strategies, 8-class CWE security injection testing, delta-debugging failure shrinking |
+| `/ygs-perf-optimize` | Structured performance optimization: baseline, one change at a time, Welch t-test proof, regression guard |
 
 ### Pre-Ship & Ship
 
@@ -177,7 +182,9 @@ export SLACK_BOT_TOKEN=xoxb-...           # optional, see skills/shared/slack.md
 | `/ygs-observe` | Production instrumentation: structured logging, RED metrics, OpenTelemetry tracing, symptom-based alerting |
 | `/ygs-wizard` | Generate a guided interactive bash setup script for procedures only a human can complete: credentials, OAuth flows, CI secrets, third-party dashboards |
 | `/ygs-investigate` | Disciplined debugging: feedback loop, hypotheses, root-cause enforcement, backward tracing, architectural handoff |
+| `/ygs-triage-ci` | CI/pipeline failure investigation: classify failure type, reproduce locally, fix or escalate with a structured brief |
 | `/ygs-write-skill` | Create or improve YGS skills — SDO-optimized descriptions, DRY shared modules, skill verification |
+| `/ygs-ask` | General-purpose assistant: answer questions, fetch live Jira/GitHub data, Slack-friendly output |
 | `/ygs-triage` | Issue triage state machine: classify, reproduce, write agent briefs, track out-of-scope rejections |
 | `/ygs-deprecate` | Deprecation and migration: Expand/Contract schema migrations, Strangler pattern, zombie code removal |
 | `/ygs-learn` | Capture and surface operational learnings across sessions. When invoked post-merge (with PR data), also runs a single-PR health check (spec coverage, design decisions, security/SRE, review quality, CI churn, sloppiness signals) and produces a combined report posted to the PR and issue. |
@@ -275,7 +282,7 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/ticket-readiness.md` | Ticket grading (Pass/Partial/Missing + evidence rule), the single status table, optional `.ygs/readiness.yml`, the lane model, sprint load and carry-over flags, questions with recommendations, idempotent write rules for Jira (ADF) and GitHub, report and JSON — referenced by sprint-ready, enrich-ticket |
 | `shared/confidence-rubric.md` | 0–100 implementation plan confidence scoring (repo evidence + ticket fit − blast radius) with HIGH/MEDIUM/LOW decision thresholds — referenced by enrich-ticket |
 | `shared/hygiene-checks.md` | Pre-PR mechanical checklist: BLOCKER violations (debug artifacts, hardcoded credentials, logic mixed with cleanup) and WARN violations (stale TODOs, commented-out code) — referenced by review-ready, ship |
-| `shared/gate-integrity.md` | Scan for diffs that weaken their own proof (skipped tests, loosened assertions, relaxed thresholds, suppressions, pipeline bypasses, swallowed failures); findings are ASK, never auto-fixed — referenced by code-review, review-pr, review-deep, review-ready, ship |
+| `shared/gate-integrity.md` | Scan for diffs that weaken their own proof (skipped tests, loosened assertions, relaxed thresholds, suppressions, pipeline bypasses, swallowed failures); findings are ASK, never auto-fixed — referenced by code-review, review-pr, review-deep, review-ready, ship, qa |
 | `shared/completion-signals.md` | Canonical DONE/DONE_WITH_CONCERNS/BLOCKED signals |
 | `shared/condition-based-waiting.md` | Replace sleep/timeouts with condition polling — polyglot patterns |
 | `shared/definition-of-done.md` | Project-wide quality bar: Correctness / Quality / Integration / Ship-readiness |
@@ -286,11 +293,20 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/init.md` | Step 1 bootstrap for team-intelligence skills: config load + credential verify |
 | `shared/evidence-rules.md` | Evidence bar for QA and flaky-test work: outcome vocabulary, zero-tests-is-never-pass, infra vs product failures, citation and redaction rules |
 | `shared/pr-context.md` | Fetch a PR + linked issues + acceptance criteria + diff for GitHub and Bitbucket/Jira, with untrusted-input rules — referenced by review-pr, qa, flaky-test |
-| `shared/pr-metrics.md` | PR metrics defined once (comments human/bot, tasks, major/critical issues, reviewers incl. bots, commits) and the one-table rendering rule — referenced by pr-risk, pr-audit, merge-queue, review-pr, review-deep, pr-queue, standup |
+| `shared/pr-metrics.md` | PR metrics defined once (comments human/bot, tasks, P1 ("major") issues, reviewers incl. bots, commits) and the one-table rendering rule — referenced by pr-risk, pr-audit, merge-queue, review-pr, review-deep, pr-queue, standup |
 | `shared/output-format.md` | Slack-compatible bullet-row format enforced by standup/risk-scan |
 | `shared/ownership-principles.md` | Senior engineer mindset: trust nothing, verify everything, judgment over obedience |
 | `shared/refine-scaffold.md` | Common one-question-at-a-time protocol for all refine skills |
-| `shared/review-scaffold.md` | Common protocol for all review skills: diff gather, severity tiers, verdict |
+| `shared/review-scaffold.md` | The one review protocol: reviewer stance, diff gather, P1/P2/P3 + Question scale, finding format (`file:line at head <sha7>`, comment to the author), verdict; pulls in signal rules and proof standard |
+| `shared/review-signal-rules.md` | What a finding must be (real, introduced by the PR, worth a senior engineer's time) and what is never reported (pre-existing, linter-caught, style, speculative) |
+| `shared/review-proof.md` | Proof standard: pin base/head SHAs, reproduce or it is a Question, steelman the author first, at least 3 benchmark runs, claim ledger |
+| `shared/review-intent.md` | Intent discovery before reading code: ticket, acceptance criteria, linked design docs, existing comments; PR-body-vs-code disagreements |
+| `shared/review-synthesis.md` | Merging specialist output: discard log (`reports/findings_discarded.md`), dismissed-findings memory, adjacent issues outside the PR (`in_pr:false`), monotonic routing |
+| `shared/review-env-matrix.md` | Deployment-mode, scale, concurrency and failure-case checklist, extended by a repo's `.ygs/review-rules.md` |
+| `shared/review-feedback-loop.md` | Recording human dispositions (agreed, missed by us, dismissed) in `review-knowledge` and promoting repeats to rules |
+| `shared/findings-schema.md` | The single `findings.json` schema shared by review-pr, pr-risk and the scripts that post or gate on it |
+| `shared/tdd-loop.md` | RED, GREEN, REFACTOR loop and test hygiene — referenced by implement, tdd, parallel |
+| `shared/task-plan.md` | Plan format: bite-sized steps each with a test and verification command, plus an Out of scope list — referenced by plan, implement |
 | `shared/risk-criteria.md` | HIGH/MEDIUM/LOW risk severity rules used by standup and risk-scan |
 | `shared/slack.md` | Slack bot token setup and query patterns for team-intelligence signals |
 | `shared/subagent-dispatch.md` | Patterns for crafting isolated, self-contained subagent prompts |
@@ -323,11 +339,14 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 /ygs-enrich-ticket           → Write ACs and/or codebase-grounded impl plan for a ticket
 /ygs-sprint-ready            → Grade ticket readiness (GitHub or Jira) before planning; enrich what an agent can fix
 /ygs-worktree                → Isolate feature work in a linked worktree
+/ygs-plan                    → Ordered, verifiable plan with scope lockdown (execute with --execute)
+/ygs-tdd                     → Build test-first: red, green, refactor
 /ygs-implement               → Build with discipline (invariants pre-flight in step 1.5)
 /ygs-git                     → Commit with discipline (save-point pattern, atomic commits)
 /ygs-parallel                → Dispatch independent tasks to parallel subagents
+/ygs-guard                   → Block destructive commands and out-of-scope writes during autonomous work
 /ygs-triage                  → Classify issues, write agent briefs
-/ygs-review-pr               → Full PR review (all four domains, ranked findings, verdict)
+/ygs-review-pr               → Full PR review (five domains, proven P1-P3 findings, verdict)
 /ygs-review-ready            → Pre-PR gate: hygiene + tests + quick review before opening PR
 /ygs-receive-review          → Evaluate and respond to review feedback (verify before implementing)
 /ygs-code-review             → Two-pass review
@@ -386,7 +405,7 @@ These principles are embedded throughout the skills:
 - **Stubs at boundaries only** — Real implementations for owned code; stubs only at 3rd-party/OS edges.
 - **Vertical slices** — Tasks cut through all layers end-to-end, not horizontal layer-by-layer.
 - **Proportionality** — Complexity must be justified with data, not hypothetical future needs.
-- **MUST/SHOULD/MAY severity** — Reviews classify findings by impact and reversibility.
+- **P1/P2/P3 severity** — One scale for every review: P1 blocks merge, P2 is a real defect or risk, P3 is optional; an unproven claim is a Question, never a severity (`shared/review-scaffold.md`).
 - **EARS notation** — Behavioral requirements use one of six temporal patterns (Ubiquitous, Event-driven `When`, State-driven `While`, Optional feature `Where`, Unwanted behaviour `If/Then`, Complex `While`+`When`). Every MUST requirement needs an `If/Then` failure mode. See [EARS reference](skills/shared/ears-patterns.md).
 - **Scope guardrails** — Pause and ask when scope exceeds plan. No silent creep.
 - **Deviation tracking** — "Design said X, did Y because Z" is captured explicitly.

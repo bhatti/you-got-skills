@@ -1,6 +1,6 @@
 ---
 name: ygs-build-optimize
-description: CI/CD build optimization — profile the pipeline, identify bottlenecks, apply targeted fixes (caching, parallelism, image layers, sparse checkout). Evidence-driven, one change at a time.
+description: "Use when a CI/CD pipeline is slow and you need evidence-driven fixes such as caching, parallelism, image layers, or sparse checkout."
 argument-hint: "[--pipeline <name-or-url>] [--budget <minutes>] [--focus cache|parallel|image|all]"
 ---
 

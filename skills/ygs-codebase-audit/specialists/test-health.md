@@ -28,7 +28,7 @@ find . -path "*/test*/${BASENAME}*" -o -path "*/spec*/${BASENAME}*" \
 
 Only flag as "untested" if BOTH searches return empty. If a test file exists anywhere in the project for this module, do NOT flag it.
 
-Also check the file's commit history — if it was added in the last 3 commits, it may be too new to have tests yet (flag as MEDIUM not HIGH):
+Also check the file's commit history — if it was added in the last 3 commits, it may be too new to have tests yet (flag as P3 not P2):
 
 ```bash
 git log --oneline -3 -- <prod_file> 2>/dev/null
@@ -97,19 +97,19 @@ git log --oneline -20 -- <hotspot_file> 2>/dev/null | while read hash msg; do
 done | wc -l
 ```
 
-A hotspot file changed frequently with NO test co-changes is a HIGH finding even if a test file exists — it means the tests aren't being updated alongside the code.
+A hotspot file changed frequently with NO test co-changes is a P2 finding even if a test file exists — it means the tests aren't being updated alongside the code.
 
 ## Severity guidance
 
 | Finding | Severity | Confidence |
 |---------|----------|-----------|
-| Top-5 hotspot file with NO test file found anywhere | CRITICAL | HIGH |
-| Hotspot in top-10 changed 15+ times with zero test co-changes | HIGH | HIGH |
-| Test file churn ≥ 3× production counterpart (≥5 test-only commits) | HIGH | HIGH |
-| >20 skip markers across codebase | HIGH | HIGH |
-| Hotspot changed 8-14 times with < 20% test co-change rate | MEDIUM | HIGH |
-| Test churn 2–3× production (3-5 test-only commits) | MEDIUM | MEDIUM |
-| 10-20 skip markers | MEDIUM | HIGH |
+| Top-5 hotspot file with NO test file found anywhere | P2 | HIGH |
+| Hotspot in top-10 changed 15+ times with zero test co-changes | P2 | HIGH |
+| Test file churn ≥ 3× production counterpart (≥5 test-only commits) | P2 | HIGH |
+| >20 skip markers across codebase | P2 | HIGH |
+| Hotspot changed 8-14 times with < 20% test co-change rate | P3 | HIGH |
+| Test churn 2–3× production (3-5 test-only commits) | P3 | MEDIUM |
+| 10-20 skip markers | P3 | HIGH |
 
 ## Finding format
 

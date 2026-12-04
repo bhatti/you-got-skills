@@ -1,6 +1,6 @@
 ---
 name: ygs-refine-trd
-description: Refine a Technical Design Document through structured questioning — challenges architecture, tests assumptions against code, resolves design ambiguity until shared understanding. Best with reasoning model (Opus-class).
+description: "Use when a Technical Design Document has unchallenged architecture or design ambiguity to resolve against the code. Best with reasoning model (Opus-class)."
 ---
 
 # Refine TRD

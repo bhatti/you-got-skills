@@ -8,7 +8,7 @@ Used by every skill that reports on pull requests (`ygs-pr-risk`, `ygs-pr-audit`
 |--------|------------|
 | Comments (human · bot) | Review comments on the PR, inline and top-level, review summaries included, deleted ones excluded. Split by who wrote them |
 | Tasks (human · bot) | Bitbucket: PR tasks by creator. GitHub: review threads by who started them. "Open" = unresolved. Both trackers: bot-created tasks counted separately |
-| Major/Critical Issues | CRITICAL + HIGH, from every source and shown by source: AI review findings (`findings.json`), bot comments and human comments that carry a severity marker (`[critical]`, `**Major**`, `Severity: High`, 🔴/🟠, `P0`/`P1`) |
+| Major/Critical Issues | P1 findings, from every source and shown by source: AI review findings (`findings.json`), bot comments and human comments that carry a severity marker (`[critical]`, `**Major**`, 🔴/🟠, `P0`/`P1`) |
 | Reviewers | Union of assigned reviewers, review authors and commenters, minus the PR author. **Bots that only commented count as reviewers**; humans and bots are counted separately; approvals are shown as `approved/humans` |
 | Commits | Commits in the PR excluding merge commits (2+ parents), so merging the base branch in does not look like churn |
 | Size and risk | LOC, files, blast radius, risk score/tier, categories, age (unchanged) |

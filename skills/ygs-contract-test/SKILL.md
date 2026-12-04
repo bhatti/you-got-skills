@@ -1,6 +1,6 @@
 ---
 name: ygs-contract-test
-description: API contract testing — record interactions, derive contracts, detect breaking changes, validate producer/consumer compatibility. Uses api-mock-service or manual recording.
+description: "Use when an API change may break consumers and you need to record interactions, derive contracts, or validate producer/consumer compatibility."
 argument-hint: "<service-or-pr> [--mode record|validate|diff] [--base-contract <path>] [--format openapi|pact]"
 ---
 
