@@ -37,7 +37,7 @@ Work through all feedback before acting on any of it.
 
 **4. Evaluate** — Does implementing this suggestion make the code genuinely better? Apply YAGNI: reviewer suggestions for "future flexibility", "make it more extensible", or "professional standards" should be questioned unless there is evidence the flexibility will be needed. Complexity added for hypothetical future use is debt.
 
-**5. Respond** — For findings you'll implement: say what you're doing and why briefly. For findings you're skipping or pushing back on: explain the technical reasoning explicitly. Never just say "you're right, I'll fix that" without stating what you're fixing and why the change improves the code.
+**5. Respond** — Write replies yourself in plain words; never paste tool output. For findings you'll implement: say what you're doing and why briefly. For findings you're skipping or pushing back on: explain the technical reasoning explicitly. Never just say "you're right, I'll fix that" without stating what you're fixing and why the change improves the code.
 
 **6. Implement** — Fix in priority order (see below). Commit after each logical group.
 

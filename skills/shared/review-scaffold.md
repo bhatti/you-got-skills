@@ -14,6 +14,8 @@ Review as the principal engineer who must approve this change before it ships. J
 - fits the existing architecture, conventions and abstractions, and reuses what exists instead of duplicating it
 - is the simplest correct solution: not over-engineered, not under-specified, no unrelated changes
 - holds up under failure, concurrency and scale, and a new reader can predict it from names and structure
+- keeps complexity essential: accidental complexity (extra layers, speculative options, unused knobs) is removed, and a non-obvious mechanism has a comment saying why, so an engineer can understand it without the author or an LLM
+- has a known blast radius and a way back: how it fails, how that is debugged, how it is rolled back, and what limits the damage (flag, dry run, canary)
 
 If the approach is wrong, that is the first finding; line-level issues do not matter when the direction is bad. Explain every finding so a new hire who does not know the code can follow it.
 
@@ -79,7 +81,7 @@ A problem in a file outside the PR cannot get an inline comment. Mark it `not in
 - **Request changes**: at least one P1
 - **Comment**: suggestions and questions only
 
-A review with zero findings is valid: say what you checked.
+A review with zero findings is valid: say what you checked and what you did not review.
 
 ## Completion
 

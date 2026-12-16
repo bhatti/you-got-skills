@@ -22,6 +22,7 @@ Assertions that cannot fail regardless of the behavior under test:
 - Mocking the exact thing under test, then asserting the mock was called
 - Single call-count assertions with no state or output verification
 - Test setup that overrides the production code path being tested
+- Tautological pairs: code and tests generated from the same misunderstanding, with expected values copied from the implementation instead of the spec or ticket
 
 **Verification rule:** For every assertion, ask: "what code change would make this assertion fail?" If you can't name one, the test is hollow.
 
