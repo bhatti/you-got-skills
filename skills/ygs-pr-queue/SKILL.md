@@ -47,7 +47,7 @@ IN REVIEW (everything else with pending reviewers)
 (PRs with pending reviewers but not yet approved or stale)
 
 Guidelines:
-- Use first name only (e.g. "Shahzad Bhatti" → "Shahzad")
+- Use first name only (e.g. "Ann Lee" → "Ann")
 - If jira_summary is more descriptive than the PR title, use it for description
 - Show approved_by as "approved-by: @Name, @Name" (comma-separated, first names only)
 - Show pending reviewers as "pending: @Name, @Name" (first names only, max 5 then "...")
