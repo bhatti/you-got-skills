@@ -11,6 +11,7 @@ DO NOT make any API calls. DO NOT use any tools. Format ONLY the provided data.
 
 Read `~/.claude/skills/you-got-skills/skills/shared/output-format.md` for shared row templates.
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/progress-signals.md`. Order the queue longest waiting first and show reviewers who have not approved.
 
 ## Output Format — STRICTLY ENFORCED
 

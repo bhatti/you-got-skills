@@ -1,13 +1,14 @@
 ---
 name: ygs-standup
 description: "Use when preparing a daily standup and you want an evidence-backed per-person status from the tracker and Slack, with silence, dependency risks, and discussion questions flagged."
-argument-hint: "[@person] [--date <YYYY-MM-DD>]"
+argument-hint: "[@person | --me] [--date <YYYY-MM-DD>]"
 ---
 
 # Standup Brief
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/progress-signals.md`. Stage per ticket, review queue and the `--me` scope are computed by the tools; quote them.
 
 **Principle:** The meeting is not where you collect information — it's where you make decisions.
 
@@ -106,7 +107,7 @@ Exit JSON for Formicary:
 - `/ygs-standup` — full brief for everyone in `team:` list in `.ygs/tracker.yml`
 - `/ygs-standup @alice` — single person by tracker username
 - `/ygs-standup @alice @bob` — subset of team
-- `/ygs-standup me` — current git user (`git config user.email` matched against team list)
+- `/ygs-standup me` or `--me` — the requester only (in a session the current git user, `git config user.email` matched against the team list; from Slack the Slack user's tracker account)
 - Formicary cron: reads `.ygs/tracker.yml`, posts brief, exits with JSON
 
 When a target is given, Steps 2-5 scope to that person only: their issues, their PRs,

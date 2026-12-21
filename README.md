@@ -100,7 +100,7 @@ Supports GitHub (`gh`) and JIRA/Bitbucket (`acli`) interchangeably. Slack option
 
 | Skill | Purpose |
 |-------|---------|
-| `/ygs-standup` | Daily standup brief: per-person status and story points by lane (pending / in progress / review / done), silence signals, dependency risks, discussion questions |
+| `/ygs-standup` | Daily standup brief: per-person status and story points by lane (pending / in progress / review / done), ticket stage and review queue (`shared/progress-signals.md`), silence signals, dependency risks, discussion questions; `--me` for your own work only |
 | `/ygs-risk-scan` | Ranked sprint risk report: stale work, review bottlenecks, dependency chains, capacity gaps |
 | `/ygs-sprint-plan` | Sprint planning: propose scope from backlog, flag blockers and dependency conflicts before they enter sprint |
 
@@ -294,6 +294,7 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/evidence-rules.md` | Evidence bar for QA and flaky-test work: outcome vocabulary, zero-tests-is-never-pass, infra vs product failures, citation and redaction rules |
 | `shared/pr-context.md` | Fetch a PR + linked issues + acceptance criteria + diff for GitHub and Bitbucket/Jira, with untrusted-input rules — referenced by review-pr, qa, flaky-test |
 | `shared/pr-metrics.md` | PR metrics defined once (comments human/bot, tasks, P1 ("major") issues, reviewers incl. bots, commits) and the one-table rendering rule — referenced by pr-risk, pr-audit, merge-queue, review-pr, review-deep, pr-queue, standup |
+| `shared/progress-signals.md` | Ticket stage (Planned → In progress → PR open → In review → Done), needs-review queue and the team-vs-`--me` scope rule, computed by the pipeline — referenced by standup, pr-queue |
 | `shared/output-format.md` | Slack-compatible bullet-row format enforced by standup/risk-scan |
 | `shared/ownership-principles.md` | Senior engineer mindset: trust nothing, verify everything, judgment over obedience |
 | `shared/refine-scaffold.md` | Common one-question-at-a-time protocol for all refine skills |
