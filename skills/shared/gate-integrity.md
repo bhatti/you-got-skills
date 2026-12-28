@@ -28,3 +28,5 @@ A change that makes its own proof weaker is the most expensive kind of green: CI
 ## Severity
 
 Deleted or skipped tests, a swallowed failure on a changed path, and a pipeline bypass are SHOULD at minimum (MUST when the code they guard handles money, auth or data loss). A new suppression with a reason and a ticket is MAY.
+
+A recurring weakening belongs in a structural check, not another comment: see the enforcement ladder in `shared/engineering-principles.md`.

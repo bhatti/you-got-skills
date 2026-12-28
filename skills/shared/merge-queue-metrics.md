@@ -293,7 +293,7 @@ All multi-PR reports (pr-audit, mq, open-prs, prs, code-audit) use this exact fo
 | Defect Rate (proxy) | {n}% ({b}/{total}) | ≤10% | 🟢/🟡/🔴 | Bug+security PRs / PRs in the report (every batch, open or merged), escaped or not |
 | Escaped Defects (post-release) / Pre-release Fixes | {n}/{defects} … / {p} | ≤10% of PRs | 🟢/🟡/🔴 / — | The defect PRs split by estimated origin, with confidence counts and how many are only assumed (`defect_origin.py`) |
 | Feature:Bug Ratio | {n}:1 | ≥3:1 | 🟢/🟡/🔴 | Work type balance |
-| Deployment Frequency / Change Failure Rate / Lead Time (P50) / PR Survival Rate | {…} or `n/a` | per row | 🟢/🟡/🔴 / — | Always present; `n/a` plus the reason when the report has fewer than 3 merged PRs (open-PR reports never do) |
+| Deployment Frequency / Change Failure Rate / Cycle Time / Change Lead Time / Recovery Time / PR Survival Rate | {…} or `n/a` | per row | 🟢/🟡/🔴 / — | Always present; `n/a` plus the reason when the report has fewer than 3 merged PRs (open-PR reports never do) |
 | {report-specific rows via extra_rows} | ... | ... | ... | A model-assessed metric nobody reported is `—`, "not assessed" |
 ```
 
@@ -306,22 +306,7 @@ All multi-PR reports (pr-audit, mq, open-prs, prs, code-audit) use this exact fo
 
 ## DORA and Throughput Metrics
 
-These metrics are computed by `compute_throughput_metrics(prs)` in `scripts/common/pr_classify.py` when ≥3 merged PRs are available. They appear as DORA rows in `build_metrics_dashboard()`.
-
-| Metric | Key | Benchmark | Computability | Notes |
-|--------|-----|-----------|---------------|-------|
-| Deployment Frequency | `deployment_frequency` | ≥5/wk elite | ✅ from `merged_at` | Merged PRs per week |
-| Lead Time (P50) | `lead_time_p50_days` | ≤1d elite, ≤7d high | ✅ from `created_at`→`merged_at` | Median time from PR open to merge |
-| Change Failure Rate | `change_failure_rate_pct` | ≤10% healthy | ✅ from `pr_type` + estimated origin | Escaped (post-release) defect PRs as % of total merged; pre-release fixes do not count (see "Change failure rate (proxy) and defect origin") |
-| PR Survival Rate | `pr_survival_rate_pct` | ≥80% healthy | ✅ from `state` | Merged/(merged+declined) |
-| Review Lag | (not computed) | — | ❌ requires `reviews[].submittedAt` not fetched | Would need per-PR review API call |
-| MTTR | (not computed) | — | ❌ no incident data | No incident/outage datasource |
-
-**DORA tier mapping (Lead Time):**
-- Elite: <1 day
-- High: <1 week
-- Medium: <1 month
-- Low: >1 month
+The pipeline computes these rows with `scripts/common/flow/dora.py` (`rows(prs)`) and `build_metrics_dashboard()` shows them. Definitions, bands, the ship-date ladder and how to read the control charts live in one place: Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Every row is `n/a` with a reason when fewer than 3 merged PRs have the dates it needs. Review Lag and MTTR from incident data are not computed (no datasource); Recovery Time uses escaped-defect tickets only.
 
 **Change failure rate (proxy) and defect origin:** DORA counts changes that reached production and needed remediation (hotfix, rollback, fix-forward). A bug-fix PR does not say whether the defect escaped to production or was caught in review, QA or CI first, and trackers rarely record it, so `scripts/common/defect_origin.py` estimates it for every bug, security and revert PR:
 - **Default: post-release (escaped)**, confidence `low`, marked "assumed": a defect fix is taken to fix released code unless something says otherwise.

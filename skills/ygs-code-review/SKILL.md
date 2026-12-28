@@ -11,6 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/review-feedback-loop.md`. Ap
 Read `~/.claude/skills/you-got-skills/skills/shared/functional-design.md`. Immutability, state machines, invalid-state prevention (Pass 2).
 Read `~/.claude/skills/you-got-skills/skills/shared/testing-discipline.md`. Testing rules (Step 5).
 Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`. Does any hunk weaken its own proof? Report hits as ASK.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Root cause, boundary and behavior-test rules.
 Detailed principles: `references/code-quality.md` (cognitive load, deep modules, tidying, testing).
 
 This skill reviews your own or a local branch's diff. It never posts anything; it writes `reports/review.md`.

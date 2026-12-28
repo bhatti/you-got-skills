@@ -11,10 +11,15 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ticket-readiness.md`. It def
 Read `~/.claude/skills/you-got-skills/skills/shared/ac-format.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md` and pass its credential gate before any tracker call.
 Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Name the consumer and the checkable end state; see Project goals.
 
 A ticket enriched before planning costs half an hour; the same ticket enriched mid-sprint, with an agent guessing at scope, costs a sprint.
 
 The tooling is in ai-dev-tools (`scripts/tickets`, run with `python3 -m` from its checkout, or with `PYTHONPATH` pointing at it; in a Formicary job it is already set). If the import fails, follow `ticket-readiness.md` by hand; never write plain text over a Jira description, post a comment instead.
+
+## Scope fence
+
+For tickets an agent will implement, the plan lists what is out of bounds: renames, lint disables, sibling refactors, dependency changes and edits outside the named files. Ask: if this ticket were done exactly as written, what would surprise the reader? Fence it.
 
 ## When NOT to use
 

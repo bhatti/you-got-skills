@@ -91,7 +91,7 @@ If CHANGELOG.md exists, add an entry under the new version.
 gh pr create --title "<concise title>" --body "<summary of changes>"
 ```
 
-Include WARN items from Step 4 in the PR body if any.
+Include WARN items from Step 4 in the PR body if any. Write it for the reviewer: what changed and why in the first lines, the risk and how it was verified (commands and counts), what to look at first, and what is out of scope. Strip AI tells before posting: filler openers, restated titles, hedges, emoji bullets, claims of thoroughness.
 
 ## Step 10: Completion
 

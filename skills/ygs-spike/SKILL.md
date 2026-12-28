@@ -5,6 +5,7 @@ argument-hint: "<question> [--timebox <Xh>]"
 ---
 
 # Spike
+Read `~/.claude/skills/you-got-skills/skills/shared/empirical-method.md`. Benchmarks need a limiter, a noise floor and a verdict.
 
 A spike is a time-boxed experiment to reduce risk. It answers a specific question — "Can we do X?" / "How fast is Y?" / "Does Z integrate cleanly?" — with minimal throwaway code. Not production quality. Not full coverage. Just enough to decide.
 

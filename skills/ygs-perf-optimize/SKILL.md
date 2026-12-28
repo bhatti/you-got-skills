@@ -5,6 +5,7 @@ argument-hint: "<what is slow> [--runs N] [--budget N]"
 ---
 
 # Performance Optimize
+Read `~/.claude/skills/you-got-skills/skills/shared/empirical-method.md`. Explain the number, the benchmark checklist and the hill-climb loop.
 
 For instrumentation design, read `~/.claude/skills/you-got-skills/skills/ygs-observe/SKILL.md`.
 For test execution, read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.

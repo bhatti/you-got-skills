@@ -15,3 +15,7 @@ Reviews fail when a plausible claim is reported as fact. Hold every claim to thi
    - Not verified
 
 A fix you suggest must not undo the PR's stated goal.
+
+## Proof ladder for "this is safe"
+
+Rank the evidence you rely on, strongest first: a test or run that exercises the changed path > a type or compiler guarantee > a grep of every caller > reading the code > the author's statement. Name the **one fact it is safe because of**; if you cannot, it is a Question. Keep a **checked and cleared** list of what you examined and ruled out, so the author does not redo it. Look where grep stops: reflection, config, generated code, other repos and runtime dispatch.

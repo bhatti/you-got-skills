@@ -29,6 +29,8 @@ From the conversation context and any modified files, identify:
 - Open questions that arose but weren't resolved
 - ADRs created or updated
 
+Record each decision and each deviation from the plan as one row in `reports/decisions.tsv` (tab-separated: id, decision, why, alternatives, files, reversible yes/no). A cell that starts with `=`, `+`, `-` or `@` gets a leading `'`. The next session reads it before choosing.
+
 ## Step 3: Capture the working context
 
 ```bash

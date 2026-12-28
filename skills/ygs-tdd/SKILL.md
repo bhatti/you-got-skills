@@ -11,6 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/testing-discipline.md`. The 
 Read `~/.claude/skills/you-got-skills/skills/shared/tdd-loop.md`. The loop you run.
 Read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`. How to run the suite and read the result.
 Read `~/.claude/skills/you-got-skills/skills/shared/verification-gate.md`. No completion claim without fresh output.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Test behavior, not implementation.
 
 ## Step 1: Pin the behavior
 

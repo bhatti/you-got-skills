@@ -61,3 +61,7 @@ Use sequential single-agent work when:
 - Build → test → deploy stages — these are ordered by nature
 
 Parallel dispatch is for **genuinely independent domains**, not for speed-running sequential work.
+
+## Adversarial verification of findings
+
+A finding from a subagent is a claim. Require a repro command with each one, run a verify pass that drops any finding that does not reproduce, and merge findings that share a root cause. For high-stakes verdicts use a judge on a different model, or a fresh-context doubt pass that sees only the evidence and not the reasoning.

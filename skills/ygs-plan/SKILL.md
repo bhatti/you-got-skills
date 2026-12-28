@@ -10,6 +10,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. Yo
 Read `~/.claude/skills/you-got-skills/skills/shared/task-plan.md`. The plan format and the execution rules.
 Read `~/.claude/skills/you-got-skills/skills/shared/tdd-loop.md`. Each step's test is written first.
 Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Find the design documents and invariants first.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Sequence verifiable units; plan where breakage is allowed.
 
 Use `/ygs-wbs` to break a PRD or TRD into tasks and `/ygs-brainstorm` when the approach is not decided. This skill turns one decided task into steps.
 

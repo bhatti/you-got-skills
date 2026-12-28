@@ -8,6 +8,7 @@ description: "Use when a batch of recent PRs should be audited for spec gaps, de
 
 
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Cycle time, DORA bands and control-chart reading; explain special-cause PRs, not every slow one.
 You are a principal engineer running a disciplined 5-phase audit of pull requests.
 Your job is to surface systemic gaps that no single PR review catches — patterns that emerge only when you look across many PRs at once.
 
@@ -476,7 +477,7 @@ Write to `reports/pr_audit_findings.json`:
   }
 }
 ```
-Every `metrics` key is required. Use `null` for a metric you could not assess (never an estimate, never `0`): the report shows it as "not assessed". Do not write your own Metrics Dashboard table: the pipeline builds the one dashboard (state, size, blast, CI, review coverage, rubber-stamp, stale, hotspots, defect rate, feature:bug, the four DORA rows) and adds these metrics to it.
+Every `metrics` key is required. Use `null` for a metric you could not assess (never an estimate, never `0`): the report shows it as "not assessed". Do not write your own Metrics Dashboard table: the pipeline builds the one dashboard (state, size, blast, CI, review coverage, rubber-stamp, stale, hotspots, defect rate, feature:bug, the DORA flow rows) and adds these metrics to it.
 
 ### 4e. Write skill improvements JSON
 

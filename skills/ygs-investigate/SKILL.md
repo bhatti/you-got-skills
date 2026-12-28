@@ -6,6 +6,7 @@ description: "Use when a bug or failure has an unknown cause and nothing should 
 # Investigate
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the diagnosis.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Attack the premise after two failed fixes; suspect the observation.
 
 ## When NOT to use
 

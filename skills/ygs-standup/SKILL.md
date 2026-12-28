@@ -9,6 +9,7 @@ argument-hint: "[@person | --me] [--date <YYYY-MM-DD>]"
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/progress-signals.md`. Stage per ticket, review queue and the `--me` scope are computed by the tools; quote them.
+Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Ticket cycle-time chart: discuss special-cause tickets only.
 
 **Principle:** The meeting is not where you collect information — it's where you make decisions.
 

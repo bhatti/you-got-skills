@@ -7,6 +7,7 @@ argument-hint: "[describe the independent tasks]"
 # Parallel
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Separate before you serialize; guard the context window.
 
 Parallel dispatch multiplies throughput only when tasks are genuinely independent. Running dependent tasks in parallel produces race conditions in results — not speed.
 

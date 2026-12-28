@@ -4,6 +4,8 @@ description: "Use when a feature or sprint is complete, to review what went well
 ---
 
 # Retrospective
+Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Use special-cause outliers and run shifts as retro input.
+Read `~/.claude/skills/you-got-skills/skills/shared/empirical-method.md`. A claim that a change helped needs a baseline and the noise floor.
 
 ## Step 1: Gather context
 

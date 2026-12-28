@@ -7,6 +7,7 @@ argument-hint: "[topic or paste the ask]"
 # Interview
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the quality of the intent you extract.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Restate the goal and the consumer; see Project goals.
 
 The cheapest moment to close the gap between what someone says they want and what they actually want is before any plan, spec, or code exists. Every downstream skill (ygs-refine-prd, ygs-wbs, ygs-implement) inherits the quality of the intent defined here.
 
@@ -42,6 +43,8 @@ Ask one question at a time. Each question must:
 Wait for the response before asking the next question.
 
 **Stop condition:** When you can predict their reaction to the next three questions you would ask — you are at 95%+ confidence. Stop and go to Step 4.
+
+Sharpen before each question: what is the decision this answer changes, what would a wrong answer cost, and is it already answered by the code? Drop any question that fails.
 
 ## Step 3: Listen for want vs. should-want signals
 

@@ -53,6 +53,10 @@ Invoke `/ygs-code-review` on the diff. Treat its findings as:
 - P1 finding → Stage 3 FAIL
 - P2 finding → Stage 3 WARN
 
+## Reviewer-friendly check
+
+WARN when the PR description lacks the why, how it was verified, or what is out of scope, or carries AI tells (filler openers, restated title, hedging, emoji bullets).
+
 ## Output
 
 Produce a per-stage table:

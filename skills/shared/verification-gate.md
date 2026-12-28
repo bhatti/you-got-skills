@@ -39,3 +39,7 @@ git diff HEAD~1..HEAD          # confirm changes match the claim
 ## Enforcement
 
 Skills that load this file must include a verification step that produces command output before any DONE/DONE_WITH_CONCERNS signal. The output must be in the same response as the claim.
+
+## Verdict vocabulary
+
+State one of: **VERIFIED** (the command ran and its output proves the claim), **NOT VERIFIED** (it ran and the output contradicts the claim), **INCONCLUSIVE** (it could not run or did not exercise the claim; say what would settle it). Never turn INCONCLUSIVE into a pass.

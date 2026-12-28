@@ -241,7 +241,7 @@ Via Slack (with Formicary integration): `@bot pr-audit` or `@bot pr-audit <repo-
 Any skill can be run against any repo from Slack using the `skill` command:
 
 ```
-@bot skill ygs-analyze myapp --branch dev -- focus on test coverage
+@bot skill ygs-analyze myapp --branch release/4.20 -- focus on test coverage
 @bot skill ygs-review-pr myapp 4444
 @bot skill ygs-security-review --repo https://github.com/org/repo --branch release-2.0
 @bot skill ygs-investigate -- investigate flaky test JIRA-123
@@ -261,7 +261,7 @@ Positional shorthand: first word after skill = repo, first number = PR/issue ID.
 | Flag | Description |
 |------|-------------|
 | `--repo <url\|name>` | Repo URL or short name (expanded via org config) |
-| `--branch <name>` | Branch to check out (default: main/dev from org config) |
+| `--branch <name>` | Branch to check out (default: `main`, or `BB_REPO_BRANCH` / `GH_REPO_BRANCH` from org config) |
 | `--tracker github\|jira` | Force tracker type |
 | `--model <alias\|id>` | Override Claude model: an alias from ai-dev-tools `scripts/common/models.json` (`haiku`, `sonnet`, `opus`, `low`, `high`, `default`, ...) or a full model ID; a typo fails the job with the alias list |
 | `--turns <n>` | Max Claude turns (default: MAX_TURNS_ADHOC) |
@@ -300,6 +300,9 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/refine-scaffold.md` | Common one-question-at-a-time protocol for all refine skills |
 | `shared/review-scaffold.md` | The one review protocol: reviewer stance, diff gather, P1/P2/P3 + Question scale, finding format (`file:line at head <sha7>`, comment to the author), verdict; pulls in signal rules and proof standard |
 | `shared/review-signal-rules.md` | What a finding must be (real, introduced by the PR, worth a senior engineer's time) and what is never reported (pre-existing, linter-caught, style, speculative) |
+| `shared/flow-metrics.md` | DORA and flow metrics defined once: cycle time and change lead time, the ship-date ladder, bands, and how to read XmR control charts (common vs special cause, three signals, no calendar recalculation) — referenced by pr-audit, merge-queue, standup, retro |
+| `shared/empirical-method.md` | Trusting a number and running experiments: explain the number, benchmark checklist, preregistered controls and ablation, hill-climb loop with a decision log — referenced by perf-optimize, spike, write-skill, retro |
+| `shared/engineering-principles.md` | Working rules for fixing, building and checking (root cause, boundary discipline, subtract before add, enforcement ladder, project goals) — referenced by code-review, plan, investigate, refine-architecture, interview, enrich-ticket, brainstorm, learn, write-skill |
 | `shared/review-proof.md` | Proof standard: pin base/head SHAs, reproduce or it is a Question, steelman the author first, at least 3 benchmark runs, claim ledger |
 | `shared/review-intent.md` | Intent discovery before reading code: ticket, acceptance criteria, linked design docs, existing comments; PR-body-vs-code disagreements |
 | `shared/review-synthesis.md` | Merging specialist output: discard log (`reports/findings_discarded.md`), dismissed-findings memory, adjacent issues outside the PR (`in_pr:false`), monotonic routing |

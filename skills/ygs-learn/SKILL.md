@@ -4,6 +4,7 @@ description: "Use when an incident or surprising bug has just happened, or a pat
 ---
 
 # Learn
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Enforcement ladder for recurring lessons.
 
 Persistent knowledge capture that feeds back into future sessions. Unlike `/ygs-retro` (which reviews a period of work), `/ygs-learn` captures a single atomic learning as it happens.
 

@@ -7,6 +7,8 @@ argument-hint: "[skill name or describe the capability to add]"
 # Write Skill
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/empirical-method.md`. Ablate skill text against a control before keeping a clause.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Encode a recurring lesson in the strongest layer that fits.
 
 ## Step 1: DRY check before writing anything
 

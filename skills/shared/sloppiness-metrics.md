@@ -160,3 +160,11 @@ lizard . --csv 2>/dev/null \
 # Step 3: intersection = risky quadrant
 comm -12 <(sort /tmp/hotspots.txt) <(sort /tmp/highcc_files.txt)
 ```
+
+---
+
+## Health score and low-value tests
+
+Track one weighted code-health score per run (0-100): start at 100, subtract for each CC>10 function, each risky-quadrant file, each duplicate block, and each low-value test. Chart the score over time with the XmR rules in `shared/flow-metrics.md`: a single drop inside the limits is noise; a point below the lower limit or a run of 8 below the mean is a real change.
+
+Low-value tests: no assertion, an assertion on a constant or a mock's own return value, a test that duplicates another's setup and assertions, or one that stays green when the behavior it names is removed. Report them as a count with `file:line`; never delete them without the author's say.

@@ -15,6 +15,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/review-env-matrix.md`. Speci
 Read `~/.claude/skills/you-got-skills/skills/shared/design-principles.md`. The architecture specialist uses it.
 Read `~/.claude/skills/you-got-skills/skills/shared/findings-schema.md`. The shape of `findings.json`.
 Read `~/.claude/skills/you-got-skills/skills/shared/design-metrics-table.md`. The canonical metrics table for the report.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Root cause, boundary and behavior-test rules for specialists.
 
 This skill runs specialist passes in parallel, then synthesizes. For a standard five-domain review use `ygs-review-pr`. It never posts anything.
 

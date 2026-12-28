@@ -4,6 +4,7 @@ description: "Use when a larger change spans multiple components and its archite
 ---
 
 # Refine Architecture
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Data first, model the domain, subtract before adding.
 
 For shared refinement protocol (questioning, challenges, CONTEXT.md, ADRs), read `~/.claude/skills/you-got-skills/skills/shared/refine-scaffold.md`.
 
