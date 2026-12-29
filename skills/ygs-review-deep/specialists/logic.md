@@ -2,6 +2,8 @@
 
 Review scope: does the code do what it claims? Are there failure paths the author did not consider?
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): fix-root-causes, make-operations-idempotent, type-system-discipline.
+
 ## Checks
 
 **Logic errors**

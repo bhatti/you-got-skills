@@ -7,6 +7,7 @@ argument-hint: "[paste review findings or PR URL]"
 # Receive Review
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the technical judgment, not just the implementation.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Fix the root cause, test behavior, and do not accept a guard that hides the defect.
 
 Code review is not a list of instructions to execute. It is a set of perspectives to evaluate. Your job is to implement what makes the code genuinely better, push back with reasoning on what doesn't, and ignore nothing.
 

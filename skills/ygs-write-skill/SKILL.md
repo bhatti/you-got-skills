@@ -98,6 +98,8 @@ After creating a new skill directory:
 
 This creates the symlink at `~/.claude/skills/ygs-<name>` that Claude Code uses for discovery.
 
+Every clause must earn its place: name the failure it prevents and the gate that would catch it mechanically; a rule that a type, lint or test already enforces moves to code, and a rule with no measured lift over the control is deleted.
+
 ## Step 8: Verify
 
 Invoke the skill in a Claude Code session. Confirm:

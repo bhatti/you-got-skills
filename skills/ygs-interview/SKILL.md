@@ -8,6 +8,7 @@ argument-hint: "[topic or paste the ask]"
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the quality of the intent you extract.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Restate the goal and the consumer; see Project goals.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Restate the goal in its terms and check it against the stated goals.
 
 The cheapest moment to close the gap between what someone says they want and what they actually want is before any plan, spec, or code exists. Every downstream skill (ygs-refine-prd, ygs-wbs, ygs-implement) inherits the quality of the intent defined here.
 

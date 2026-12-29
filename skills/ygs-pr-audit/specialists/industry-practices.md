@@ -2,6 +2,8 @@
 
 Review scope: compare PR patterns against established industry research on code review effectiveness, PR hygiene, and shift-left quality practices.
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): encode-lessons-in-structure (name the gate), prove-it-works.
+
 **Rule: Only report findings where the PR data actually supports the observation. Benchmarks are reference points, not mandates. No speculation.**
 
 ---

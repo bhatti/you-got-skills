@@ -6,6 +6,7 @@ description: "Use when a change is done and needs to be shipped as a PR with tes
 # Ship
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — shipping means it works, not that tests pass.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Prove it works on the real artifact; sequence verifiable units.
 
 ## Pre-flight: Verification gate
 

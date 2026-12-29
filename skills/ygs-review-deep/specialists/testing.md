@@ -2,6 +2,8 @@
 
 Review scope: do the tests actually verify what the code claims to do?
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): test-behavior-not-implementation, prove-it-works.
+
 For canonical testing rules, read `~/.claude/skills/you-got-skills/skills/shared/testing-discipline.md`.
 
 ## Coverage of new code

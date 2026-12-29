@@ -7,6 +7,7 @@ argument-hint: "[what to deprecate: feature / API endpoint / table / dependency]
 # Deprecate
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — deprecation done wrong is worse than the code you're removing.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Migrate the callers, then delete the legacy API in one wave.
 
 **Code is a liability, not an asset.** Every line has a maintenance cost. Deprecation is how you pay down that debt without creating new debt.
 

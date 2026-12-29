@@ -12,6 +12,8 @@ Read `~/.claude/skills/you-got-skills/skills/shared/output-format.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Control limits for queue age and the batch-size loop.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Separate before serializing shared state; idempotent landings.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Order and risk-rate lanes against goals and in-flight status.
 
 **READ-ONLY**: this skill never merges, labels, or comments on PRs. Pure analysis only.
 
@@ -81,7 +83,7 @@ a proxy: if two branches in the same lane share a descriptive path prefix
 
 ## Step 3b: Merge discipline
 
-A review verdict covers a patch, not a branch: if the patch (`git patch-id`) changed since the verdict, the verdict is stale; a green CI covers a head SHA, so a new head needs new CI. Recommend landing only the contiguous run of PRs that are verified in order, and block a PR only on a failure you can show (command and output). Large batches feed the loop in `shared/flow-metrics.md`: bigger batch, more change failures, more rigid change windows; say so when queue age sits above the control limit.
+A review verdict covers a patch, not a branch: if the patch (`git patch-id`) changed since the verdict, the verdict is stale; a green CI covers a head SHA, so a new head needs new CI. Recommend landing only the contiguous run of PRs that are verified in order, and block a PR only on a failure you can show (command and output). Gate the exact head SHA that will land, keep batches small (three or fewer; a risky or core PR lands alone), and when a batch fails, bisect it fail-closed: nothing in the batch lands until the culprit is isolated. Large batches feed the loop in `shared/flow-metrics.md`: bigger batch, more change failures, more rigid change windows; say so when queue age sits above the control limit.
 
 ## Step 4: Build hierarchical branch → risk-tier → per-PR report
 

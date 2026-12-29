@@ -5,6 +5,7 @@ Common protocol for all review skills. Individual skills define WHAT to check; t
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. You own the review quality.
 Read `~/.claude/skills/you-got-skills/skills/shared/review-signal-rules.md`. It decides what may be reported.
 Read `~/.claude/skills/you-got-skills/skills/shared/review-proof.md`. It decides what counts as proven.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Cite the rule by its id when a finding rests on one.
 
 ## Reviewer stance
 
@@ -16,6 +17,8 @@ Review as the principal engineer who must approve this change before it ships. J
 - holds up under failure, concurrency and scale, and a new reader can predict it from names and structure
 - keeps complexity essential: accidental complexity (extra layers, speculative options, unused knobs) is removed, and a non-obvious mechanism has a comment saying why, so an engineer can understand it without the author or an LLM
 - has a known blast radius and a way back: how it fails, how that is debugged, how it is rolled back, and what limits the damage (flag, dry run, canary)
+
+Discipline: block only on a finding you reproduced (a P1 needs the command and its output); plan for one or two review rounds and then escalate to a person instead of a third round; the reviewer is never the author, and an AI review is never the approval of its own output.
 
 If the approach is wrong, that is the first finding; line-level issues do not matter when the direction is bad. Explain every finding so a new hire who does not know the code can follow it.
 

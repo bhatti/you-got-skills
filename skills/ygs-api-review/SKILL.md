@@ -4,6 +4,7 @@ description: "Use when a backend change adds or modifies an API and you need to 
 ---
 
 # API Review
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Type-system and boundary discipline for request and response shapes.
 
 For shared review protocol (diff, severity, output format), read `~/.claude/skills/you-got-skills/skills/shared/review-scaffold.md`.
 

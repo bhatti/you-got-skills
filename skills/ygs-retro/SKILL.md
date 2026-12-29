@@ -110,6 +110,8 @@ Produce 2-3 specific, actionable changes:
 
 Be specific: not "communicate better" — instead "add acceptance criteria before implementation starts". One task needing extra effort is noise; the same pattern across three tasks is signal.
 
+Review the rules and skill clauses that were added in earlier retros: delete any with zero measured lift, and move any that a type, lint or test could enforce into code.
+
 ## Step 5: Incidents
 
 If any incidents occurred during the period, use `references/postmortem-template.md` for structured post-mortem analysis with Five Whys and action items.

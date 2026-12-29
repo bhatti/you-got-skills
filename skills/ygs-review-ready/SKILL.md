@@ -7,6 +7,7 @@ argument-hint: "[--base <branch>] [--head <ref>] [--skip-ci] [--skip-review] [--
 # Review Ready
 
 Read `~/.claude/skills/you-got-skills/skills/shared/verification-gate.md` — a PASS here requires fresh command output, not assertion.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Prove it works and test behavior, not implementation.
 
 A pre-PR gate run in 3 minutes catches the class of issues that cause review churn: debug artifacts, broken tests, P1 code review findings. These have the same fix cost before and after the PR opens, but a much lower interruption cost before.
 

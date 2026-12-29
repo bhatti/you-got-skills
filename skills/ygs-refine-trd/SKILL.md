@@ -4,6 +4,7 @@ description: "Use when a Technical Design Document has unchallenged architecture
 ---
 
 # Refine TRD
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Model the domain, data shape first, redesign when a requirement lands.
 
 For shared refinement protocol (questioning, challenges, CONTEXT.md, ADRs), read `~/.claude/skills/you-got-skills/skills/shared/refine-scaffold.md`.
 

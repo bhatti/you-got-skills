@@ -27,6 +27,24 @@ says `n/a` and why.
 ≥0.25 medium; failure rate ≤5% elite, ≤10% high, ≤15% medium; recovery ≤1h elite, ≤1d high, ≤7d medium. Ticket-based cycle time is
 longer than DORA's commit-to-deploy lead time by design: judge it against the team's own limits first and the bands second.
 
+## Substance rows and landings
+
+Speed alone rewards shipping junk, so every report also shows what landed (`scripts/common/flow/substance.py`; always present, `n/a` with the reason under 3 merged PRs):
+
+| Row | Meaning |
+|-----|---------|
+| **Work Mix** | merged PRs by kind: bug/security, perf, refactor, test, feature, other |
+| **Tests Carried** | share of merged PRs that touch a test file (≥60% is the bar) |
+| **Clean Landings** | merged PRs with no revert or hotfix naming them within 7 days (≥95%); only changes inside the report are seen |
+| **Reverts** | merged PRs whose title reverts or rolls back a change (target 0) |
+| **Pre-merge Catches** | defect fixes found before release ÷ all defect fixes (evidence-backed vs assumed, as in Change Failure Rate) |
+| **Self-approved PRs** | merged PRs approved by their own author (target 0; reviewer is not the author) |
+
+Review rounds per PR are not reported: the fetched data does not carry them, and an unknown is never shown as 0.
+
+**Landings** (`flow/velocity.py`): changes landed per day with the running total, reverts and declared change points marked on the
+chart. Read it like the control charts: a flat stretch or a spike is a question about the system, not about a person.
+
 ## Reading a control chart (XmR / Shewhart)
 
 A chart plots one value per change (or per week) in time order, with the mean and two limits: mean ± 2.66 × the average distance between

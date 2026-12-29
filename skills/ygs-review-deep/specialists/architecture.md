@@ -2,6 +2,8 @@
 
 Review scope: does the structure of this change belong in the existing design, or does it introduce technical debt?
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): redesign-from-first-principles, foundational-thinking, boundary-discipline, model-the-domain.
+
 For functional design principles, read `~/.claude/skills/you-got-skills/skills/shared/functional-design.md`.
 For quality rules (cyclic deps, modular boundaries, CC thresholds), read `~/.claude/skills/you-got-skills/skills/shared/quality-checklist.md` sections 3 and 4.
 

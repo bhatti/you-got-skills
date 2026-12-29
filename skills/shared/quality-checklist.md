@@ -256,7 +256,7 @@ All AI reports (pr-audit, mq/merge-queue, pr-risk/scope, code-audit) use a **sin
 
 **Defect and work mix (every batch, from `pr_type`):** Defect Rate (proxy) = bug+security PRs over the batch, ≤10% healthy; Escaped Defects (post-release) and Pre-release Fixes split those by estimated origin with a confidence (`shared/merge-queue-metrics.md`, "Change failure rate (proxy) and defect origin"); Feature:Bug Ratio, ≥3:1 healthy. Open-PR reports (open PRs, PR queue, merge queue) get these in place of a real change failure rate.
 
-**DORA/flow rows (from `scripts/common/flow/dora.py`; always shown, `n/a` with the reason when fewer than 3 merged PRs with dates):** Deployment Frequency, Change Failure Rate, Cycle Time (ticket → ship), Change Lead Time (PR → ship), Recovery Time, PR Survival Rate. Definitions and bands: `shared/flow-metrics.md`.
+**DORA/flow rows (from `scripts/common/flow/dora.py`; always shown, `n/a` with the reason when fewer than 3 merged PRs with dates):** Deployment Frequency, Change Failure Rate, Cycle Time (ticket → ship), Change Lead Time (PR → ship), Recovery Time, PR Survival Rate; then the substance rows from `scripts/common/flow/substance.py`: Work Mix, Tests Carried, Clean Landings, Reverts, Pre-merge Catches, Self-approved PRs. Definitions and bands: `shared/flow-metrics.md`.
 
 **Claude-assessed rows (via `extra_rows=` from `_read_all_claude_metrics()`):**
 | Row | Key | Benchmark |

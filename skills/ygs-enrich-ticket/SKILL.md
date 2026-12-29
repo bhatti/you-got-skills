@@ -12,6 +12,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ac-format.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md` and pass its credential gate before any tracker call.
 Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Name the consumer and the checkable end state; see Project goals.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Acceptance criteria include the goal's verification bar.
 
 A ticket enriched before planning costs half an hour; the same ticket enriched mid-sprint, with an agent guessing at scope, costs a sprint.
 

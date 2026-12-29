@@ -10,6 +10,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/ticket-readiness.md`. It defines the criteria, grades, statuses and write rules used below.
 Read `~/.claude/skills/you-got-skills/skills/shared/tracker.md` and pass its credential gate before any tracker call.
 Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. A ticket that serves no goal is a question, not a pass.
 
 A ticket that reaches planning without acceptance criteria or a Why costs grooming time during the sprint instead of before it. Find the gaps now and teach the author how to close them. Then show the load: story points per lane (pending / in progress / review / done), what carried over from earlier sprints, and what is still unfinished in the sprint that is about to end.
 

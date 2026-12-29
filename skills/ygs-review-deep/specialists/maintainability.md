@@ -2,6 +2,8 @@
 
 Review scope: will a future reader understand this code without asking the author?
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): minimize-reader-load, laziness-protocol.
+
 **Reference:** `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md` defines the verbosity anti-pattern catalogue, CC thresholds, and benchmark context used in the Sloppiness section below. Read it if context is not already loaded.
 
 ## Naming

@@ -30,12 +30,18 @@ For each comment (or thread), record:
 | `rule` | imperative, generalized, no PR numbers or names |
 | `why` | the reviewer's reasoning, one sentence, in their terms (if they gave none, infer nothing: skip or mark LOW confidence) |
 | `look_for` | the code pattern or situation that should trigger the rule |
+| `principle` / `gate` | the principle id the rule is an instance of and the strongest ladder rung that would have caught it before merge (`shared/engineering-principles.md`); leave empty rather than guess |
 | `tribal` | true when it rests on history, incidents or system knowledge ("we tried", "this broke X in prod", internal invariants, module-specific rules) |
 | `reviewers` | who said it (logins as shown in the data) |
 | `prs` / `pr_count` | PRs where the same idea appeared |
 | `confidence` | HIGH (explicit reason, 2+ PRs), MEDIUM (explicit reason, 1 PR), LOW (implied) |
 
 Merge the same idea across PRs and reviewers into one entry (union `prs`, `reviewers`; `pr_count` = distinct PRs).
+
+**System principles.** When several comments are about shape (a value passed around as a bare string, an id confused with another id,
+unparsed external data, a status kept as a string plus a flag, a variant nobody handled), also write the repo-specific rule with category
+`principles`, in the words of the type-system rule in `shared/engineering-principles.md` and naming this codebase's type or boundary
+(`shared/review-knowledge-format.md`, System principles). One generic sentence is not an entry; the repo-specific type or boundary is.
 
 ## Step 3: Prefer high-value knowledge
 

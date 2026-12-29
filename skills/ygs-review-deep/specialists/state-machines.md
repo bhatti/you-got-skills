@@ -2,6 +2,8 @@
 
 Review scope: anything with states, statuses, phases or a lifecycle (orders, jobs, connections, workflows, feature rollouts).
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): model-the-domain, type-system-discipline.
+
 ## Checks
 
 - **Complete transition table:** list every state and every allowed transition the diff creates or changes. Is any state unreachable, or a dead end with no exit (stuck forever)?

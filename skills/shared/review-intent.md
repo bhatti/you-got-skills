@@ -17,6 +17,7 @@ Gather, in order: the PR description, the linked ticket and its acceptance crite
 
 - Every acceptance criterion, bug and feature in the ticket: addressed correctly, partly, or not at all (a short matrix)
 - Proportionality: how many files and how risky are they? Is each file necessary? Does it touch high-risk or long-stable code without a reason in the description?
+- Goal-fit: Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Serves a goal, order, conflicts with in-flight work, verification bar met.
 - Concrete verification evidence: tests that claim what matters, logs, traces or screenshots
 - Rollout: does a migration or config change need to ship before the code, or separately?
 - Orientation: does the description say what changed and why, which parts are riskiest or mechanical, open questions, and what review and verification already happened? Does the PR mix a refactor with a behavior change, or several concerns? A missing orientation or an oversized PR is a P3 that asks the author to split or explain, not a reason to skim

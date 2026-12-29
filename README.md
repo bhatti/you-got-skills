@@ -302,7 +302,8 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/review-signal-rules.md` | What a finding must be (real, introduced by the PR, worth a senior engineer's time) and what is never reported (pre-existing, linter-caught, style, speculative) |
 | `shared/flow-metrics.md` | DORA and flow metrics defined once: cycle time and change lead time, the ship-date ladder, bands, and how to read XmR control charts (common vs special cause, three signals, no calendar recalculation) — referenced by pr-audit, merge-queue, standup, retro |
 | `shared/empirical-method.md` | Trusting a number and running experiments: explain the number, benchmark checklist, preregistered controls and ablation, hill-climb loop with a decision log — referenced by perf-optimize, spike, write-skill, retro |
-| `shared/engineering-principles.md` | Working rules for fixing, building and checking (root cause, boundary discipline, subtract before add, enforcement ladder, project goals) — referenced by code-review, plan, investigate, refine-architecture, interview, enrich-ticket, brainstorm, learn, write-skill |
+| `shared/engineering-principles.md` | The 24 working rules (root cause, type-system and boundary discipline, subtract before add, prove it works, sequence verifiable units, ...) each with a signal and where it applies, plus the enforcement ladder and shift-left rule; reviews cite a rule by id (P2 by default) — read once by `review-scaffold.md`, and by the builder skills |
+| `shared/project-goals.md` | Goals file (`.ygs/goals.md`: ordered goals, verification bars, non-goals), the status file and the goal-fit check — referenced by review-intent, wbs, plan, enrich-ticket, interview, sprint-ready, sprint-plan, merge-queue, pr-audit |
 | `shared/review-proof.md` | Proof standard: pin base/head SHAs, reproduce or it is a Question, steelman the author first, at least 3 benchmark runs, claim ledger |
 | `shared/review-intent.md` | Intent discovery before reading code: ticket, acceptance criteria, linked design docs, existing comments; PR-body-vs-code disagreements |
 | `shared/review-synthesis.md` | Merging specialist output: discard log (`reports/findings_discarded.md`), dismissed-findings memory, adjacent issues outside the PR (`in_pr:false`), monotonic routing |
@@ -311,6 +312,11 @@ Reusable protocols in `skills/shared/` referenced by individual skills. Not invo
 | `shared/findings-schema.md` | The single `findings.json` schema shared by review-pr, pr-risk and the scripts that post or gate on it |
 | `shared/tdd-loop.md` | RED, GREEN, REFACTOR loop and test hygiene — referenced by implement, tdd, parallel |
 | `shared/task-plan.md` | Plan format: bite-sized steps each with a test and verification command, plus an Out of scope list — referenced by plan, implement |
+| `shared/ai-failure-modes.md` | Catalogue of patterns where AI-generated code characteristically fails review, for self-audit while implementing and as a review specialist's checklist |
+| `shared/design-metrics-table.md` | The one canonical table every design-quality report must emit |
+| `shared/design-principles.md` | SOLID, package cohesion, stability metrics, hotspot coupling and readability: the single reference |
+| `shared/nfr-checklist.md` | Non-functional requirements checklist for each SDLC stage (PRD, TRD, review) |
+| `shared/merge-queue-metrics.md` | Merge-queue scope keys, lanes, blast radius and defect-origin signals; DORA definitions live in `flow-metrics.md` |
 | `shared/risk-criteria.md` | HIGH/MEDIUM/LOW risk severity rules used by standup and risk-scan |
 | `shared/slack.md` | Slack bot token setup and query patterns for team-intelligence signals |
 | `shared/subagent-dispatch.md` | Patterns for crafting isolated, self-contained subagent prompts |

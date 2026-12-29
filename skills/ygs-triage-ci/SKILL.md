@@ -5,6 +5,7 @@ argument-hint: "<build-url-or-run-id> [--branch <branch>]"
 ---
 
 # Triage CI
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Attack the premise after two failed fixes; fix the root cause, not the symptom.
 
 For test execution patterns, read `~/.claude/skills/you-got-skills/skills/shared/test-runner.md`.
 

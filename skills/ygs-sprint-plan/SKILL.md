@@ -6,6 +6,7 @@ description: "Use when planning a sprint from a backlog and team capacity, to pr
 # Sprint Plan
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Pull in work by goal priority; respect in-flight status.
 
 **Principle:** Problems caught before sprint planning are free. Problems caught mid-sprint cost the whole team.
 

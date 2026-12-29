@@ -246,3 +246,7 @@ Rate each as **Strong**, **Developing**, or **Gap** based on evidence:
 | Architecture | Modularity, API design, separation of concerns | Strong = design docs for complex PRs, Gap = design debates in review |
 
 Include this table in the report with concrete PR IDs as evidence for each rating.
+
+## Every recommendation must pay for itself
+
+For each proposed rule or skill change give: the failure it prevents (cited PRs, at least three), the gate that would catch the same class mechanically before merge (type, lint, test, property test; `shared/engineering-principles.md`, enforcement ladder), and how a control comparison would show it helps (`shared/empirical-method.md`). A rule with no failure behind it, or one a gate already enforces, is dropped. Judgment goes in the skill; mechanics go in code.

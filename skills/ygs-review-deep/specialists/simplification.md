@@ -2,6 +2,8 @@
 
 Review scope: is this the least code and the fewest moving parts that solve the stated problem? Complexity is paid for on every later change.
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): subtract-before-you-add, laziness-protocol, migrate-callers-then-delete-legacy-apis.
+
 ## Checks
 
 - **Necessity:** could a config change, an existing feature or a smaller edit do the job? Is any part of the diff not needed for the stated goal?

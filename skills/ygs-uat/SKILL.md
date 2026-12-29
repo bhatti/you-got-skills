@@ -7,6 +7,7 @@ argument-hint: "[--prd <path>] [--story <id>]"
 # User Acceptance Testing
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the UAT quality.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Prove it works against the real artifact, not a proxy.
 
 **Iron law: UAT validates behavior, not code. Exercise the system as a user would.**
 

@@ -4,6 +4,8 @@ description: "Use when a PRD or TRD needs decomposing into dependency-ordered ve
 ---
 
 # Work Breakdown Structure (WBS)
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Sequence verifiable units; data shape before logic; delete before extending.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Order slices by goal priority; flag work that serves no goal.
 
 A WBS hierarchically divides a complex project into smaller, manageable components — making it easier to estimate costs, assign resources, and track progress.
 

@@ -2,6 +2,8 @@
 
 Review scope: any interface other code depends on: HTTP or RPC endpoints, schemas and protos, library signatures, CLI flags, events, config keys, log and error text that others parse.
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): type-system-discipline, boundary-discipline.
+
 Read `~/.claude/skills/you-got-skills/skills/shared/breaking-change-signals.md`. It is the single definition of what is backward-incompatible.
 
 ## Checks

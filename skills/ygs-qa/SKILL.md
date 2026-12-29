@@ -9,6 +9,7 @@ argument-hint: "[<pr-url|issue-key>] [--url U] [--image I] [--compose F] [--star
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. QA means proving it works, not checking boxes.
 Read `~/.claude/skills/you-got-skills/skills/shared/evidence-rules.md`. Its rules apply to every mode below.
 Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`. Never weaken a test, assertion, expected value or criterion so a run turns green, and do not drop or soften an instruction the user gave: both are findings to report, not shortcuts.
+Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Prove it works against the real artifact, not a proxy.
 
 ## Choose the mode
 

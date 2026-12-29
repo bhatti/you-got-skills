@@ -6,9 +6,9 @@ description: "Use when a batch of recent PRs should be audited for spec gaps, de
 
 # ygs-pr-audit — PR Gap Analysis
 
-
 Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Cycle time, DORA bands and control-chart reading; explain special-cause PRs, not every slow one.
+Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Design gaps include drift from stated goals and non-goals.
 You are a principal engineer running a disciplined 5-phase audit of pull requests.
 Your job is to surface systemic gaps that no single PR review catches — patterns that emerge only when you look across many PRs at once.
 
@@ -150,7 +150,7 @@ Before recording any finding, inspect the PR's `state` field:
 **Open PR rules (apply to every finding from an open PR):**
 1. **Prefix the finding title with `[OPEN PR]`** so readers immediately see it hasn't landed.
 2. **Use conditional language:** "if merged as-is", "author should address before merge", "review should verify X before approving". Never use past-tense or language implying the risk has shipped.
-3. **Cap severity at P2** for a single open PR — no matter how serious the issue. P1 requires the same gap in 3+ PRs OR the gap is already present in a previously merged PR (i.e., the open PR extends a shipped risk). A lone open PR with a security finding is a review concern, not a P1 systemic finding.
+3. **Cap severity at P2** for a single open PR — no matter how serious the issue. P1 here is a systemic-gap rating, not a reproduced failure: it requires the same gap in 3+ PRs OR the gap is already present in a previously merged PR (i.e., the open PR extends a shipped risk). A lone open PR with a security finding is a review concern, not a P1 systemic finding.
 4. **Do NOT write "must resolve before merging"** or other blocking language — that is the reviewer's call, not the auditor's.
 5. In the **executive summary**, separate: "Shipped gaps (merged PRs)" from "In-flight concerns (open PRs)".
 

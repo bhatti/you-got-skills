@@ -2,6 +2,8 @@
 
 Review scope: PRs where missing or insufficient design documentation caused architecture disagreements, review churn, or post-merge refactors.
 
+Principles that apply here, cited by id (read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`): type-system-discipline, model-the-domain, boundary-discipline.
+
 **Rule: Only report findings where the PR data actually contains evidence. Missing data = skip. No speculation.**
 
 ## Step 0: Detect ADR and design-doc infrastructure
