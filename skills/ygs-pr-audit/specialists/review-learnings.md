@@ -38,10 +38,11 @@ For each comment (or thread), record:
 
 Merge the same idea across PRs and reviewers into one entry (union `prs`, `reviewers`; `pr_count` = distinct PRs).
 
-**System principles.** When several comments are about shape (a value passed around as a bare string, an id confused with another id,
-unparsed external data, a status kept as a string plus a flag, a variant nobody handled), also write the repo-specific rule with category
-`principles`, in the words of the type-system rule in `shared/engineering-principles.md` and naming this codebase's type or boundary
-(`shared/review-knowledge-format.md`, System principles). One generic sentence is not an entry; the repo-specific type or boundary is.
+**System principles.** Set `principle` and `gate` on every entry a principle in `shared/engineering-principles.md` explains. A separate pass distils the
+repository's few core system principles from them into one file (`shared/review-knowledge-format.md`, System principles), so name this codebase's type, boundary or
+module in the rule; one generic sentence is not an entry. When several comments are about shape (a value passed around as a bare string, an id confused with another
+id, unparsed external data, a status kept as a string plus a flag, a variant nobody handled), use the type-system rule's moves: brand, parse once at the boundary,
+derive from the schema, make the illegal state unrepresentable, handle every variant.
 
 ## Step 3: Prefer high-value knowledge
 

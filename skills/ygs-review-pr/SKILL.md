@@ -27,7 +27,7 @@ Use section 3 (module) or section 4 (manual commands) of the PR-context module f
 
 ## Step 3: Understand intent
 
-Follow `review-intent.md`: description, ticket and acceptance criteria, design documents, existing comments. Apply module-local and project rules per the scaffold. Read the knowledge base in `.claude/skills/review-knowledge/` for the changed paths. Read each changed file's surroundings to learn the conventions before judging anything.
+Follow `review-intent.md`: description, ticket and acceptance criteria, design documents, existing comments. Apply module-local and project rules per the scaffold. Read each changed file's surroundings to learn the conventions before judging anything.
 Read `~/.claude/skills/you-got-skills/skills/shared/gate-integrity.md`. Scan the diff for hunks that weaken their own proof and report them as findings the author must justify.
 
 Run the PR's own tests first and record the counts.

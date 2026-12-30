@@ -28,6 +28,8 @@ If the approach is wrong, that is the first finding; line-level issues do not ma
 
 **Closest wins:** guidance nearer the changed file overrides conflicting guidance higher in the tree.
 
+**Repository knowledge:** if `.claude/skills/review-knowledge/` exists, read its `principles.md` (this repo's rules per engineering principle; cite the principle id) and the `checklists/` files that match the changed paths. A rule there is a baseline criterion like `.ygs/review-rules.md`, not a finding by itself.
+
 **Project-level rules:** if the repository root has `.ygs/review-rules.md`, apply it as baseline criteria (for example "all API handlers validate tenant context"). It may also list deployment modes, things not to flag and thresholds. It can tighten or add checks, never suppress a P1.
 
 ## Repo-local skill consolidation
