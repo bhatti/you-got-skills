@@ -469,8 +469,6 @@ Write to `reports/pr_audit_findings.json`:
     "security_review_invocation_rate": 0.0,
     "rubber_stamp_rate": 0.0,
     "revert_followup_rate": 0.0,
-    "verbosity_accumulation_rate": 0.0,
-    "complexity_creep_pr_count": 0,
     "solid_violation_rate": 0.0,
     "hotspot_coupling_count": 0,
     "avg_readability_score": 0.0

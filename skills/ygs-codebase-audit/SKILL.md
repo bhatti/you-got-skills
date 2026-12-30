@@ -226,7 +226,7 @@ Mention if any dimension came back clean.]
 | Temporal coupling pairs | N | 0 ideal | 🟢/🟡/🔴 | File pairs that co-change frequently without an explicit dependency. Hidden coupling that should be encapsulated. |
 | Verified test gaps (hotspots) | N | 0 ideal | 🟢/🟡/🔴 | Hotspot files (high churn) with no test counterpart. Highest-change code with no automated safety net. |
 | Disabled/skipped tests | N | 0 ideal | 🟢/🟡/🔴 | `@Skip`, `t.Skip()`, `xit()`, `pytest.mark.skip`, etc. Silenced tests mean known-broken code ships undetected. |
-| Verbosity ratio | X.XX | <0.20 healthy · 0.20-0.30 warning · >0.30 high (AI avg: 0.33) | 🟢/🟡/🔴 | `\|AST-Grep flagged lines ∪ clone lines\| / LOC`. AST-Grep flags verbose patterns (trivial delegators, wrapper-of-wrappers, duplicated guards); clone lines = jscpd duplicate blocks. AI agent code averages 0.33; established repos 0.15. High = codebase is ~2× more verbose than it needs to be. |
+| Verbosity ratio | X.XX | <0.20 healthy · 0.20-0.30 warning · >0.30 high (AI avg: 0.33) | 🟢/🟡/🔴 | Computed: share of code lines inside a clone block of 6+ lines (`clone lines / code lines`). AI agent code averages 0.33; established repos 0.15. High = the codebase carries ~2× more copies than it needs. |
 | Erosion score | X.XX | <0.40 healthy · 0.40-0.55 warning · >0.55 high (AI avg: 0.68) | 🟢/🟡/🔴 | `Σ(CC(f)>10) mass(f) / Σ mass(f)` where `mass(f) = CC(f) × √SLOC(f)`. Measures what fraction of the codebase lives in dense, hard-to-test functions. AI code averages 0.68; established repos 0.31. |
 | High-mass functions (CC>10) | N | 0 ideal | 🟢/🟡/🔴 | Functions where cyclomatic complexity exceeds 10. Each branch needs a test; CC>15 is virtually untestable. |
 | Churn × CC hotspots | N | 0 ideal (high churn + CC>10) | 🟢/🟡/🔴 | Files in the "risky quadrant": both frequently changed AND containing high-CC functions. Highest defect probability in the codebase. |
@@ -274,9 +274,6 @@ Write to `reports/audit_findings.json`:
     "temporal_coupling_pairs": 0,
     "test_gap_files": 0,
     "disabled_skipped_tests": 0,
-    "verbosity_ratio": 0.0,
-    "erosion_score": 0.0,
-    "high_mass_functions": 0,
     "churn_complexity_hotspots": 0,
     "avg_instability_score": 0.0,
     "adp_cycle_count": 0,
@@ -284,7 +281,7 @@ Write to `reports/audit_findings.json`:
   }
 }
 ```
-Every `metrics` key is required. Use `null` for a metric you could not measure with tool output (never an estimate, never `0`): the report shows it as "not assessed". The pipeline builds the one Metrics Dashboard (it also adds the PR-level rows and the DORA rows) from these values; the dashboard table you write in the report is replaced by it, so keep your descriptions in the findings, not in extra tables.
+The pipeline computes and writes these keys itself, from the source and the commit history, and shows them in the dashboard: `verbosity_ratio` (clone share), `erosion_score`, `high_mass_functions`, `critical_mass_functions`, `clone_blocks`, `duplicated_lines`, `largest_clone_lines`, `same_named_definitions`. Leave them out of your JSON, quote them from the prompt's "Duplication facts" and explain them (which blocks, whose code, which abstraction would unify them; `shared/prior-art.md`). Every other `metrics` key is required. Use `null` for a metric you could not measure with tool output (never an estimate, never `0`): the report shows it as "not assessed". The pipeline builds the one Metrics Dashboard (it also adds the PR-level rows and the DORA rows) from these values; the dashboard table you write in the report is replaced by it, so keep your descriptions in the findings, not in extra tables.
 
 ---
 

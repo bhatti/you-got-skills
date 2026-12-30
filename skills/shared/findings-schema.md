@@ -31,4 +31,4 @@ The one machine-readable result every review skill writes. Scripts read it to po
 
 - `verdict`: any P1 means `REQUEST_CHANGES`; only P2, P3 or QUESTION means `COMMENT`; nothing means `APPROVE`.
 - `in_pr` is `false` for an adjacent issue; those never change the verdict.
-- `sloppiness` is measured on the lines this PR adds (`shared/sloppiness-metrics.md`). Use `null` for what you could not measure, never an estimate and never `0` for "unknown"; reports show it as "not assessed".
+- `sloppiness` is measured on the lines this PR adds (`shared/sloppiness-metrics.md`): `verbosity_pct` and `high_cc_functions` come from `python3 -m scripts.common.prior_art --base <sha> --head <sha> --json prior-art.json` (`added.ratio` x 100 and `len(high_cc)`); add what only reading finds (delegators, wrapper-of-wrappers) only when you can name the lines. Use `null` for what you could not measure, never an estimate and never `0` for "unknown"; reports show it as "not assessed".

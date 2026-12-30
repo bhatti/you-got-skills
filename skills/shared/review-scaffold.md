@@ -6,6 +6,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md`. Yo
 Read `~/.claude/skills/you-got-skills/skills/shared/review-signal-rules.md`. It decides what may be reported.
 Read `~/.claude/skills/you-got-skills/skills/shared/review-proof.md`. It decides what counts as proven.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Cite the rule by its id when a finding rests on one.
+Read `~/.claude/skills/you-got-skills/skills/shared/prior-art.md`. Who knows the area, whether the problem was solved before, where the code or abstraction already exists.
 
 ## Reviewer stance
 

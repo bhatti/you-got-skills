@@ -14,6 +14,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/pr-metrics.md`.
 Read `~/.claude/skills/you-got-skills/skills/shared/flow-metrics.md`. Control limits for queue age and the batch-size loop.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Separate before serializing shared state; idempotent landings.
 Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Order and risk-rate lanes against goals and in-flight status.
+Read `~/.claude/skills/you-got-skills/skills/shared/prior-art.md`. The prompt lists queued PRs about the same thing: flag them in the lane, one may supersede the other.
 
 **READ-ONLY**: this skill never merges, labels, or comments on PRs. Pure analysis only.
 

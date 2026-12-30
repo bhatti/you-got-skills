@@ -107,7 +107,7 @@ Flag when 3+ PRs introduce divergent patterns for the same concern — this indi
 
 Across the full PR set, look for:
 1. **Conflicting changes**: Two or more PRs that modify the same files or modules with divergent intent (e.g., PR #A adds a caching layer while PR #B removes caching from the same module). Check file overlap in `file_paths`.
-2. **Duplicate abstractions**: PRs that introduce new abstractions overlapping with existing ones (e.g., two different retry mechanisms, two config loading approaches, two HTTP client wrappers). Look for reviewer comments like "we already have X for this" or "use the existing Y".
+2. **Duplicate abstractions**: PRs that introduce new abstractions overlapping with existing ones (e.g., two different retry mechanisms, two config loading approaches, two HTTP client wrappers). Start from the prompt's "Prior art and stakeholders" facts (`shared/prior-art.md`): names defined twice, clone blocks in the PR's files with the author of each copy, similar PRs in the batch and earlier similar work. Add what reviewers said ("we already have X for this"). Each finding names the copies, the abstraction that would unify them, who to involve and the PRs that should migrate; a PR that adds an abstraction with a single caller is over-engineering.
 3. **Inconsistent API patterns**: PRs that introduce different conventions for the same concern (error handling, pagination, auth) — indicated by reviewer comments about inconsistency.
 
 ## Severity thresholds

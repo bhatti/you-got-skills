@@ -16,7 +16,7 @@ Canonical quality rules applied across **implement → review → audit → lear
 | `ygs-review-pr` | **Medium** | Focus on changed code only; flag clear violations; skip items with no diff evidence |
 | `ygs-learn` Phase 0 | **Light** | Grep-visible signals only; flag patterns obvious without tool invocation |
 | `ygs-pr-audit` | **Aggregate** | Patterns across PRs, not per-function; compute rates and trends |
-| `ygs-codebase-audit` | **Aggregate** | Specialist tools (lizard, jscpd, grep) on whole codebase; compute metrics |
+| `ygs-codebase-audit` | **Aggregate** | Computed metrics (`prior_art`, standard library) on the whole codebase; grep for the rest |
 
 ---
 
@@ -29,7 +29,7 @@ Summary thresholds:
 - Erosion score > 0.55 = HIGH (AI avg: 0.68; good repos: 0.31)
 - Verbosity anti-patterns: trivial delegators, wrapper-of-wrapper, duplicated guards, shallow pass-throughs
 
-At **deep** depth: compute with lizard/jscpd; report exact values vs. benchmarks.  
+At **deep** depth: report the computed values vs. benchmarks.  
 At **aggregate** depth: spot-check top-10 hotspot files; flag obvious patterns.  
 At **light** depth: flag only grep-visible patterns (2+ anti-patterns in same diff).
 
@@ -48,7 +48,7 @@ Count: `if / else if / for / while / case / catch / && / ||` — each adds 1, st
 | 6–10 | Monitor — each branch needs a test | No finding |
 
 At **deep** depth: count branches manually for any function > 30 lines in the diff.  
-At **aggregate** depth: run `lizard . --csv` and compute erosion score.
+At **aggregate** depth: the computed erosion score is in the metrics.
 
 ---
 
@@ -269,8 +269,6 @@ All AI reports (pr-audit, mq/merge-queue, pr-risk/scope, code-audit) use a **sin
 | Security Review Rate | `security_review_invocation_rate` | 100% target |
 | Rubber-Stamp Rate (Claude) | `rubber_stamp_rate` | ≤10% |
 | Revert/Follow-up Rate | `revert_followup_rate` | <5% |
-| Verbosity Rate | `verbosity_accumulation_rate` | <10% |
-| Complexity Creep | `complexity_creep_pr_count` | 0 ideal |
 | Large PR Review Depth | `large_pr_review_depth` | >5 comments/PR |
 | XL PR Review Coverage | `xl_pr_review_coverage_pct` | 100% target |
 
@@ -283,10 +281,19 @@ All AI reports (pr-audit, mq/merge-queue, pr-risk/scope, code-audit) use a **sin
 | Temporal Coupling | `temporal_coupling_pairs` | 0 ideal |
 | Test Gap Files | `test_gap_files` | 0 ideal |
 | Disabled/Skipped Tests | `disabled_skipped_tests` | 0 ideal |
-| Verbosity Ratio | `verbosity_ratio` | <0.20 healthy, >0.30 high (`shared/sloppiness-metrics.md`) |
-| Erosion Score | `erosion_score` | <0.40 healthy, >0.55 high |
-| High-Mass Functions | `high_mass_functions` | 0 ideal |
 | Churn×Complexity Hotspots | `churn_complexity_hotspots` | 0 ideal |
+
+**Computed code-health rows (from `scripts/common/prior_art.py` and `code_health.py`; the source and the commit history, never the model; `—` when nothing could be measured):**
+| Row | Key | Benchmark |
+|-----|-----|-----------|
+| Verbosity Ratio | `verbosity_ratio` | <0.20 healthy, >0.30 high (clone share: code lines inside a clone block of 6+ lines) |
+| Erosion Score | `erosion_score` | <0.40 healthy, >0.55 high |
+| High-Mass Functions (CC>10) | `high_mass_functions` | 0 ideal |
+| Critical-Mass Functions (CC>15) | `critical_mass_functions` | 0 ideal |
+| Clone Blocks | `clone_blocks` | fewer is better (largest: `largest_clone_lines`; total: `duplicated_lines`) |
+| Names Defined in Several Modules | `same_named_definitions` | 0 ideal |
+| PRs Touching Duplicated Code / Complex Functions / Defining a Name Twice / With Similar Earlier Work (PR audit) | `prs_touching_duplicated_code`, `prs_touching_complex_functions`, `prs_defining_a_name_twice`, `prs_with_similar_work` | lower is better |
+| Verbosity / High-CC functions (one PR) | `sloppiness.verbosity_pct`, `sloppiness.high_cc_functions` | <20% healthy · 0 ideal (share of added lines that repeat existing code) |
 
 **Where each report adds it:** all multi-PR reports call `build_metrics_dashboard()`, which also drops the dashboard table a model wrote and keeps its rows (`extract_and_strip_metrics_tables`), so there is exactly one.
 - `ygs-pr-audit`, `ygs-codebase-audit`: pre-computed rows, plus the findings-JSON `metrics` values; a key the model left `null` is shown as "not assessed"
@@ -357,6 +364,6 @@ Apply items 1–4 at **medium** depth (changed code only), items 5–8 via grep 
 Track per-PR rates: CC violations caught/missed, cyclic dep introductions, observability gaps, security basics missed. Report trends, not per-function findings.
 
 ### ygs-codebase-audit (whole codebase)
-Items 1–2: run lizard + jscpd (see `sloppiness.md` specialist).  
+Items 1–2: the computed values (see `sloppiness.md` specialist).  
 Item 3: run language-specific cycle detection tools.  
 Items 4–8: use specialist files (architecture, sre, security, test-health).

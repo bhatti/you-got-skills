@@ -9,9 +9,11 @@ Referenced by: `ygs-codebase-audit/specialists/sloppiness.md`, `ygs-review-deep/
 
 | Metric | Formula | Established repos | AI agent code | Vibe-coded |
 |--------|---------|-------------------|---------------|------------|
-| Verbosity | \|AST-Grep flagged lines ∪ clone lines\| / total LOC | 0.15 ± 0.06 | 0.33 ± 0.10 | up to 0.40 |
+| Verbosity (clone share) | lines inside a clone block of 6+ lines / code lines | 0.15 ± 0.06 | 0.33 ± 0.10 | up to 0.40 |
 | Mass(f) | CC(f) × √SLOC(f) per function | — | — | — |
 | Erosion | Σ(f: CC(f)>10) mass(f) / Σ(f) mass(f) | 0.31 ± 0.17 | 0.68 ± 0.20 | up to 0.75 |
+
+**Computed, not estimated:** the audits calculate clone share, erosion and high-mass functions from the source (`scripts/common/code_health.py`, definitions as above, the flagged-pattern half of verbosity is a reviewer judgment) and give them to you; never estimate them and never report a different number. Per PR the same code gives the share of added lines that repeat existing code (`shared/prior-art.md`). The tooling section below is for running them by hand.
 
 Source: ["Measuring Code Sloppiness"](https://earendil.com/posts/measuring-code-sloppiness/). AI agent code is on average **2× more verbose** and has **2× the erosion** of established repos. Vibe-coded (user-directed, minimal review) projects are worse still.
 
@@ -85,80 +87,18 @@ The same `str(x)`, `int(x)`, or `assert isinstance(x, T)` repeated across multip
 
 ## Tooling
 
-### lizard — CC + SLOC per function (preferred)
-```bash
-# Install
-pip install lizard
+No external tool is needed. `python3 -m scripts.common.prior_art` (ai-dev-tools) measures everything above from the source and the git history: clone share (`--repo-wide`), complexity per function and the per-PR values (`--base <sha> --head <sha>`). Python is measured exactly from the syntax tree; brace languages (Go, TypeScript, Java, Rust, C) by their braces, so their numbers are approximate and marked `~`. Identifier names must match for two blocks to be clones, so a copy with every name changed is not found: say "not found", never "none".
 
-# Run on repo — CSV output for scripting
-lizard . --csv 2>/dev/null | head -5
-# Output columns: NLOC, CC, token_count, PARAM, length, location, filepath, function_name, long_name, start, end
-
-# Top high-CC functions
-lizard . --csv 2>/dev/null \
-  | awk -F',' 'NR>1 && $2>10 {printf "CC=%s SLOC=%s mass=%.1f %s::%s\n", $2, $1, $2*sqrt($1), $7, $8}' \
-  | sort -t= -k2 -rn | head -20
-
-# Compute Erosion
-lizard . --csv 2>/dev/null \
-  | awk -F',' 'NR>1 && $1>0 && $2>0 {
-      mass=$2*sqrt($1); total+=mass;
-      if($2>10) high+=mass
-    } END {
-      if(total>0) printf "Erosion=%.2f (high_mass=%.1f / total_mass=%.1f)\n", high/total, high, total
-    }'
-```
-
-Supported languages: Python, Go, Rust, JavaScript, TypeScript, C, C++, Java, Swift, and more.
-
-### jscpd — Clone/duplicate block detection (for Verbosity numerator)
-```bash
-# Install
-npm install -g jscpd
-
-# Run — JSON report
-jscpd . --min-lines 6 --min-tokens 50 --reporters json \
-  --output /tmp/jscpd-out --ignore "**/.git/**,**/vendor/**,**/node_modules/**" 2>/dev/null
-
-# Extract duplicate line count from report
-python3 -c "
-import json, sys
-try:
-    r=json.load(open('/tmp/jscpd-out/jscpd-report.json'))
-    print('Clone lines:', r.get('statistics',{}).get('total',{}).get('duplicatedLines',0))
-    print('Clone pct:',   r.get('statistics',{}).get('total',{}).get('percentage',0),'%')
-except: print('jscpd report not found')
-"
-```
-
-### Fallback (no lizard/jscpd available)
-```bash
-# Large function heuristic (proxy for CC > 10: function body > 40 lines)
-grep -rn "^def \|^func \|^function \|^pub fn \|^fn " \
-  --include="*.py" --include="*.go" --include="*.js" --include="*.ts" --include="*.rs" \
-  . 2>/dev/null | wc -l   # total functions
-
-# Count functions > 40 lines (rough CC > 10 proxy)
-awk '/^def |^func |^function |^pub fn |^fn /{if(body>40)print FILENAME":"start" body="body" lines"; start=NR; body=0} {body++}' \
-  $(find . -name "*.py" -o -name "*.go" 2>/dev/null | head -50) 2>/dev/null | head -20
-```
-
----
+The audits and the merge queue run it for you. Outside them, run it yourself and quote its output; do not substitute an estimate. If it cannot run, say the metric was not measured.
 
 ## Churn × Complexity Hotspot (Risky Quadrant)
 
-Files that are both **frequently changed** (top hotspots by commit count) AND **high complexity** (contain CC>10 functions) are the highest-defect-risk files. Changes to these files are most likely to introduce bugs.
+Files that are both **frequently changed** (top hotspots by commit count) AND **complex** (contain CC>10 functions, from the computed "Most complex functions") are the highest-defect-risk files.
 
 ```bash
-# Step 1: get top hotspot files from pre-computed data or:
-git log --format='' --name-only -500 2>/dev/null | sort | uniq -c | sort -rn | head -20 | awk '{print $2}' > /tmp/hotspots.txt
-
-# Step 2: find which hotspot files have high-CC functions
-lizard . --csv 2>/dev/null \
-  | awk -F',' 'NR>1 && $2>10 {print $7}' | sort -u > /tmp/highcc_files.txt
-
-# Step 3: intersection = risky quadrant
-comm -12 <(sort /tmp/hotspots.txt) <(sort /tmp/highcc_files.txt)
+git log --format='' --name-only -500 2>/dev/null | sort | uniq -c | sort -rn | head -20 | awk '{print $2}' | sort > /tmp/hotspots.txt
+# complex files: the paths of the computed complex functions, sorted, one per line, in /tmp/highcc_files.txt
+comm -12 /tmp/hotspots.txt /tmp/highcc_files.txt
 ```
 
 ---

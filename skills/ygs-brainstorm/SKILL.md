@@ -8,6 +8,7 @@ argument-hint: "[topic or paste the requirement]"
 
 Read `~/.claude/skills/you-got-skills/skills/shared/ownership-principles.md` — you own the design decision, not just the code.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Restate the goal and name the consumer before choosing an approach.
+Read `~/.claude/skills/you-got-skills/skills/shared/prior-art.md`. Before proposing a new abstraction, find who already solved this and what already exists.
 
 **If intent is still unclear** (you don't know what to build), run `/ygs-interview` first. This skill assumes intent is confirmed and asks: how should we build it?
 

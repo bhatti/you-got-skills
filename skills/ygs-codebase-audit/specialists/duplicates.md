@@ -2,6 +2,14 @@
 
 Review scope: same logic implemented in multiple places, same-named files across modules, duplicate exported symbols that should be unified into a shared library.
 
+## Step 0: Use the computed facts
+
+Read `~/.claude/skills/you-got-skills/skills/shared/prior-art.md`. The prompt's "Duplication facts" lists the largest clone blocks (with the last author of each copy), the names defined in several
+modules and the most complex functions. They are exact and complete: start from them, do not re-detect with `find`/`grep`, and cite them as evidence. For each of the top blocks write one finding
+that names the copies, the abstraction that would unify them (name, signature, home module), who to involve (the authors of the copies) and the callers to migrate. Skip a block that is two short
+copies with no third use in sight, and report an abstraction that already has a single caller as over-engineering. The steps below cover what the facts cannot see (same-named files, near-identical
+logic with different names).
+
 ## Step 1: Same-named utility/helper files
 
 ```bash

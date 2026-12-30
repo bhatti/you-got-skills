@@ -143,7 +143,7 @@ APPROVE | REQUEST_CHANGES | COMMENT — <1 sentence rationale>
 }
 ```
 
-- `sloppiness`: Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. `verbosity_pct` = % of added lines that are trivial delegators, wrapper-of-wrappers, duplicated guards, redundant casts or dead code (the catalogue there); `high_cc_functions` = added or changed functions with cyclomatic complexity above 10. Write `null` for a value you could not measure with the diff and tools at hand, never an estimate and never `0` for "unknown": the report shows `—` / "not assessed". The same applies to a `design_metrics` value you did not assess.
+- `sloppiness`: Read `~/.claude/skills/you-got-skills/skills/shared/sloppiness-metrics.md`. `verbosity_pct` = % of added lines that repeat existing code, `high_cc_functions` = added or changed functions with cyclomatic complexity above 10: both are computed by `python3 -m scripts.common.prior_art --repo . --base <base sha> --head <head sha> --json prior-art.json` (`added.ratio` x 100, `len(high_cc)`; Read `shared/prior-art.md`), together with who knows the area, similar earlier work and names defined twice. Raise the delegator/wrapper/dead-code patterns of the catalogue as findings, not as part of the number. Write `null` for a value you could not measure with the diff and tools at hand, never an estimate and never `0` for "unknown": the report shows `—` / "not assessed". The same applies to a `design_metrics` value you did not assess.
 - An empty `findings` array with verdict `APPROVE` means you checked all dimensions and found nothing — write a non-trivial `summary` explaining what you verified.
 
 **Output ONLY this JSON on the last line** (required by the runner):
