@@ -11,6 +11,7 @@ Read `~/.claude/skills/you-got-skills/skills/shared/task-plan.md`. The plan form
 Read `~/.claude/skills/you-got-skills/skills/shared/tdd-loop.md`. Each step's test is written first.
 Read `~/.claude/skills/you-got-skills/skills/shared/docs-discovery.md`. Find the design documents and invariants first.
 Read `~/.claude/skills/you-got-skills/skills/shared/engineering-principles.md`. Sequence verifiable units; plan where breakage is allowed.
+Read `~/.claude/skills/you-got-skills/skills/shared/prior-art.md`. Before planning a new helper, find who already solved this and what already exists.
 Read `~/.claude/skills/you-got-skills/skills/shared/project-goals.md`. Order steps by goal priority; the bar is the goal's verification bar.
 
 Use `/ygs-wbs` to break a PRD or TRD into tasks and `/ygs-brainstorm` when the approach is not decided. This skill turns one decided task into steps.
